@@ -1,0 +1,128 @@
+import type { MainNavItem, NavLink } from "./types";
+
+export const site = {
+  name: "StarBank",
+  tagline: "Votre étoile pour avancer",
+  phone: "+229 01 00 00 00 00",
+  phoneHref: "tel:+2290100000000",
+  fraudPhone: "+229 01 00 00 00 99",
+  fraudPhoneHref: "tel:+2290100000099",
+  hours: "Du lundi au vendredi de 8 h à 18 h, le samedi de 9 h à 13 h",
+  copyrightYear: 2026,
+  fictionNotice: "StarBank est une banque fictive créée pour le labo Star Lab",
+  approvalNotice: "Agrément bancaire fictif n° BJ-FICTIF-0000. Aucune autorité de contrôle réelle n'est concernée.",
+};
+
+export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/particuliers#comptes" };
+
+export const utilityLinks: NavLink[] = [
+  { label: "À propos", href: "/a-propos" },
+  { label: "Carrières", href: "/carrieres" },
+  { label: "Agences / DAB", href: "/agences" },
+  { label: "Sécurité", href: "/securite" },
+  { label: "Tarifs", href: "/tarifs" },
+];
+
+export const mainNav: MainNavItem[] = [
+  {
+    label: "Particuliers",
+    href: "/particuliers",
+    menu: {
+      links: [
+        { label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune" },
+        { label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, plan épargne logement" },
+        { label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Premium" },
+        { label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
+        { label: "Crédit consommation", href: "/particuliers#credits", description: "Équipement, études, projets" },
+        { label: "Assurance", href: "/particuliers#assurance", description: "Prévoyance et assurance emprunteur" },
+      ],
+      promo: {
+        title: "Compte Étoile",
+        text: "Compte, carte et application pour 1 500 FCFA par mois.",
+        cta: { label: "Voir le Compte Étoile", href: "/particuliers#comptes" },
+      },
+    },
+  },
+  {
+    label: "Professionnels",
+    href: "/professionnels",
+    menu: {
+      links: [
+        { label: "Comptes pro", href: "/professionnels#comptes", description: "Commerçants, artisans, PME" },
+        { label: "Crédit de trésorerie", href: "/professionnels#tresorerie", description: "Facilité de caisse, découvert autorisé" },
+        { label: "Virements de masse", href: "/professionnels#virements", description: "Salaires et fournisseurs en un envoi" },
+        { label: "Commerce international", href: "/professionnels#international", description: "Crédit documentaire, change" },
+      ],
+      promo: {
+        title: "Pack Pro Étoile",
+        text: "Compte pro, terminal de paiement et virements de masse.",
+        cta: { label: "Voir le Pack Pro", href: "/professionnels#comptes" },
+      },
+    },
+  },
+  { label: "Banque en ligne", href: "/banque-en-ligne" },
+  { label: "Actualités", href: "/actualites" },
+  {
+    label: "Centre d'aide",
+    href: "/contact",
+    menu: {
+      links: [
+        { label: "Nous contacter", href: "/contact", description: "Formulaire, téléphone, FAQ" },
+        { label: "Agences et DAB", href: "/agences", description: "Adresses, horaires, carte" },
+        { label: "Sécurité", href: "/securite", description: "Hameçonnage, signalement" },
+        { label: "Tarifs", href: "/tarifs", description: "Frais en FCFA et brochure PDF" },
+      ],
+      promo: {
+        title: "Une fraude ?",
+        text: `Faites opposition 7 j/7 au ${site.fraudPhone}.`,
+        cta: { label: "Signaler une fraude", href: "/securite#signalement" },
+      },
+    },
+  },
+];
+
+export const footerColumns: { title: string; links: NavLink[] }[] = [
+  {
+    title: "Informations utiles",
+    links: [
+      { label: "Comptes courants", href: "/particuliers#comptes" },
+      { label: "Épargne", href: "/particuliers#epargne" },
+      { label: "Cartes", href: "/particuliers#cartes" },
+      { label: "FAQ", href: "/contact#faq" },
+      { label: "Nous contacter", href: "/contact" },
+    ],
+  },
+  {
+    title: "Banque avec nous",
+    links: [
+      { label: "Particuliers", href: "/particuliers" },
+      { label: "Professionnels", href: "/professionnels" },
+      { label: "Banque en ligne", href: "/banque-en-ligne" },
+      { label: "Agences et DAB", href: "/agences" },
+    ],
+  },
+  {
+    title: "À propos de StarBank",
+    links: [
+      { label: "Notre histoire", href: "/a-propos" },
+      { label: "Gouvernance", href: "/a-propos#gouvernance" },
+      { label: "Carrières", href: "/carrieres" },
+      { label: "Actualités", href: "/actualites" },
+    ],
+  },
+  {
+    title: "Ressources",
+    links: [
+      { label: "Tarifs", href: "/tarifs" },
+      { label: "Rapport annuel", href: "/a-propos#rapport" },
+      { label: "Sécurité", href: "/securite" },
+      { label: "Mentions légales", href: "/mentions-legales" },
+    ],
+  },
+];
+
+export const legalLinks: NavLink[] = [
+  { label: "Mentions légales", href: "/mentions-legales" },
+  { label: "Confidentialité", href: "/mentions-legales#confidentialite" },
+  { label: "Cookies", href: "/mentions-legales#cookies" },
+];

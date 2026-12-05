@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-sb-50: #f5f0e6;
+  --color-sb-300: #c8b48a;
+  --color-sb-500: #7f8c6a;
+  --color-sb-900: #1e3b2f;
+  --color-ink: #1a2420;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+
+  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(26 36 32 / 0.06), 0 12px 32px -16px rgb(30 59 47 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(26 36 32 / 0.08), 0 28px 56px -24px rgb(30 59 47 / 0.45);
+  --shadow-float: 0 18px 40px -18px rgb(26 36 32 / 0.55);
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-[1.0625rem] text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.025em] text-balance text-sb-900;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sb-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sb-900);
+    color: var(--color-white);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+    }
+  }
+}
+
+@utility container-sb {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold transition-colors duration-200;
+}
+
+@utility btn-primary {
+  @apply btn bg-sb-900 text-white hover:bg-ink;
+}
+
+@utility btn-light {
+  @apply btn bg-white text-sb-900 hover:bg-sb-50;
+}
+
+@utility btn-outline {
+  @apply btn border-[1.5px] border-sb-900 text-sb-900 hover:bg-sb-50;
+}
+
+@utility btn-outline-light {
+  @apply btn border-[1.5px] border-sb-300 text-white hover:border-white hover:bg-white hover:text-sb-900;
+}
+
+@utility text-link {
+  @apply font-semibold text-sb-900 underline decoration-sb-300 decoration-2 underline-offset-[6px] transition-colors hover:decoration-sb-900;
+}
+
+@utility on-dark {
+  --icon-accent: var(--color-sb-300);
+}
+
+@utility pagne-band {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-sb-500) 0 6px,
+    var(--color-sb-300) 6px 12px,
+    var(--color-white) 12px 14px,
+    var(--color-sb-900) 14px 20px
+  );
+}
+

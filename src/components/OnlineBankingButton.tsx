@@ -1,0 +1,20 @@
+import { onlineBankingUrl } from "@/lib/env";
+import { Icon } from "./Icon";
+
+type Props = { tone?: "dark" | "light" | "outline" | "outline-light"; className?: string };
+
+const tones = {
+  dark: "btn-primary",
+  light: "btn-light",
+  outline: "btn-outline",
+  "outline-light": "btn-outline-light",
+};
+
+export function OnlineBankingButton({ tone = "dark", className = "" }: Props) {
+  return (
+    <a href={onlineBankingUrl} rel="noopener noreferrer" className={`${tones[tone]} ${className}`}>
+      <Icon name="lock" className="size-4" />
+      Ma banque en ligne
+    </a>
+  );
+}
