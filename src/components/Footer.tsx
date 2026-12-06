@@ -11,7 +11,7 @@ export function Footer() {
         <path d="M0 78C110 34 250 14 420 34C690 66 980 112 1210 106C1320 103 1395 82 1440 52V120H0Z" className="fill-sb-900" />
       </svg>
       <div className="bg-sb-900">
-      <div className="container-sb grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5 lg:py-16">
+      <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-5 lg:py-16">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2 className="font-display text-lg font-semibold text-white">{col.title}</h2>
@@ -26,7 +26,7 @@ export function Footer() {
             </ul>
           </nav>
         ))}
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="font-display text-lg font-semibold text-white">Restons en contact</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li>

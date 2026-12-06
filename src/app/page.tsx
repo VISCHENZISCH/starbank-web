@@ -40,7 +40,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
           {offers.map((o) => (
             <li key={o.id} className={`w-[82%] shrink-0 snap-start sm:w-auto ${o.featured ? "sm:col-span-2 lg:col-span-1" : ""}`}>
               <OfferCard offer={o} />

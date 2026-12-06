@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { AccountPhone, LoginPhone } from "@/components/Visuals";
+import { HeroScene } from "@/components/Visuals";
 import { loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
 import { demoBalance } from "@/content/home";
 
@@ -40,10 +40,7 @@ export default function BanqueEnLignePage() {
             </ul>
             <p className="mt-8 text-sm text-neutral-600">{mobileApp.note}</p>
           </div>
-          <div className="flex justify-center gap-6">
-            <LoginPhone className="hidden sm:block" />
-            <AccountPhone balance={demoBalance} />
-          </div>
+          <HeroScene balance={demoBalance} />
         </div>
       </section>
 

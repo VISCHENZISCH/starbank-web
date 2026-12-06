@@ -120,7 +120,7 @@ export function CardArt({ card }: { card: Pick<BankCard, "name" | "tone"> }) {
         <div className={`h-8 w-11 rounded-md ${t.chip}`} />
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="font-display text-[0.95rem] tracking-[0.16em]">4821 0000 0000 2026</p>
+            <p className="font-display text-[0.8rem] tracking-[0.14em] whitespace-nowrap sm:text-[0.95rem] sm:tracking-[0.16em]">4821 0000 0000 2026</p>
             <p className="mt-1 text-xs">{card.name}</p>
           </div>
           <p className="text-xs">12/29</p>
