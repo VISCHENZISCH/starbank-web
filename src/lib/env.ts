@@ -1,2 +1,2 @@
 export const onlineBankingUrl =
-  process.env.NEXT_PUBLIC_ONLINE_BANKING_URL ?? "https://banque-en-ligne.starbank.example";
+  process.env.NEXT_PUBLIC_ONLINE_BANKING_URL ?? "/espace-client";

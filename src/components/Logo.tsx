@@ -1,6 +1,6 @@
-const STAR = "M16 6 18.65 12.96 26.08 13.32 20.28 17.99 22.23 25.18 16 21.1 9.77 25.18 11.72 17.99 5.92 13.32 13.35 12.96Z";
-const ORBIT_FRONT = "M28.91 10.46A14.6 5.2 -24 0 1 2.5 22.22";
-const ORBIT_BACK = "M2.5 22.22A14.6 5.2 -24 0 1 28.91 10.46";
+export const STAR = "M16 6 18.65 12.96 26.08 13.32 20.28 17.99 22.23 25.18 16 21.1 9.77 25.18 11.72 17.99 5.92 13.32 13.35 12.96Z";
+export const ORBIT_FRONT = "M28.91 10.46A14.6 5.2 -24 0 1 2.5 22.22";
+export const ORBIT_BACK = "M2.5 22.22A14.6 5.2 -24 0 1 28.91 10.46";
 
 type MarkProps = { className?: string; inverted?: boolean };
 
@@ -17,9 +17,15 @@ export function StarMark({ className, inverted = false }: MarkProps) {
   );
 }
 
-type Props = { variant?: "full" | "mark"; className?: string; inverted?: boolean };
+type Props = { variant?: "full" | "mark"; size?: "md" | "xl"; className?: string; inverted?: boolean };
 
-export function Logo({ variant = "full", className = "", inverted = false }: Props) {
+const sizes = {
+  md: { gap: "gap-2", mark: "size-9", text: "text-[1.4rem]" },
+  xl: { gap: "gap-4 sm:gap-6", mark: "size-20 sm:size-28 lg:size-36", text: "text-5xl sm:text-7xl lg:text-8xl" },
+};
+
+export function Logo({ variant = "full", size = "md", className = "", inverted = false }: Props) {
+  const s = sizes[size];
   if (variant === "mark") {
     return (
       <span role="img" aria-label="StarBank" className={className}>
@@ -28,9 +34,9 @@ export function Logo({ variant = "full", className = "", inverted = false }: Pro
     );
   }
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <StarMark className="size-9 shrink-0" inverted={inverted} />
-      <span className={`font-display text-[1.4rem] leading-none tracking-[-0.03em] ${inverted ? "text-white" : "text-sb-900"}`}>
+    <span role={size === "xl" ? "img" : undefined} aria-label={size === "xl" ? "StarBank" : undefined} className={`inline-flex items-center ${s.gap} ${className}`}>
+      <StarMark className={`${s.mark} shrink-0`} inverted={inverted} />
+      <span aria-hidden={size === "xl" ? true : undefined} className={`font-display ${s.text} leading-none tracking-[-0.03em] ${inverted ? "text-white" : "text-sb-900"}`}>
         <span className="font-bold">Star</span>
         <span className="font-light">Bank</span>
       </span>

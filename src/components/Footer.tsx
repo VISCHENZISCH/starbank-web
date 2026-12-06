@@ -6,8 +6,11 @@ import { OnlineBankingButton } from "./OnlineBankingButton";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-sb-900 text-white">
-      <div aria-hidden="true" className="pagne-band h-2.5" />
+    <footer className="on-dark text-white">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" className="-mb-px block h-12 w-full sm:h-16 lg:h-24">
+        <path d="M0 78C110 34 250 14 420 34C690 66 980 112 1210 106C1320 103 1395 82 1440 52V120H0Z" className="fill-sb-900" />
+      </svg>
+      <div className="bg-sb-900">
       <div className="container-sb grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5 lg:py-16">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
@@ -45,7 +48,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container-sb">
-        <div className="border-y border-sb-500 py-6 text-center text-sm">
+        <div className="border-y border-white/15 py-6 text-center text-sm">
           <p className="font-medium">{site.fictionNotice}.</p>
           <p className="mt-1 text-sb-300">{site.approvalNotice}</p>
         </div>
@@ -62,6 +65,7 @@ export function Footer() {
           </ul>
           <Logo inverted />
         </div>
+      </div>
       </div>
     </footer>
   );

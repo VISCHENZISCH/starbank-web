@@ -35,8 +35,10 @@ export type Agency = {
   address: string;
   hours: string;
   atms: number;
-  map: { x: number; y: number };
+  map: { x: number; y: number; label: MapLabel };
 };
+
+export type MapLabel = { text: string; x: number; y: number; from?: [number, number] };
 
 export type Article = {
   slug: string;
@@ -45,4 +47,31 @@ export type Article = {
   category: "Offre" | "Maintenance" | "Alerte fraude" | "Agence";
   excerpt: string;
   body: string[];
+};
+
+export type Feature = { icon: IconName; title: string; text: string };
+
+export type TextSection = { id?: string; title: string; paragraphs: string[] };
+
+export type PriceRow = { label: string; value: string; note?: string };
+
+export type PriceGroup = { id: string; title: string; rows: PriceRow[] };
+
+export type FaqItem = { question: string; answer: string };
+
+export type ProductSection = { id: string; title: string; text: string; offers: Offer[] };
+
+export type JobOffer = {
+  slug: string;
+  title: string;
+  city: string;
+  contract: string;
+  summary: string;
+  missions: string[];
+};
+
+export type UnavailableService = {
+  title: string;
+  text: string;
+  actions: NavLink[];
 };

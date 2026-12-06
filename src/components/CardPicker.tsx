@@ -5,6 +5,12 @@ import { useState } from "react";
 import type { BankCard, NavLink } from "@/content/types";
 import { CardArt } from "./Visuals";
 
+const backTone: Record<BankCard["tone"], string> = {
+  white: "bg-white ring-1 ring-sb-300",
+  blue: "bg-sb-300",
+  deep: "bg-sb-900/80",
+};
+
 export function CardPicker({ cards, cta }: { cards: BankCard[]; cta: NavLink }) {
   const [active, setActive] = useState(0);
   const current = cards[active];
@@ -12,16 +18,15 @@ export function CardPicker({ cards, cta }: { cards: BankCard[]; cta: NavLink }) 
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative mx-auto aspect-[5/4] w-full max-w-xl">
+      <div className="relative mx-auto w-full max-w-md pt-[12%]">
         {others.map((c, i) => (
           <div
             key={c.id}
-            className={`absolute w-[68%] transition-all duration-500 ${i === 0 ? "top-[2%] left-[4%] -rotate-[10deg]" : "top-[10%] right-[2%] rotate-[8deg]"}`}
-          >
-            <CardArt card={c} />
-          </div>
+            aria-hidden="true"
+            className={`absolute inset-x-0 top-0 aspect-[1.586] origin-top rounded-2xl transition-transform duration-500 ${backTone[c.tone]} ${i === 0 ? "scale-[0.84]" : "translate-y-[6%] scale-[0.92]"}`}
+          />
         ))}
-        <div key={current.id} className="absolute bottom-[2%] left-1/2 w-[74%] -translate-x-1/2 animate-rise">
+        <div key={current.id} className="relative animate-rise">
           <CardArt card={current} />
         </div>
       </div>
@@ -33,7 +38,7 @@ export function CardPicker({ cards, cta }: { cards: BankCard[]; cta: NavLink }) 
             {cards.map((c, i) => (
               <label
                 key={c.id}
-                className="cursor-pointer rounded-full px-4 py-2 font-semibold text-sb-900 ring-1 ring-sb-300 transition-colors has-checked:bg-sb-900 has-checked:text-white has-checked:ring-sb-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sb-500"
+                className="cursor-pointer rounded-lg px-4 py-2 font-semibold text-sb-900 ring-1 ring-sb-300 transition-colors has-checked:bg-sb-900 has-checked:text-white has-checked:ring-sb-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sb-500"
               >
                 <input type="radio" name="carte" className="sr-only" checked={i === active} onChange={() => setActive(i)} />
                 {c.name}

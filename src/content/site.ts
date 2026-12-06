@@ -13,7 +13,7 @@ export const site = {
   approvalNotice: "Agrément bancaire fictif n° BJ-FICTIF-0000. Aucune autorité de contrôle réelle n'est concernée.",
 };
 
-export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/particuliers#comptes" };
+export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/ouvrir-un-compte" };
 
 export const utilityLinks: NavLink[] = [
   { label: "À propos", href: "/a-propos" },
@@ -62,6 +62,7 @@ export const mainNav: MainNavItem[] = [
   },
   { label: "Banque en ligne", href: "/banque-en-ligne" },
   { label: "Actualités", href: "/actualites" },
+  { label: "À propos", href: "/a-propos" },
   {
     label: "Centre d'aide",
     href: "/contact",

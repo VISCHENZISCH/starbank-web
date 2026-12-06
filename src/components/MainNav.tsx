@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MainNavItem, NavLink } from "@/content/types";
 import { Icon } from "./Icon";
-import { Orbits } from "./Visuals";
 
 type Props = {
   items: MainNavItem[];
@@ -17,7 +16,7 @@ type Props = {
 };
 
 const itemClass =
-  "relative flex h-20 items-center px-3 text-[0.95rem] font-semibold text-ink transition-colors hover:text-sb-900 aria-[current=page]:text-sb-900 aria-expanded:text-sb-900 after:absolute after:inset-x-3 after:bottom-5 after:h-[3px] after:rounded-full after:scale-x-0 after:bg-sb-900 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4";
+  "relative flex h-20 items-center px-2 text-[0.875rem] font-semibold text-ink transition-colors hover:text-sb-900 aria-[current=page]:text-sb-900 aria-expanded:text-sb-900 after:absolute after:inset-x-2 after:bottom-5 after:h-[3px] after:rounded-full after:scale-x-0 after:bg-sb-900 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-3.5 xl:text-[0.95rem] xl:after:inset-x-3.5";
 
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref }: Props) {
   const pathname = usePathname();
@@ -54,17 +53,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
   return (
     <>
       <nav ref={navRef} aria-label="Navigation principale" className="hidden items-center lg:flex">
-        <Link href={openAccount.href} className="btn-primary on-dark mr-2 min-h-11 px-5">
-          <Icon name="user" className="size-5" />
-          {openAccount.label}
-        </Link>
         <ul className="flex items-center">
-          <li>
-            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={itemClass}>
-              <Icon name="home" className="size-5" />
-              <span className="sr-only">Accueil</span>
-            </Link>
-          </li>
           {items.map((item) =>
             item.menu ? (
               <li key={item.href} onMouseEnter={() => setOpenMenu(item.label)} onMouseLeave={() => setOpenMenu(null)}>
@@ -80,7 +69,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-4 top-[calc(100%+0.5rem)] grid grid-cols-[1fr_19rem] rounded-3xl bg-white shadow-lift ring-1 ring-sb-50 before:absolute before:inset-x-0 before:-top-3 before:h-3 sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-4 top-[calc(100%+0.5rem)] grid grid-cols-[1fr_19rem] rounded-2xl bg-white shadow-lift ring-1 ring-neutral-200 before:absolute before:inset-x-0 before:-top-3 before:h-3 sm:inset-x-6 lg:inset-x-8"
                 >
                   <div className="p-8">
                     <Link
@@ -104,8 +93,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                       ))}
                     </ul>
                   </div>
-                  <div className="on-dark relative m-2 flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-sb-900 p-7 text-white">
-                    <Orbits className="pointer-events-none absolute -top-40 -right-40 size-96" />
+                  <div className="on-dark relative m-2 flex flex-col justify-end overflow-hidden rounded-xl bg-sb-900 p-7 text-white">
                     <p className="relative font-display text-2xl font-semibold tracking-tight">{item.menu.promo.title}</p>
                     <p className="relative mt-2 text-sm leading-relaxed">{item.menu.promo.text}</p>
                     <Link href={item.menu.promo.cta.href} onClick={close} className="btn-light relative mt-6 self-start">
@@ -123,6 +111,10 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
             ),
           )}
         </ul>
+        <Link href={openAccount.href} className="btn-primary on-dark ml-3 min-h-11 px-4 xl:px-5">
+          <Icon name="user" className="hidden size-5 xl:block" />
+          {openAccount.label}
+        </Link>
       </nav>
 
       <button

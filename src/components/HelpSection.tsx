@@ -3,13 +3,13 @@ import { helpSection } from "@/content/home";
 import { Icon } from "./Icon";
 
 const field =
-  "mt-1.5 h-12 w-full rounded-xl bg-white px-4 text-ink ring-1 ring-neutral-300 placeholder:text-neutral-500 focus:ring-2 focus:ring-sb-500 focus:outline-none";
+  "mt-1.5 h-12 w-full rounded-lg bg-white px-4 text-ink ring-1 ring-neutral-300 placeholder:text-neutral-500 focus:ring-2 focus:ring-sb-500 focus:outline-none";
 
 export function HelpSection() {
   const { form } = helpSection;
   return (
-    <section aria-labelledby="aide-titre" className="container-sb py-16 lg:py-24">
-      <div className="on-dark grid gap-10 overflow-hidden rounded-[2.5rem] bg-sb-900 p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-14">
+    <section aria-labelledby="aide-titre" className="container-sb py-12 sm:py-16 lg:py-24">
+      <div className="on-dark -mx-5 rounded-none sm:mx-0 grid gap-10 overflow-hidden bg-sb-900 px-5 py-10 text-white sm:rounded-3xl sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-14">
         <div className="flex flex-col">
           <h2 id="aide-titre" className="text-4xl leading-tight font-semibold text-white sm:text-5xl">
             {helpSection.title}
@@ -33,7 +33,7 @@ export function HelpSection() {
           <p className="mt-6 text-sm text-sb-300">{helpSection.hours}</p>
         </div>
 
-        <form action={form.action} method="post" className="grid gap-4 rounded-[1.75rem] bg-white p-6 text-ink sm:grid-cols-2 sm:p-8">
+        <form action={form.action} method="post" className="grid gap-4 rounded-2xl bg-white p-5 text-ink sm:grid-cols-2 sm:p-8">
           <label className="text-sm font-semibold">
             Nom complet
             <input name="nom" required autoComplete="name" className={field} />

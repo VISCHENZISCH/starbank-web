@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1E3B2F",
+  themeColor: "#0A2540",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className={`${sora.variable} ${source.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <Header />
-        <main id="contenu" className="flex-1">
+        <main id="contenu" className="flex flex-1 flex-col">
           {children}
         </main>
         <Footer />

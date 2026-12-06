@@ -1,29 +1,17 @@
 import Link from "next/link";
 import { formatDate } from "@/content/actualites";
 import type { Article } from "@/content/types";
-import { Icon, type IconName } from "./Icon";
-import { Orbits } from "./Visuals";
-
-const categoryIcon: Record<Article["category"], IconName> = {
-  Offre: "wallet",
-  Maintenance: "clock",
-  "Alerte fraude": "alert",
-  Agence: "pin",
-};
+import { ArticleArt } from "./ArticleArt";
 
 export function NewsCard({ article, featured = false }: { article: Article; featured?: boolean }) {
   return (
     <article className={`group relative flex h-full gap-5 ${featured ? "flex-col" : "flex-col sm:flex-row sm:items-center"}`}>
       <div
-        aria-hidden="true"
-        className={`on-dark relative flex shrink-0 items-center justify-center overflow-hidden rounded-[1.5rem] bg-sb-900 ${
-          featured ? "aspect-[16/8] w-full" : "aspect-[16/10] w-full sm:aspect-square sm:w-36"
+        className={`relative shrink-0 overflow-hidden rounded-2xl ring-1 ring-sb-300 ${
+          featured ? "aspect-[16/9] w-full" : "aspect-[16/10] w-full sm:aspect-square sm:w-36"
         }`}
       >
-        <Orbits className={`absolute transition-transform duration-500 group-hover:rotate-12 ${featured ? "size-[40rem]" : "size-[20rem]"}`} />
-        <span className={`relative flex items-center justify-center rounded-full bg-white text-sb-900 ${featured ? "size-24" : "size-14"}`}>
-          <Icon name={categoryIcon[article.category]} className={featured ? "size-12" : "size-8"} />
-        </span>
+        <ArticleArt category={article.category} className="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
       <div>
         <p className="text-sm text-neutral-600">

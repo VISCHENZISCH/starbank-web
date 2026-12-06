@@ -1,4 +1,6 @@
 import type { BankCard, Offer } from "./types";
+import { compteEtoile, creditHabitat, epargneHorizon } from "./particuliers";
+import { packPro } from "./professionnels";
 import { site } from "./site";
 
 export const demoBalance = "1 250 000 FCFA";
@@ -6,7 +8,7 @@ export const demoBalance = "1 250 000 FCFA";
 export const hero = {
   title: "Votre étoile pour avancer, au Bénin.",
   text: "Comptes, cartes, crédits et banque en ligne. Des tarifs clairs en FCFA et cinq agences pour vous recevoir.",
-  primary: { label: "Ouvrir un compte", href: "/particuliers#comptes" },
+  primary: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
   facts: ["5 agences au Bénin", "Opposition carte 7 j/7", "Tarifs publiés en FCFA"],
 };
 
@@ -39,45 +41,7 @@ export const offersSection = {
   link: { label: "Voir tous les tarifs", href: "/tarifs" },
 };
 
-export const offers: Offer[] = [
-  {
-    id: "epargne-horizon",
-    icon: "savings",
-    title: "Épargne Horizon",
-    text: "Mettez de côté à votre rythme avec des versements programmés.",
-    price: "3,5 %",
-    priceNote: "taux annuel brut indicatif",
-    cta: { label: "Découvrir l'épargne", href: "/particuliers#epargne" },
-  },
-  {
-    id: "compte-etoile",
-    featured: true,
-    icon: "wallet",
-    title: "Compte Étoile",
-    text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis dans une seule offre.",
-    price: "1 500 FCFA",
-    priceNote: "par mois, tout compris",
-    cta: { label: "Ouvrir un Compte Étoile", href: "/particuliers#comptes" },
-  },
-  {
-    id: "credit-habitat",
-    icon: "home",
-    title: "Crédit Habitat",
-    text: "Achat, construction ou rénovation de votre logement.",
-    price: "20 ans",
-    priceNote: "de durée maximale",
-    cta: { label: "Simuler un crédit", href: "/particuliers#credits" },
-  },
-  {
-    id: "pack-pro",
-    icon: "briefcase",
-    title: "Pack Pro Étoile",
-    text: "Compte pro, terminal de paiement et virements de masse.",
-    price: "7 500 FCFA",
-    priceNote: "par mois",
-    cta: { label: "Voir l'offre pro", href: "/professionnels#comptes" },
-  },
-];
+export const offers: Offer[] = [epargneHorizon, { ...compteEtoile, featured: true }, creditHabitat, packPro];
 
 export const cardsSection = {
   title: "Une carte pour chaque usage",

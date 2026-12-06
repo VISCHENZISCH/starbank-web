@@ -1,23 +1,11 @@
 import type { ReactNode } from "react";
-import type { Agency, BankCard } from "@/content/types";
+import type { BankCard } from "@/content/types";
 import { Icon, type IconName } from "./Icon";
 import { StarMark } from "./Logo";
 
-export function Orbits({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 600 600" fill="none" aria-hidden="true" className={className}>
-      <circle cx="300" cy="300" r="140" className="stroke-sb-500" strokeWidth="1" />
-      <circle cx="300" cy="300" r="210" className="stroke-sb-500" strokeWidth="1" strokeDasharray="2 8" />
-      <circle cx="300" cy="300" r="290" className="stroke-sb-500" strokeWidth="1" />
-      <circle cx="160" cy="300" r="5" className="fill-sb-300" />
-      <circle cx="449" cy="150" r="4" className="fill-sb-500" />
-    </svg>
-  );
-}
-
 function PhoneFrame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div aria-hidden="true" className={`w-[13.5rem] rounded-[2.4rem] bg-ink p-[7px] shadow-float ring-1 ring-sb-500 ${className}`}>
+    <div aria-hidden="true" className={`w-[13.5rem] rounded-[2.4rem] bg-ink p-[7px] ring-1 ring-sb-300 ${className}`}>
       <div className="relative h-[27rem] overflow-hidden rounded-[2rem] bg-white p-4">
         <div className="mx-auto mb-4 h-5 w-20 rounded-full bg-ink" />
         {children}
@@ -40,7 +28,7 @@ export function AccountPhone({ balance, className = "" }: { balance: string; cla
       </div>
       <div className="on-dark relative mt-3 overflow-hidden rounded-2xl bg-sb-900 p-4 text-white">
         <svg viewBox="0 0 200 80" className="absolute -right-6 -bottom-4 w-40" aria-hidden="true">
-          <ellipse cx="100" cy="40" rx="96" ry="26" fill="none" className="stroke-sb-500" strokeWidth="1.2" transform="rotate(-14 100 40)" />
+          <ellipse cx="100" cy="40" rx="96" ry="26" fill="none" className="stroke-sb-500" strokeWidth="1.2" vectorEffect="non-scaling-stroke" transform="rotate(-14 100 40)" />
         </svg>
         <p className="text-[0.65rem] text-sb-300">Compte Étoile</p>
         <p className="mt-1 font-display text-[1.05rem] font-semibold tracking-tight">{balance}</p>
@@ -101,16 +89,10 @@ export function LoginPhone({ className = "" }: { className?: string }) {
 export function HeroScene({ balance }: { balance: string }) {
   return (
     <div aria-hidden="true" className="relative mx-auto h-[30rem] w-full max-w-[34rem] sm:h-[33rem]">
-      <svg viewBox="0 0 500 520" fill="none" className="absolute inset-0 size-full">
-        <ellipse cx="250" cy="270" rx="245" ry="88" transform="rotate(-18 250 270)" className="stroke-sb-500" strokeWidth="1.4" />
-        <ellipse cx="250" cy="270" rx="195" ry="225" transform="rotate(24 250 270)" className="stroke-sb-500" strokeWidth="1" strokeDasharray="3 9" />
-        <circle cx="478" cy="320" r="7" className="fill-sb-500" />
-        <circle cx="30" cy="330" r="4" className="fill-white" />
-      </svg>
-      <LoginPhone className="absolute top-0 left-[8%] hidden -rotate-[9deg] sm:block" />
+      <LoginPhone className="absolute top-[4%] left-[6%] hidden sm:block" />
       <AccountPhone
         balance={balance}
-        className="absolute top-[3%] left-1/2 -translate-x-1/2 rotate-[7deg] sm:top-[7%] sm:right-[8%] sm:left-auto sm:translate-x-0"
+        className="absolute top-[3%] left-1/2 -translate-x-1/2 sm:top-[10%] sm:right-[8%] sm:left-auto sm:translate-x-0"
       />
     </div>
   );
@@ -125,10 +107,9 @@ const cardTone = {
 export function CardArt({ card }: { card: Pick<BankCard, "name" | "tone"> }) {
   const t = cardTone[card.tone];
   return (
-    <div aria-hidden="true" className={`relative aspect-[1.586] w-full overflow-hidden rounded-[1.4rem] p-5 shadow-lift sm:p-6 ${t.box}`}>
+    <div aria-hidden="true" className={`relative aspect-[1.586] w-full overflow-hidden rounded-2xl p-5 shadow-float sm:p-6 ${t.box}`}>
       <svg viewBox="0 0 320 200" fill="none" className="absolute inset-0 size-full">
-        <ellipse cx="230" cy="70" rx="170" ry="48" transform="rotate(-22 230 70)" className={t.orbit} strokeWidth="1.4" />
-        <ellipse cx="230" cy="70" rx="120" ry="30" transform="rotate(-22 230 70)" className={t.orbit} strokeWidth="1" strokeDasharray="2 6" />
+        <ellipse cx="230" cy="70" rx="170" ry="48" transform="rotate(-22 230 70)" className={t.orbit} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>
       <StarMark className="absolute top-5 right-5 size-10 sm:top-6 sm:right-6" inverted={card.tone === "deep"} />
       <div className="relative flex h-full flex-col justify-between">
@@ -151,10 +132,9 @@ export function CardArt({ card }: { card: Pick<BankCard, "name" | "tone"> }) {
 
 export function BalanceChart({ data }: { data: { balanceLabel: string; balance: string; trend: string; incoming: { label: string; value: string }; bill: { label: string; value: string }; months: string[] } }) {
   return (
-    <div aria-hidden="true" className="on-dark relative overflow-hidden rounded-[2rem] bg-sb-900 px-5 pt-28 pb-6 text-white sm:px-8">
+    <div aria-hidden="true" className="on-dark relative -mx-5 overflow-hidden bg-sb-900 px-5 pt-28 sm:mx-0 sm:rounded-2xl pb-6 text-white sm:px-8">
       <svg viewBox="0 0 520 240" fill="none" className="w-full">
         <path d="M0 200 C 60 190 80 150 130 160 S 210 120 250 130 S 330 70 380 88 S 470 30 520 24" className="stroke-sb-300" strokeWidth="2.5" />
-        <path d="M0 200 C 60 190 80 150 130 160 S 210 120 250 130 S 330 70 380 88 S 470 30 520 24" className="stroke-sb-500" strokeWidth="10" strokeOpacity="0.25" />
         {[
           [130, 160],
           [250, 130],
@@ -191,51 +171,5 @@ export function BalanceChart({ data }: { data: { balanceLabel: string; balance: 
         <p className="font-display font-semibold text-sb-900">{data.bill.value}</p>
       </div>
     </div>
-  );
-}
-
-const BENIN: [number, number][] = [
-  [0.95, 10.95], [1.4, 11.3], [2.0, 11.4], [2.4, 11.9], [2.85, 12.35], [3.6, 11.7], [3.6, 11.0], [3.8, 10.4],
-  [3.6, 10.0], [3.2, 9.1], [2.72, 8.5], [2.75, 7.8], [2.72, 6.38], [1.8, 6.25], [1.62, 6.9], [1.65, 7.6],
-  [1.6, 9.0], [1.4, 9.3], [1.35, 9.7], [0.8, 10.3],
-];
-
-const project = ([lon, lat]: [number, number]) => [(lon - 0.6) * 100 + 10, (12.5 - lat) * 70 + 10] as const;
-
-export function Constellation({ agencies }: { agencies: Agency[] }) {
-  const outline = "M" + BENIN.map((p) => project(p).map((n) => n.toFixed(1)).join(" ")).join("L") + "Z";
-  const route = agencies.map((a) => `${a.map.x} ${a.map.y}`).join("L");
-  return (
-    <svg viewBox="0 0 340 470" role="img" aria-label="Schéma des agences StarBank au Bénin" className="h-auto w-full">
-      <path d={outline} className="fill-white stroke-sb-300" strokeWidth="1.5" strokeDasharray="4 5" strokeLinejoin="round" />
-      <path d={`M${route}Z`} fill="none" className="stroke-sb-500" strokeWidth="1.5" strokeLinejoin="round" />
-      {agencies.map((a) => {
-        const { x, y } = a.map;
-        const left = x < 170;
-        return (
-          <g key={a.slug}>
-            <circle cx={x} cy={y} r="11" className="fill-sb-50" />
-            <path d={`M${x} ${y - 9}Q${x} ${y} ${x + 9} ${y}Q${x} ${y} ${x} ${y + 9}Q${x} ${y} ${x - 9} ${y}Q${x} ${y} ${x} ${y - 9}Z`} className="fill-sb-900" />
-            <text
-              x={left ? x - 16 : x + 16}
-              y={y + 4}
-              textAnchor={left ? "end" : "start"}
-              className="fill-sb-900 font-display text-[13px] font-semibold"
-            >
-              {a.city}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-export function HeroStar({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 600 620" fill="none" aria-hidden="true" className={className}>
-      <path d="M300.0 28.0L369.4 222.5L575.8 228.4L412.2 354.5L470.5 552.6L300.0 436.0L129.5 552.6L187.8 354.5L24.2 228.4L230.6 222.5Z" className="stroke-sb-500" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M300 318L300.0 28.0M300 318L369.4 222.5M300 318L575.8 228.4M300 318L412.2 354.5M300 318L470.5 552.6M300 318L300.0 436.0M300 318L129.5 552.6M300 318L187.8 354.5M300 318L24.2 228.4M300 318L230.6 222.5" className="stroke-sb-500" strokeWidth="1" strokeDasharray="2 7" />
-    </svg>
   );
 }

@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { AgencyList } from "@/components/AgencyList";
 import { AlertBanner } from "@/components/AlertBanner";
+import { BeninMap } from "@/components/BeninMap";
 import { CardPicker } from "@/components/CardPicker";
 import { HelpSection } from "@/components/HelpSection";
 import { Hero } from "@/components/Hero";
 import { NewsCard } from "@/components/NewsCard";
 import { OfferCard } from "@/components/OfferCard";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
-import { BalanceChart, Constellation } from "@/components/Visuals";
+import { BalanceChart } from "@/components/Visuals";
 import { latestArticles } from "@/content/actualites";
 import { agencies } from "@/content/agences";
 import {
@@ -26,7 +28,7 @@ export default function HomePage() {
       <Hero />
       <AlertBanner />
 
-      <section aria-labelledby="offres-titre" className="container-sb py-16 lg:py-24">
+      <section aria-labelledby="offres-titre" className="container-sb py-12 sm:py-16 lg:py-24">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <h2 id="offres-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
             {offersSection.title}
@@ -38,16 +40,16 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
           {offers.map((o) => (
-            <li key={o.id} className={o.featured ? "sm:col-span-2 lg:col-span-1" : ""}>
+            <li key={o.id} className={`w-[82%] shrink-0 snap-start sm:w-auto ${o.featured ? "sm:col-span-2 lg:col-span-1" : ""}`}>
               <OfferCard offer={o} />
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="cartes-titre" className="bg-sb-50 py-16 lg:py-24">
+      <section aria-labelledby="cartes-titre" className="bg-sb-50 py-12 sm:py-16 lg:py-24">
         <div className="container-sb">
           <div className="max-w-2xl">
             <h2 id="cartes-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
@@ -82,37 +84,28 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="agences-titre" className="container-sb">
-        <div className="grid gap-10 rounded-[2.5rem] bg-sb-50 p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-14">
+        <div className="-mx-5 rounded-none sm:mx-0 grid gap-10 bg-sb-50 px-5 py-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-14">
           <div>
             <h2 id="agences-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
               {agenciesSection.title}
             </h2>
             <p className="mt-5 max-w-[48ch] text-lg text-neutral-700">{agenciesSection.text}</p>
-            <ul className="mt-10 divide-y divide-sb-300 border-y border-sb-300">
-              {agencies.map((a) => (
-                <li key={a.slug} className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr_auto] sm:items-center sm:gap-6">
-                  <p className="font-display text-lg font-semibold text-sb-900">{a.city}</p>
-                  <p className="text-neutral-700">
-                    {a.address}
-                    <span className="block text-sm text-neutral-600">{a.hours}</span>
-                  </p>
-                  <p className="text-sm font-semibold text-sb-900">{a.atms} DAB</p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-10">
+              <AgencyList agencies={agencies} />
+            </div>
             <Link href={agenciesSection.link.href} className="text-link mt-8 inline-block">
               {agenciesSection.link.label}
             </Link>
           </div>
-          <div className="mx-auto w-full max-w-sm self-center">
-            <Constellation agencies={agencies} />
+          <div className="mx-auto w-full max-w-md self-center">
+            <BeninMap agencies={agencies} />
           </div>
         </div>
       </section>
 
       <HelpSection />
 
-      <section aria-labelledby="actus-titre" className="border-t border-neutral-200 py-16 lg:py-24">
+      <section aria-labelledby="actus-titre" className="border-t border-neutral-200 py-12 sm:py-16 lg:py-24">
         <div className="container-sb">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="actus-titre" className="text-4xl font-semibold sm:text-5xl">
