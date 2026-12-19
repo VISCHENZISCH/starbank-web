@@ -14,9 +14,18 @@ const hasPhoto = existsSync(join(process.cwd(), "public", hero.image.src));
 function PhotoBackground() {
   return (
     <>
+      {/* Desktop: the photo sits on the right ~78 % and its left edge melts into bleu nuit, so the text keeps a calm field. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-      <img src={hero.image.src} alt={hero.image.alt} className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]" fetchPriority="high" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-night/95 lg:via-night/55 lg:to-night/5" />
+      <img
+        src={hero.image.src}
+        alt={hero.image.alt}
+        className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[55%_30%] lg:w-[78%]"
+        fetchPriority="high"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-night/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-night lg:from-[24%] lg:via-night/60 lg:via-[40%] lg:to-transparent lg:to-[64%]"
+      />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night/80 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-night/95 to-transparent" />
     </>
