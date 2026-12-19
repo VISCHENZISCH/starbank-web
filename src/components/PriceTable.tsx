@@ -3,12 +3,12 @@ import type { PriceGroup } from "@/content/types";
 export function PriceTable({ group }: { group: PriceGroup }) {
   return (
     <section id={group.id} aria-labelledby={`${group.id}-titre`}>
-      <h2 id={`${group.id}-titre`} className="text-2xl font-semibold sm:text-3xl">
+      <h2 id={`${group.id}-titre`} className="title-rule text-2xl font-semibold sm:text-3xl">
         {group.title}
       </h2>
-      <div className="-mx-5 mt-5 overflow-hidden border-y border-sb-300 sm:mx-0 sm:rounded-2xl sm:border-0 sm:ring-1 sm:ring-sb-300">
+      <div className="-mx-5 mt-5 overflow-hidden border-y border-line sm:mx-0 sm:rounded-sm sm:border-0 sm:ring-1 sm:ring-line">
       <table className="w-full text-left">
-        <thead className="bg-sb-900 text-sm text-white">
+        <thead className="bg-night text-sm text-ivory">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold sm:px-6">
               Prestation
@@ -18,14 +18,14 @@ export function PriceTable({ group }: { group: PriceGroup }) {
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-sb-300 bg-white">
+        <tbody className="divide-y divide-line bg-white">
           {group.rows.map((r) => (
-            <tr key={r.label} className="even:bg-sb-50">
+            <tr key={r.label} className="transition-colors even:bg-neutral-50 hover:bg-tint">
               <th scope="row" className="px-4 py-4 align-top font-normal text-ink sm:px-6">
                 {r.label}
               </th>
               <td className="px-4 py-4 text-right align-top whitespace-nowrap sm:px-6">
-                <span className="block font-display font-semibold text-sb-900">{r.value}</span>
+                <span className="amount block text-navy">{r.value}</span>
                 {r.note ? <span className="block text-sm whitespace-normal text-neutral-600">{r.note}</span> : null}
               </td>
             </tr>

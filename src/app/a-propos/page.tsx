@@ -20,7 +20,7 @@ export default function AProposPage() {
           <Timeline items={history.milestones} />
         </div>
       </section>
-      <section id={governance.id} aria-labelledby="gouvernance-titre" className="bg-sb-50">
+      <section id={governance.id} aria-labelledby="gouvernance-titre" className="bg-tint">
         <div className="container-sb py-12 sm:py-16 lg:py-20">
           <SectionHeading id="gouvernance-titre" title={governance.title} text={governance.text} />
           <div className="mt-10">

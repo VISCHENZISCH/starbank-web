@@ -14,7 +14,7 @@ export default function BanqueEnLignePage() {
   return (
     <>
       <PageHero {...onlineHero}>
-        <OnlineBankingButton />
+        <OnlineBankingButton tone="accent" />
       </PageHero>
 
       <section aria-labelledby="services-titre" className="container-sb py-12 sm:py-16 lg:py-20">
@@ -24,14 +24,14 @@ export default function BanqueEnLignePage() {
         </div>
       </section>
 
-      <section aria-labelledby="appli-titre" className="bg-sb-50">
+      <section aria-labelledby="appli-titre" className="bg-tint">
         <div className="container-sb grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-20">
           <div>
             <SectionHeading id="appli-titre" title={mobileApp.title} text={mobileApp.text} />
             <ul className="mt-8 space-y-4">
               {mobileApp.points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-lg text-ink">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-sb-900 text-white">
+                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-white [--icon-accent:var(--color-orange)]">
                     <Icon name="check" className="size-4" />
                   </span>
                   {p}

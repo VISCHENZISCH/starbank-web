@@ -15,13 +15,13 @@ export default function CarrieresPage() {
         <SectionHeading id="offres-emploi-titre" title="Nos offres d'emploi" />
         <ul className="mt-10 grid gap-5 md:grid-cols-2">
           {jobOffers.map((o) => (
-            <li key={o.slug} id={o.slug} className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-sb-300 sm:p-7">
-              <p className="flex flex-wrap gap-2 text-sm font-semibold text-sb-900">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-sb-50 px-2.5 py-1">
+            <li key={o.slug} id={o.slug} className="flex flex-col rounded-sm border border-line bg-white p-6 sm:p-7">
+              <p className="flex flex-wrap gap-2 text-sm font-semibold text-navy">
+                <span className="inline-flex items-center gap-1.5 rounded-xs bg-tint px-2.5 py-1">
                   <Icon name="pin" className="size-4" />
                   {o.city}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-sb-50 px-2.5 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-xs bg-tint px-2.5 py-1">
                   <Icon name="briefcase" className="size-4" />
                   {o.contract}
                 </span>
@@ -31,7 +31,7 @@ export default function CarrieresPage() {
               <ul className="mt-4 space-y-2">
                 {o.missions.map((m) => (
                   <li key={m} className="flex items-start gap-2 text-ink">
-                    <Icon name="check" className="mt-1 size-4 shrink-0 text-sb-900" />
+                    <Icon name="check" className="mt-1 size-4 shrink-0 text-navy" />
                     {m}
                   </li>
                 ))}
@@ -40,7 +40,7 @@ export default function CarrieresPage() {
           ))}
         </ul>
       </section>
-      <section id="candidature" aria-labelledby="candidature-titre" className="bg-sb-50">
+      <section id="candidature" aria-labelledby="candidature-titre" className="bg-tint">
         <div className="container-sb grid gap-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-20">
           <SectionHeading id="candidature-titre" title={applicationForm.title} text={applicationForm.text} />
           <ApplicationForm offers={jobOffers} />

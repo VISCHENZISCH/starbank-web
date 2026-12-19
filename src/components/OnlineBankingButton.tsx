@@ -1,9 +1,10 @@
 import { onlineBankingUrl } from "@/lib/env";
 import { Icon } from "./Icon";
 
-type Props = { tone?: "dark" | "light" | "outline" | "outline-light"; className?: string };
+type Props = { tone?: "accent" | "dark" | "light" | "outline" | "outline-light"; className?: string };
 
 const tones = {
+  accent: "btn-accent",
   dark: "btn-primary",
   light: "btn-light",
   outline: "btn-outline",

@@ -7,14 +7,14 @@ type Props = { eyebrow: string; title: string; text: string; links?: NavLink[]; 
 
 export function PageHero({ eyebrow, title, text, links, children }: Props) {
   return (
-    <section aria-labelledby="page-titre" className="relative overflow-hidden border-b border-neutral-200 bg-sb-50">
-      <Watermark tone="tinted" className="absolute top-1/2 right-[-4rem] hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[28rem]" />
-      <div className="container-sb relative py-12 sm:py-12 sm:py-16 lg:py-20">
-        <p className="text-sm font-semibold tracking-[0.12em] text-sb-900 uppercase">{eyebrow}</p>
-        <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-tight font-semibold sm:text-5xl lg:text-[3.5rem]">
+    <section aria-labelledby="page-titre" className="on-dark relative isolate overflow-hidden bg-night text-white">
+      <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
+      <div className="container-sb py-12 sm:py-16 lg:py-20">
+        <p className="font-semibold text-orange">{eyebrow}</p>
+        <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
           {title}
         </h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-neutral-700">{text}</p>
+        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-mist">{text}</p>
         {children ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{children}</div> : null}
         {links ? (
           <nav aria-label="Sur cette page" className="mt-10">
@@ -23,7 +23,7 @@ export function PageHero({ eyebrow, title, text, links, children }: Props) {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-flex min-h-11 items-center rounded-lg whitespace-nowrap bg-white px-4 text-sm font-semibold text-sb-900 ring-1 ring-sb-300 transition-colors hover:bg-sb-900 hover:text-white hover:ring-sb-900"
+                    className="inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-semibold whitespace-nowrap text-white ring-1 ring-white/25 transition-colors hover:bg-white hover:text-navy hover:ring-white"
                   >
                     {l.label}
                   </Link>

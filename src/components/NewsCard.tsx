@@ -7,7 +7,7 @@ export function NewsCard({ article, featured = false }: { article: Article; feat
   return (
     <article className={`group relative flex h-full gap-5 ${featured ? "flex-col" : "flex-col sm:flex-row sm:items-center"}`}>
       <div
-        className={`relative shrink-0 overflow-hidden rounded-2xl ring-1 ring-sb-300 ${
+        className={`relative shrink-0 overflow-hidden rounded-sm ring-1 ring-line ${
           featured ? "aspect-[16/9] w-full" : "aspect-[16/10] w-full sm:aspect-square sm:w-36"
         }`}
       >
@@ -15,11 +15,11 @@ export function NewsCard({ article, featured = false }: { article: Article; feat
       </div>
       <div>
         <p className="text-sm text-neutral-600">
-          <span className="font-semibold text-sb-900">{article.category}</span>, le{" "}
+          <span className="font-semibold text-orange-deep">{article.category}</span>, le{" "}
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
         <h3 className={`mt-2 leading-snug font-semibold ${featured ? "text-3xl" : "text-lg"}`}>
-          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-sb-300 group-hover:underline-offset-4">
+          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-orange group-hover:decoration-2 group-hover:underline-offset-4">
             {article.title}
           </Link>
         </h3>
