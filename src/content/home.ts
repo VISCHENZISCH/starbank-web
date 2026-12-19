@@ -10,6 +10,8 @@ export const hero = {
   text: "StarBank est la banque de proximité du Bénin : comptes, cartes, crédits et banque en ligne, avec des tarifs clairs en FCFA.",
   primary: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
   secondary: { label: "Découvrir nos offres", href: "/particuliers" },
+  /** Decorative photo: put the file in public/images/hero.jpg (landscape, 2400 px wide, people on the right). */
+  image: { src: "/images/hero.jpg", alt: "" },
   facts: [
     { icon: "pin", text: "5 agences, du nord au littoral" },
     { icon: "receipt", text: "Tous les tarifs publiés en FCFA" },
