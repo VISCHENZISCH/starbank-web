@@ -1,34 +1,64 @@
 @import "tailwindcss";
 
+/*
+ * StarBank design system.
+ * Contrast rules (measured on white / night):
+ *  - orange #F36B21 : 3.0:1 on white -> accents, rules and underlines only on light; text on dark (5.9:1).
+ *    Orange buttons carry night text (5.9:1), never white.
+ *  - gold #E8B44A and mist #AAB6C5 : dark surfaces only (9.4:1 and 8.7:1 on night).
+ *  - orange-deep #B4490E : focus ring and small orange text on light (5.4:1).
+ */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-sb-50: #f2f5f9;
-  --color-sb-300: #c9d3e0;
-  --color-sb-500: #a8813a;
-  --color-sb-900: #0a2540;
-  --color-ink: #111c2b;
-  --color-neutral-50: #fafafa;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-200: #e5e5e5;
-  --color-neutral-300: #d4d4d4;
-  --color-neutral-500: #737373;
-  --color-neutral-600: #525252;
-  --color-neutral-700: #404040;
+  --color-ivory: #f6f1e7;
+
+  /* Brand */
+  --color-night: #07182b; /* bleu nuit : header, hero, footer */
+  --color-navy: #0b2038; /* bleu profond : titres, boutons, surfaces sombres */
+  --color-orange: #f36b21; /* accent */
+  --color-orange-deep: #b4490e; /* accent lisible sur fond clair */
+  --color-gold: #e8b44a; /* détails sur fond sombre */
+  --color-mist: #aab6c5; /* texte secondaire sur fond sombre */
+
+  /* Surfaces and lines on light */
+  --color-tint: #f2f4f7;
+  --color-line: #d3dae3;
+  --color-ink: #13253b;
+
+  /* Neutrals (cool, tuned to the navy) */
+  --color-neutral-50: #f8f9fb;
+  --color-neutral-100: #eef1f5;
+  --color-neutral-200: #e3e8ee;
+  --color-neutral-300: #c5ced9;
+  --color-neutral-500: #66768a;
+  --color-neutral-600: #4a5a6d;
+  --color-neutral-700: #35455a;
+
+  /* States */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-success: #067647;
+  --color-success-soft: #e7f6ee;
 
   --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
 
-  --shadow-card: 0 1px 2px rgb(10 37 64 / 0.06);
-  --shadow-lift: 0 1px 2px rgb(10 37 64 / 0.06), 0 8px 24px -12px rgb(10 37 64 / 0.18);
-  --shadow-float: 0 1px 2px rgb(10 37 64 / 0.08), 0 6px 16px -8px rgb(10 37 64 / 0.2);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 
-  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --shadow-card: 0 1px 2px rgb(7 24 43 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(7 24 43 / 0.06), 0 12px 28px -16px rgb(7 24 43 / 0.28);
+  --shadow-float: 0 1px 2px rgb(7 24 43 / 0.08), 0 10px 24px -14px rgb(7 24 43 / 0.3);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -44,23 +74,24 @@
   }
   body {
     text-rendering: optimizeLegibility;
+    --focus: var(--color-orange-deep);
     @apply bg-white font-sans text-[1.0625rem] text-ink antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-[-0.025em] text-balance text-sb-900;
+    @apply font-display tracking-[-0.01em] text-balance text-navy;
   }
   [id] {
     scroll-margin-top: 6rem;
   }
   :focus-visible {
-    outline: 2px solid var(--color-sb-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-sb-900);
+    background: var(--color-navy);
     color: var(--color-white);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -81,30 +112,71 @@
   @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
 }
 
+/* Dark surfaces: focus ring and icon accents switch to the bright tones. */
+@utility on-dark {
+  --icon-accent: var(--color-gold);
+  --focus: var(--color-orange);
+}
+
+/* Type scale: hero > section > sub-section. */
+@utility h-hero {
+  @apply text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[4.25rem];
+}
+@utility h-section {
+  @apply text-[2.15rem] leading-[1.1] font-semibold sm:text-5xl;
+}
+@utility h-sub {
+  @apply text-[1.75rem] leading-tight font-semibold sm:text-4xl;
+}
+
+/* Short orange rule above section titles. */
+@utility title-rule {
+  &::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-bottom: 1.1rem;
+    background: var(--color-orange);
+  }
+}
+
+/* Amounts and figures: sans, tabular, easy to compare. */
+@utility amount {
+  @apply font-sans font-semibold tracking-normal tabular-nums;
+}
+
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 whitespace-nowrap text-[0.95rem] font-semibold transition-colors duration-200;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-sm px-6 whitespace-nowrap text-[0.95rem] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+}
+
+/* Main call to action: one per view. */
+@utility btn-accent {
+  @apply btn bg-orange text-night hover:bg-[#ff7d36] active:bg-[#e05d16];
+  --icon-accent: var(--color-night);
 }
 
 @utility btn-primary {
-  @apply btn bg-sb-900 text-white hover:bg-[#13365a];
+  @apply btn bg-navy text-white hover:bg-[#15304f] active:bg-night;
 }
 
 @utility btn-light {
-  @apply btn bg-white text-sb-900 hover:bg-sb-50;
+  @apply btn bg-white text-navy hover:bg-ivory active:bg-tint;
 }
 
 @utility btn-outline {
-  @apply btn border-[1.5px] border-sb-900 text-sb-900 hover:bg-sb-50;
+  @apply btn border-[1.5px] border-navy text-navy hover:bg-tint active:bg-neutral-200;
 }
 
 @utility btn-outline-light {
-  @apply btn border-[1.5px] border-sb-300 text-white hover:border-white hover:bg-white hover:text-sb-900;
+  @apply btn border-[1.5px] border-white/40 text-white hover:border-white hover:bg-white hover:text-navy;
 }
 
 @utility text-link {
-  @apply font-semibold text-sb-900 underline decoration-sb-300 decoration-2 underline-offset-[6px] transition-colors hover:decoration-sb-900;
+  @apply font-semibold text-navy underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-deep;
 }
 
-@utility on-dark {
-  --icon-accent: var(--color-sb-300);
+/* Form controls: hover, focus, invalid (after interaction) and disabled states. */
+@utility field {
+  @apply mt-1.5 min-h-12 w-full rounded-sm bg-white px-4 font-normal text-ink ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 hover:ring-neutral-500 focus:ring-2 focus:ring-navy focus:outline-none disabled:cursor-not-allowed disabled:bg-tint disabled:text-neutral-500 user-invalid:ring-2 user-invalid:ring-danger;
 }
