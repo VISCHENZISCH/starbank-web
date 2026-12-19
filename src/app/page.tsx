@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { NewsCard } from "@/components/NewsCard";
 import { OfferCard } from "@/components/OfferCard";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
+import { SegmentCarousel } from "@/components/SegmentCarousel";
 import { BalanceChart } from "@/components/Visuals";
 import { latestArticles } from "@/content/actualites";
 import { agencies } from "@/content/agences";
@@ -26,11 +27,21 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AlertBanner />
+
+      <section aria-labelledby="cartes-titre" className="bg-tint py-12 sm:py-16 lg:py-24">
+        <div className="container-sb">
+          <h2 id="cartes-titre" className="h-section title-rule max-w-[16ch]">
+            {cardsSection.title}
+          </h2>
+          <div className="mt-10 lg:mt-14">
+            <CardPicker cards={bankCards} cta={cardsSection.cta} title={cardsSection.subtitle} text={cardsSection.text} />
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="offres-titre" className="container-sb py-12 sm:py-16 lg:py-24">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <h2 id="offres-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
+          <h2 id="offres-titre" className="h-section title-rule">
             {offersSection.title}
           </h2>
           <div>
@@ -40,33 +51,21 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {offers.map((o) => (
-            <li key={o.id} className={`w-[82%] shrink-0 snap-start sm:w-auto ${o.featured ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+            <li key={o.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
               <OfferCard offer={o} />
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="cartes-titre" className="bg-sb-50 py-12 sm:py-16 lg:py-24">
-        <div className="container-sb">
-          <div className="max-w-2xl">
-            <h2 id="cartes-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
-              {cardsSection.title}
-            </h2>
-            <p className="mt-5 text-lg text-neutral-700">{cardsSection.text}</p>
-          </div>
-          <div className="mt-14">
-            <CardPicker cards={bankCards} cta={cardsSection.cta} />
-          </div>
-        </div>
-      </section>
+      <SegmentCarousel />
 
-      <section aria-labelledby="enligne-titre" className="container-sb grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-24">
+      <section aria-labelledby="enligne-titre" className="container-sb grid items-center gap-12 pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:pb-24">
         <BalanceChart data={onlineSection.chart} />
         <div>
-          <h2 id="enligne-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
+          <h2 id="enligne-titre" className="h-section title-rule">
             {onlineSection.title}
           </h2>
           {onlineSection.paragraphs.map((p) => (
@@ -83,10 +82,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="agences-titre" className="container-sb">
-        <div className="-mx-5 rounded-none sm:mx-0 grid gap-10 bg-sb-50 px-5 py-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-14">
+      <AlertBanner />
+
+      <section aria-labelledby="agences-titre" className="container-sb py-12 sm:py-16 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
-            <h2 id="agences-titre" className="text-4xl leading-tight font-semibold sm:text-5xl">
+            <h2 id="agences-titre" className="h-section title-rule">
               {agenciesSection.title}
             </h2>
             <p className="mt-5 max-w-[48ch] text-lg text-neutral-700">{agenciesSection.text}</p>
@@ -97,7 +98,7 @@ export default function HomePage() {
               {agenciesSection.link.label}
             </Link>
           </div>
-          <div className="mx-auto w-full max-w-md self-center">
+          <div className="-mx-5 self-center border-y border-line bg-tint px-4 py-8 sm:mx-0 sm:rounded-sm sm:border sm:p-10">
             <BeninMap agencies={agencies} />
           </div>
         </div>
@@ -105,10 +106,10 @@ export default function HomePage() {
 
       <HelpSection />
 
-      <section aria-labelledby="actus-titre" className="border-t border-neutral-200 py-12 sm:py-16 lg:py-24">
+      <section aria-labelledby="actus-titre" className="border-t border-line py-12 sm:py-16 lg:py-24">
         <div className="container-sb">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="actus-titre" className="text-4xl font-semibold sm:text-5xl">
+            <h2 id="actus-titre" className="h-sub title-rule">
               {newsSection.title}
             </h2>
             <Link href={newsSection.link.href} className="text-link">

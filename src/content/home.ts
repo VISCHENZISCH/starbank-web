@@ -1,40 +1,49 @@
-import type { BankCard, NavLink, Offer } from "./types";
+import type { BankCard, Offer } from "./types";
 import { compteEtoile, creditHabitat, epargneHorizon } from "./particuliers";
 import { packPro } from "./professionnels";
 import { site } from "./site";
 
 export const demoBalance = "1 250 000 FCFA";
 
-export const heroSlides: { eyebrow: string; title: string; text: string; primary: NavLink; visual: "account" | "offer" | "terminal" | "security" }[] = [
-  {
-    eyebrow: "Banque de proximité au Bénin",
-    title: "Votre étoile pour avancer, ici et maintenant.",
-    text: "Comptes, cartes, crédits et banque en ligne, avec des tarifs clairs en FCFA.",
-    primary: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
-    visual: "account",
-  },
-  {
-    eyebrow: "Compte Étoile",
-    title: "Tout votre quotidien pour 1 500 FCFA par mois.",
-    text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis dans une seule offre.",
-    primary: { label: "Découvrir l'offre", href: "/particuliers#comptes" },
-    visual: "offer",
-  },
-  {
-    eyebrow: "Professionnels",
-    title: "Le Pack Pro Étoile pour faire grandir votre activité.",
-    text: "Compte pro, terminal de paiement et virements de masse pour 7 500 FCFA par mois.",
-    primary: { label: "Voir le Pack Pro", href: "/professionnels#comptes" },
-    visual: "terminal",
-  },
-  {
-    eyebrow: "Sécurité",
-    title: "StarBank ne vous demandera jamais votre code.",
-    text: "Ni par téléphone, ni par SMS, ni par e-mail. En cas de doute, raccrochez et appelez votre agence.",
-    primary: { label: "Reconnaître une fraude", href: "/securite" },
-    visual: "security",
-  },
-];
+export const hero = {
+  title: "Votre étoile pour avancer, ici et maintenant.",
+  text: "StarBank est la banque de proximité du Bénin : comptes, cartes, crédits et banque en ligne, avec des tarifs clairs en FCFA.",
+  primary: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
+  secondary: { label: "Découvrir nos offres", href: "/particuliers" },
+  facts: [
+    { icon: "pin", text: "5 agences, du nord au littoral" },
+    { icon: "receipt", text: "Tous les tarifs publiés en FCFA" },
+    { icon: "lock", text: "Virements confirmés par code" },
+    { icon: "shield", text: "Opposition carte 7 j/7" },
+  ],
+} as const;
+
+export const segmentsSection = {
+  title: "Une banque pour chacun",
+  slides: [
+    {
+      audience: "Étudiants et jeunes actifs",
+      title: "Compte Jeune",
+      text: "Pour les 18 à 25 ans : carte, application et virements sans frais de tenue de compte.",
+      cta: { label: "Découvrir le Compte Jeune", href: "/particuliers#comptes" },
+      visual: "phone",
+    },
+    {
+      audience: "Particuliers",
+      title: "Compte Étoile",
+      text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis pour 1 500 FCFA par mois.",
+      cta: { label: "Découvrir l'offre", href: "/particuliers#comptes" },
+      visual: "offer",
+    },
+    {
+      audience: "Professionnels",
+      title: "Pack Pro Étoile",
+      text: "Compte pro, terminal de paiement et virements de masse pour 7 500 FCFA par mois.",
+      cta: { label: "Voir le Pack Pro", href: "/professionnels#comptes" },
+      visual: "terminal",
+    },
+  ],
+} as const;
 
 export const fraudAlert = {
   title: "StarBank ne vous demandera jamais votre code.",
@@ -69,6 +78,7 @@ export const offers: Offer[] = [epargneHorizon, { ...compteEtoile, featured: tru
 
 export const cardsSection = {
   title: "Une carte pour chaque usage",
+  subtitle: "Choisissez votre carte",
   text: "Comparez les plafonds et la cotisation, puis demandez votre carte en agence. Vous pouvez la bloquer à tout moment depuis l'application.",
   cta: { label: "Comparer les cartes", href: "/particuliers#cartes" },
 };
