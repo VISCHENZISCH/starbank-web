@@ -16,7 +16,7 @@ type Props = {
 };
 
 const itemClass =
-  "relative flex h-20 items-center px-2 text-[0.875rem] font-semibold text-ink transition-colors hover:text-sb-900 aria-[current=page]:text-sb-900 aria-expanded:text-sb-900 after:absolute after:inset-x-2 after:bottom-5 after:h-[3px] after:rounded-full after:scale-x-0 after:bg-sb-900 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-3.5 xl:text-[0.95rem] xl:after:inset-x-3.5";
+  "relative flex h-20 cursor-pointer items-center px-2 text-[0.875rem] font-semibold text-white/80 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-orange after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-3.5 xl:text-[0.95rem] xl:after:inset-x-3.5";
 
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref }: Props) {
   const pathname = usePathname();
@@ -62,14 +62,14 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                   aria-expanded={openMenu === item.label}
                   aria-controls={`menu-${item.href.slice(1)}`}
                   onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
-                  className={`${itemClass} ${isActive(item.href) ? "text-sb-900" : ""}`}
+                  className={`${itemClass} ${isActive(item.href) ? "text-white after:scale-x-100" : ""}`}
                 >
                   {item.label}
                 </button>
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-4 top-[calc(100%+0.5rem)] grid grid-cols-[1fr_19rem] rounded-2xl bg-white shadow-lift ring-1 ring-neutral-200 before:absolute before:inset-x-0 before:-top-3 before:h-3 sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-4 top-[calc(100%+0.5rem)] grid grid-cols-[1fr_19rem] rounded-md bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange)] before:absolute before:inset-x-0 before:-top-3 before:h-3 sm:inset-x-6 lg:inset-x-8"
                 >
                   <div className="p-8">
                     <Link
@@ -82,8 +82,8 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                     <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1">
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
-                          <Link href={l.href} onClick={close} className="group/l flex items-start gap-3 rounded-2xl px-4 py-3 transition-colors hover:bg-sb-50">
-                            <Icon name="star" className="mt-1 size-3.5 shrink-0 opacity-0 transition-opacity group-hover/l:opacity-100" />
+                          <Link href={l.href} onClick={close} className="group/l flex items-start gap-3 rounded-md px-4 py-3 transition-colors hover:bg-tint">
+                            <Icon name="star" className="mt-1 size-3.5 shrink-0 text-orange-deep opacity-0 transition-opacity group-hover/l:opacity-100" />
                             <span>
                               <span className="block font-semibold text-ink">{l.label}</span>
                               {l.description ? <span className="mt-0.5 block text-sm text-neutral-600">{l.description}</span> : null}
@@ -93,9 +93,9 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                       ))}
                     </ul>
                   </div>
-                  <div className="on-dark relative m-2 flex flex-col justify-end overflow-hidden rounded-xl bg-sb-900 p-7 text-white">
+                  <div className="on-dark relative m-2 flex flex-col justify-end overflow-hidden rounded-sm bg-night p-7 text-white">
                     <p className="relative font-display text-2xl font-semibold tracking-tight">{item.menu.promo.title}</p>
-                    <p className="relative mt-2 text-sm leading-relaxed">{item.menu.promo.text}</p>
+                    <p className="relative mt-2 text-sm leading-relaxed text-mist">{item.menu.promo.text}</p>
                     <Link href={item.menu.promo.cta.href} onClick={close} className="btn-light relative mt-6 self-start">
                       {item.menu.promo.cta.label}
                     </Link>
@@ -111,7 +111,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
             ),
           )}
         </ul>
-        <Link href={openAccount.href} className="btn-primary on-dark ml-3 min-h-11 px-4 xl:px-5">
+        <Link href={openAccount.href} className="btn-accent ml-3 min-h-11 px-4 xl:px-5">
           <Icon name="user" className="hidden size-5 xl:block" />
           {openAccount.label}
         </Link>
@@ -119,7 +119,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
 
       <button
         type="button"
-        className="inline-flex size-11 items-center justify-center rounded-full text-sb-900 hover:bg-sb-50 lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
         aria-expanded={mobileOpen}
         aria-controls="menu-mobile"
         onClick={() => setMobileOpen((v) => !v)}
@@ -128,14 +128,14 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
         <span className="sr-only">{mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
       </button>
 
-      <div id="menu-mobile" hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-neutral-200 bg-white lg:hidden">
+      <div id="menu-mobile" hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange)] lg:hidden">
         <nav aria-label="Navigation mobile" className="container-sb flex flex-col gap-6 py-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">
               <Icon name="lock" className="size-4" />
               Ma banque en ligne
             </a>
-            <Link href={openAccount.href} onClick={close} className="btn-outline">
+            <Link href={openAccount.href} onClick={close} className="btn-accent">
               {openAccount.label}
             </Link>
           </div>
@@ -146,11 +146,11 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                   <details className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {item.label}
-                      <Icon name="chevron" className="size-5 rotate-90 text-sb-900 transition-transform group-open:-rotate-90" />
+                      <Icon name="chevron" className="size-5 rotate-90 text-navy transition-transform group-open:-rotate-90" />
                     </summary>
-                    <ul className="mb-4 rounded-2xl bg-sb-50 py-1">
+                    <ul className="mb-4 rounded-md bg-tint py-1">
                       <li>
-                        <Link href={item.href} onClick={close} className="block px-4 py-3 text-sm font-bold text-sb-900">
+                        <Link href={item.href} onClick={close} className="block px-4 py-3 text-sm font-bold text-navy">
                           Tout l&apos;espace {item.label}
                         </Link>
                       </li>
@@ -166,7 +166,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 ) : (
                   <Link href={item.href} onClick={close} className="flex items-center justify-between py-4 text-lg font-semibold text-ink">
                     {item.label}
-                    <Icon name="chevron" className="size-5 text-sb-900" />
+                    <Icon name="chevron" className="size-5 text-navy" />
                   </Link>
                 )}
               </li>
@@ -181,7 +181,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
               </li>
             ))}
           </ul>
-          <a href={phoneHref} className="flex items-center gap-2 font-bold text-sb-900">
+          <a href={phoneHref} className="flex items-center gap-2 font-bold text-navy">
             <Icon name="phone" className="size-4" />
             {phone}
           </a>
