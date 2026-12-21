@@ -7,7 +7,7 @@ import type { PriceGroup } from "@/content/types";
 export function PriceTable({ group }: { group: PriceGroup }) {
   return (
     <section id={group.id} aria-labelledby={`${group.id}-titre`} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
-      <h2 id={`${group.id}-titre`} className="h-sub self-start lg:sticky lg:top-28">
+      <h2 id={`${group.id}-titre`} className="h-sub self-start lg:sticky lg:top-40">
         {group.title}
       </h2>
       <table className="w-full border-t border-line text-left">

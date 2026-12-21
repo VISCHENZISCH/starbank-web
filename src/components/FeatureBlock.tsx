@@ -25,7 +25,7 @@ export type Feature = {
  */
 export function FeatureBlock({ feature: f, reverse = false }: { feature: Feature; reverse?: boolean }) {
   return (
-    <section id={f.id} aria-labelledby={`${f.id}-titre`} className="container-sb py-2.5 sm:py-4 lg:py-12">
+    <section id={f.id} aria-labelledby={`${f.id}-titre`} className="container-sb py-2.5 sm:py-4 lg:py-6">
       <div className="grid grid-cols-[minmax(0,1fr)] items-center lg:grid-cols-12">
         <div className={`col-start-1 row-start-1 self-stretch overflow-hidden lg:col-span-8 lg:self-auto ${reverse ? "lg:col-start-5" : "lg:col-start-1"}`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}

@@ -47,7 +47,7 @@ export const totalAtms = agencies.reduce((n, a) => n + a.atms, 0);
 
 export const agenciesHero = {
   image: "/images/unsplash/banniere-agences.jpg",
-  eyebrow: "Agences et DAB",
+  eyebrow: "Agences",
   title: "Cinq agences pour vous recevoir",
   text: `Cotonou, Porto-Novo, Abomey-Calavi, Bohicon et Parakou : nos conseillers vous accueillent avec ou sans rendez-vous. ${totalAtms} distributeurs sont accessibles 24 h/24.`,
 };

@@ -15,8 +15,8 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       autoRaf: true,
       lerp: 0.11,
-      // Sticky header: 104 px tall on mobile (two rows), 80 px from lg.
-      anchors: { offset: window.innerWidth < 1024 ? -120 : -96 },
+      // Sticky header: 104 px tall on mobile, 124 px from lg (two rows each).
+      anchors: { offset: window.innerWidth < 1024 ? -120 : -140 },
       autoToggle: true,
     });
     return () => lenis.destroy();

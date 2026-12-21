@@ -1,3 +1,4 @@
+import type { FlagCode } from "@/components/Flag";
 import type { MainNavItem, NavLink } from "./types";
 
 export const site = {
@@ -15,10 +16,25 @@ export const site = {
 
 export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/ouvrir-un-compte" };
 
+/**
+ * Country selector (top bar). Only Bénin has a site; the other UEMOA countries are listed as upcoming.
+ * Edit this list to change the countries shown.
+ */
+export const countries: { code: FlagCode; name: string; current?: boolean }[] = [
+  { code: "bj", name: "Bénin", current: true },
+  { code: "bf", name: "Burkina Faso" },
+  { code: "ci", name: "Côte d'Ivoire" },
+  { code: "gw", name: "Guinée-Bissau" },
+  { code: "ml", name: "Mali" },
+  { code: "ne", name: "Niger" },
+  { code: "sn", name: "Sénégal" },
+  { code: "tg", name: "Togo" },
+];
+
 export const utilityLinks: NavLink[] = [
-  { label: "À propos", href: "/a-propos" },
+  { label: "Actualités", href: "/actualites" },
   { label: "Carrières", href: "/carrieres" },
-  { label: "Agences et DAB", href: "/agences" },
+  { label: "Agences", href: "/agences" },
   { label: "Sécurité", href: "/securite" },
   { label: "Tarifs", href: "/tarifs" },
 ];
@@ -69,7 +85,7 @@ export const mainNav: MainNavItem[] = [
     menu: {
       links: [
         { label: "Nous contacter", href: "/contact", description: "Formulaire, téléphone, FAQ" },
-        { label: "Agences et DAB", href: "/agences", description: "Adresses, horaires, carte" },
+        { label: "Agences", href: "/agences", description: "Adresses, horaires, distributeurs" },
         { label: "Sécurité", href: "/securite", description: "Hameçonnage, signalement" },
         { label: "Tarifs", href: "/tarifs", description: "Frais en FCFA et brochure PDF" },
       ],
@@ -100,7 +116,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Particuliers", href: "/particuliers" },
       { label: "Professionnels", href: "/professionnels" },
       { label: "Banque en ligne", href: "/banque-en-ligne" },
-      { label: "Agences et DAB", href: "/agences" },
+      { label: "Agences", href: "/agences" },
     ],
   },
   {

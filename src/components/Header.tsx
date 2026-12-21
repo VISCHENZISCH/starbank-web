@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { onlineBankingUrl } from "@/lib/env";
 import { mainNav, openAccount, site, utilityLinks } from "@/content/site";
-import { BeninFlag } from "./BeninFlag";
+import { CountrySelect } from "./CountrySelect";
 import { HeaderBar } from "./HeaderBar";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
 
+/**
+ * Two rows on the left (top bar, then the main navigation) with a thin rule between them;
+ * from lg the logo takes the right column across both rows.
+ */
 export function Header() {
   return (
     <HeaderBar>
@@ -16,18 +20,30 @@ export function Header() {
       >
         Aller au contenu
       </a>
-      {/* Mobile only: a thin first row with the account link and the country. */}
+      {/* Mobile and tablet: a thin first row with the account link and the country. */}
       <div className="container-sb flex h-10 items-center justify-between border-b border-white/15 text-[0.7rem] font-semibold tracking-[0.08em] uppercase lg:hidden">
         <Link href={openAccount.href} className="text-white/90 hover:text-white">
           {openAccount.label}
         </Link>
-        <p className="flex items-center gap-2 text-white/85">
-          <BeninFlag />
-          Bénin
-        </p>
+        <CountrySelect />
       </div>
-      <div className="container-sb relative flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-4">
-        <div className="flex items-center gap-2 sm:gap-3">
+      <div className="container-sb relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 lg:gap-x-6 xl:gap-x-14">
+        {/* Desktop top bar: secondary links and the country, ruled off from the main navigation. */}
+        <div className="col-start-1 row-start-1 hidden h-11 items-center justify-between gap-6 border-b border-dashed border-white/30 lg:flex">
+          <nav aria-label="Liens utiles">
+            <ul className="flex items-center gap-6 text-xs font-semibold tracking-[0.06em] text-white/75 uppercase xl:gap-8">
+              {utilityLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="transition-colors hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <CountrySelect />
+        </div>
+        <div className="col-start-1 row-start-1 flex h-16 items-center gap-2 sm:gap-3 lg:row-start-2 lg:h-20">
           <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} email={site.email} emailHref={site.emailHref} />
           <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-accent min-h-10 gap-1.5 px-3 text-[0.7rem] max-[379px]:px-2.5 lg:hidden">
             <Icon name="lock" className="-my-1 size-5 shrink-0" />
@@ -35,15 +51,9 @@ export function Header() {
             <span className="max-[379px]:sr-only">Connexion</span>
           </a>
         </div>
-        <div className="flex shrink-0 items-center gap-4 xl:gap-6">
-          <p className="hidden items-center gap-2 text-xs font-semibold tracking-[0.06em] text-white/85 uppercase lg:flex">
-            <BeninFlag />
-            <span className="sr-only xl:not-sr-only">Bénin</span>
-          </p>
-          <Link href="/" aria-label="StarBank, accueil" className="rounded-sm">
-            <Logo inverted />
-          </Link>
-        </div>
+        <Link href="/" aria-label="StarBank, accueil" className="col-start-2 row-start-1 justify-self-end rounded-sm lg:row-span-2">
+          <Logo inverted size="header" />
+        </Link>
       </div>
     </HeaderBar>
   );

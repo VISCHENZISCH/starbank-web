@@ -28,13 +28,16 @@ export function Wordmark({ inverted = false, className = "" }: { inverted?: bool
   );
 }
 
-type Props = { variant?: "full" | "mark"; size?: "md" | "xl"; className?: string; inverted?: boolean };
 
 const sizes = {
   // The mark's orbit runs almost edge to edge, so a tight gap keeps the text against the star.
   md: { gap: "gap-1", mark: "size-11 xl:size-12", text: "text-[1.45rem] xl:text-[1.65rem]" },
+  // Header: compact on mobile, from lg it spans the two rows of the header (top bar + navigation).
+  header: { gap: "gap-1 xl:gap-1.5", mark: "size-11 lg:size-14 xl:size-[4.5rem]", text: "text-[1.45rem] lg:text-[1.7rem] xl:text-[2.35rem]" },
   xl: { gap: "gap-2 sm:gap-3", mark: "size-20 sm:size-28 lg:size-36", text: "text-5xl sm:text-7xl lg:text-8xl" },
 };
+
+type Props = { variant?: "full" | "mark"; size?: keyof typeof sizes; className?: string; inverted?: boolean };
 
 export function Logo({ variant = "full", size = "md", className = "", inverted = false }: Props) {
   const s = sizes[size];

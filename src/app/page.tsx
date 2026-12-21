@@ -15,7 +15,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Light grey band, white panels: the same block for every offer, side alternating. */}
-      <div className="bg-tint py-6 sm:py-10 lg:py-14">
+      <div className="bg-tint pt-3 pb-8 sm:pt-4 sm:pb-10 lg:pt-2 lg:pb-12">
         {homeFeatures.map((f, i) => (
           <FeatureBlock key={f.id} feature={f} reverse={i % 2 === 1} />
         ))}
