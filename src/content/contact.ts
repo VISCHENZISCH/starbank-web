@@ -20,15 +20,14 @@ export const contactSection = {
     { icon: "phone", label: "Appeler", href: site.phoneHref },
     { icon: "mail", label: "E-mail", href: site.emailHref },
     { icon: "pin", label: "Agences", href: "/agences" },
-    { icon: "shield", label: "Opposition", href: site.fraudPhoneHref },
+    { icon: "shield", label: "Sécurité", href: "/securite" },
     { icon: "chat", label: "Questions", href: "#faq" },
   ],
   details: [
-    { label: "Téléphone", value: site.phone, href: site.phoneHref },
+    { label: "Téléphone", value: site.phone, href: site.phoneHref, note: "Service client et opposition carte" },
     { label: "E-mail", value: site.email, href: site.emailHref },
-    { label: "Opposition carte", value: site.fraudPhone, href: site.fraudPhoneHref, note: "7 j/7, 24 h/24" },
     { label: "Siège", value: `${head.city}, Bénin`, href: "/agences", note: head.address },
-    { label: "Horaires", value: "Lun-ven : 8 h - 18 h", note: "Samedi de 9 h à 13 h, dimanche fermé" },
+    { label: "Service client", value: "Lun-ven : 8 h - 18 h", note: "Samedi de 9 h à 13 h, dimanche fermé" },
   ],
 } as const;
 
@@ -42,7 +41,7 @@ export const faq: { id: string; title: string; items: FaqItem[] } = {
     },
     {
       question: "Que faire en cas de perte ou de vol de ma carte ?",
-      answer: `Faites immédiatement opposition au ${site.fraudPhone}, 7 j/7 et 24 h/24, ou bloquez votre carte depuis l'application.`,
+      answer: `Bloquez-la tout de suite dans l'application, à toute heure. Appelez ensuite le service client au ${site.phone} pour faire opposition : elle est gratuite.`,
     },
     {
       question: "Comment modifier mes plafonds de carte ?",

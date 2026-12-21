@@ -25,14 +25,13 @@ export const reportSteps = {
   title: "Vous pensez être victime d'une fraude ?",
   text: "Agissez vite : plus l'opposition est rapide, plus les pertes sont limitées.",
   steps: [
-    { title: "Faites opposition", text: `Appelez le ${site.fraudPhone}, 7 j/7 et 24 h/24, ou bloquez votre carte dans l'application.` },
-    { title: "Prévenez votre conseiller", text: `Contactez le service client au ${site.phone} pour sécuriser vos accès en ligne.` },
+    { title: "Bloquez votre carte", text: "Dans l'application, rubrique « Ma carte » : le blocage est immédiat, à toute heure." },
+    { title: "Faites opposition", text: `Appelez le service client au ${site.phone}. Un conseiller confirme l'opposition et sécurise vos accès en ligne.` },
     { title: "Changez vos codes", text: "Modifiez votre code secret de banque en ligne dès que possible." },
     { title: "Signalez le message", text: `Transférez le SMS ou l'e-mail frauduleux à ${site.email}, sans cliquer sur ses liens.` },
   ],
   contacts: [
-    { icon: "shield", label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
-    { icon: "phone", label: "Service client", value: site.phone, href: site.phoneHref },
+    { icon: "phone", label: "Service client et opposition", value: site.phone, href: site.phoneHref },
     { icon: "mail", label: "Signaler par e-mail", value: site.email, href: site.emailHref },
   ] as const,
 };

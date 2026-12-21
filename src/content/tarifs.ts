@@ -24,9 +24,9 @@ export const priceGroups: PriceGroup[] = [
     id: "cartes",
     title: "Cartes bancaires",
     rows: [
-      { label: "Carte Étoile", value: "5 000 FCFA", note: "par an" },
+      { label: "Carte Étoile, hors Compte Étoile", value: "5 000 FCFA", note: "par an" },
       { label: "Carte Étoile Premium", value: "25 000 FCFA", note: "par an" },
-      { label: "Carte Pro", value: "15 000 FCFA", note: "par an" },
+      { label: "Carte Pro, hors Compte Pro", value: "15 000 FCFA", note: "par an" },
       { label: "Retrait aux DAB StarBank", value: "Gratuit" },
       { label: "Retrait aux DAB d'une autre banque au Bénin", value: "300 FCFA", note: "par retrait" },
       { label: "Remplacement de carte perdue ou volée", value: "3 000 FCFA" },

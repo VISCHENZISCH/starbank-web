@@ -13,7 +13,7 @@ export const unavailable = {
   },
   clientArea: {
     title: "Espace client",
-    text: "L'accès à la banque en ligne n'est pas disponible sur ce site de démonstration. Aucun identifiant ni code ne vous sera demandé ici.",
+    text: "La banque en ligne n'est pas accessible depuis ce site vitrine. Aucun identifiant ni code ne vous sera demandé ici.",
     actions: [home, { label: "Découvrir la banque en ligne", href: "/banque-en-ligne" }],
   },
   forms: {

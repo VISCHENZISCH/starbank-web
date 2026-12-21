@@ -7,8 +7,6 @@ export const site = {
   phoneHref: "tel:+2290199841519",
   email: "vischenzisch@gmail.com",
   emailHref: "mailto:vischenzisch@gmail.com",
-  fraudPhone: "+229 01 00 00 00 99",
-  fraudPhoneHref: "tel:+2290100000099",
   hours: "Du lundi au vendredi de 8 h à 18 h, le samedi de 9 h à 13 h",
   copyrightYear: 2026,
   fictionNotice: "StarBank est une banque fictive conçue pour le laboratoire Star Lab",
@@ -77,7 +75,7 @@ export const mainNav: MainNavItem[] = [
       ],
       promo: {
         title: "Une fraude ?",
-        text: `Faites opposition 7 j/7 au ${site.fraudPhone}.`,
+        text: "Bloquez votre carte dans l'application, puis appelez le service client pour faire opposition.",
         cta: { label: "Signaler une fraude", href: "/securite#signalement" },
         image: "/images/unsplash/menu-aide.jpg",
       },
@@ -108,7 +106,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "À propos de StarBank",
     links: [
-      { label: "Notre histoire", href: "/a-propos" },
+      { label: "Le projet", href: "/a-propos" },
       { label: "Gouvernance", href: "/a-propos#gouvernance" },
       { label: "Carrières", href: "/carrieres" },
       { label: "Actualités", href: "/actualites" },

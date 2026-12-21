@@ -3,8 +3,7 @@ import { CardPicker } from "@/components/CardPicker";
 import { PageHero } from "@/components/PageHero";
 import { ProductSection } from "@/components/ProductSection";
 import { SectionHeading } from "@/components/SectionHeading";
-import { bankCards } from "@/content/home";
-import { cardsBlock, particuliersHero, particuliersSections } from "@/content/particuliers";
+import { bankCards, cardsBlock, particuliersHero, particuliersSections } from "@/content/particuliers";
 
 export const metadata: Metadata = { title: "Particuliers", description: particuliersHero.text };
 

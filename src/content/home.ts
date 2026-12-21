@@ -1,10 +1,7 @@
 import type { Feature } from "@/components/FeatureBlock";
-import type { BankCard } from "./types";
 import { compteEtoile, epargneHorizon } from "./particuliers";
 import { packPro } from "./professionnels";
 import { site } from "./site";
-
-export const demoBalance = "1 250 000 FCFA";
 
 /**
  * Home hero: full-width photo carousel. Images are placeholders from Unsplash (public/images/unsplash/),
@@ -42,7 +39,7 @@ export const fraudAlert = {
     { title: "Jamais de lien pour « débloquer » un compte", detail: "Tapez toujours vous-même l'adresse de la banque." },
   ],
   cta: { label: "Reconnaître une fraude", href: "/securite" },
-  hotline: { label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
+  hotline: { label: "Service client et opposition", value: site.phone, href: site.phoneHref },
   sms: {
     sender: "Numéro masqué",
     time: "09:41",
@@ -74,7 +71,7 @@ export const homeFeatures: Feature[] = [
     id: "epargne",
     eyebrow: "Épargne",
     title: epargneHorizon.title,
-    text: `${epargneHorizon.text} Vous gardez la main sur votre argent à tout moment.`,
+    text: `${epargneHorizon.text} Vous ajustez ou suspendez vos versements quand vous le souhaitez.`,
     figure: { value: epargneHorizon.price, label: epargneHorizon.priceNote },
     cta: { label: "Découvrir l'épargne", href: "/particuliers#epargne" },
     image: "/images/unsplash/bloc-epargne.jpg",
@@ -98,44 +95,9 @@ export const homeFeatures: Feature[] = [
   },
 ];
 
-export const bankCards: BankCard[] = [
-  {
-    id: "etoile",
-    name: "Carte Étoile",
-    tone: "white",
-    annualFee: "5 000 FCFA",
-    withdrawal: "300 000 FCFA",
-    payment: "500 000 FCFA",
-    pitch: "Pour les retraits et paiements du quotidien au Bénin.",
-  },
-  {
-    id: "premium",
-    name: "Carte Étoile Premium",
-    tone: "deep",
-    annualFee: "25 000 FCFA",
-    withdrawal: "1 000 000 FCFA",
-    payment: "2 500 000 FCFA",
-    pitch: "Plafonds relevés et paiements à l'étranger.",
-  },
-  {
-    id: "pro",
-    name: "Carte Pro",
-    tone: "blue",
-    annualFee: "15 000 FCFA",
-    withdrawal: "750 000 FCFA",
-    payment: "3 000 000 FCFA",
-    pitch: "Pour séparer les dépenses de votre entreprise.",
-  },
-];
-
 export const helpSection = {
   title: "Comment pouvons-nous vous aider ?",
   text: `Écrivez-nous ou appelez le service client : un conseiller vous répond sous 48 heures ouvrées.`,
-  channels: [
-    { icon: "phone", label: "Service client", value: site.phone, href: site.phoneHref },
-    { icon: "mail", label: "E-mail", value: site.email, href: site.emailHref },
-    { icon: "shield", label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
-  ] as const,
   hours: site.hours,
   form: {
     subjects: ["Ouvrir un compte", "Choisir une carte", "Épargne", "Crédit", "Solutions professionnelles", "Autre demande"],

@@ -1,4 +1,4 @@
-import type { NavLink, Offer, ProductSection } from "./types";
+import type { BankCard, NavLink, Offer, ProductSection } from "./types";
 
 const open: NavLink = { label: "Ouvrir ce compte", href: "/ouvrir-un-compte" };
 const advisor: NavLink = { label: "Prendre rendez-vous", href: "/contact" };
@@ -133,3 +133,33 @@ export const cardsBlock = {
   text: "Comparez les plafonds et la cotisation. Vous pouvez bloquer votre carte à tout moment depuis l'application.",
   cta: { label: "Demander une carte", href: "/ouvrir-un-compte" } satisfies NavLink,
 };
+
+export const bankCards: BankCard[] = [
+  {
+    id: "etoile",
+    name: "Carte Étoile",
+    tone: "white",
+    annualFee: "5 000 FCFA",
+    withdrawal: "300 000 FCFA",
+    payment: "500 000 FCFA",
+    pitch: "Pour les retraits et paiements du quotidien au Bénin.",
+  },
+  {
+    id: "premium",
+    name: "Carte Étoile Premium",
+    tone: "deep",
+    annualFee: "25 000 FCFA",
+    withdrawal: "1 000 000 FCFA",
+    payment: "2 500 000 FCFA",
+    pitch: "Plafonds relevés et paiements à l'étranger.",
+  },
+  {
+    id: "pro",
+    name: "Carte Pro",
+    tone: "blue",
+    annualFee: "15 000 FCFA",
+    withdrawal: "750 000 FCFA",
+    payment: "3 000 000 FCFA",
+    pitch: "Pour séparer les dépenses de votre entreprise.",
+  },
+];
