@@ -5,7 +5,7 @@ import type { TextSection } from "./types";
 export const legalHero = {
   eyebrow: "Informations légales",
   title: "Mentions légales",
-  text: "Banque fictive, Star Lab. Ce site est une démonstration et ne propose aucun service bancaire réel.",
+  text: `${site.fictionNotice}. Ce site ne propose aucun service bancaire réel.`,
 };
 
 export const legalSections: TextSection[] = [
@@ -15,7 +15,7 @@ export const legalSections: TextSection[] = [
     paragraphs: [
       "StarBank SA, société anonyme fictive au capital de 10 000 000 000 FCFA.",
       "Siège social : boulevard de la Marina, immeuble Étoile, Cotonou, Bénin.",
-      `Téléphone : ${site.phone}.`,
+      `Téléphone : ${site.phone}. E-mail : ${site.email}.`,
       site.approvalNotice,
     ],
   },
@@ -23,7 +23,7 @@ export const legalSections: TextSection[] = [
     id: "hebergeur",
     title: "Hébergeur",
     paragraphs: [
-      "Le site est hébergé sur un serveur privé virtuel exploité par le labo Star Lab, à des fins de formation.",
+      "Le site est hébergé sur un serveur privé virtuel exploité par le laboratoire Star Lab, à des fins de formation.",
       mapSource,
     ],
   },
@@ -31,9 +31,8 @@ export const legalSections: TextSection[] = [
     id: "confidentialite",
     title: "Confidentialité",
     paragraphs: [
-      "Les données saisies dans les formulaires de contact et de candidature servent uniquement à traiter votre demande.",
-      "Elles sont conservées 12 mois pour les demandes de contact et 24 mois pour les candidatures, puis supprimées.",
-      "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant au service client.",
+      "Les formulaires de contact et de candidature de ce site n'envoient aucune donnée : rien de ce que vous y saisissez n'est transmis ni conservé.",
+      `Les messages que vous nous adressez par e-mail servent uniquement à traiter votre demande. Pour toute question sur vos données, écrivez à ${site.email}.`,
     ],
   },
   {
@@ -48,7 +47,7 @@ export const legalSections: TextSection[] = [
     id: "fiction",
     title: "Banque fictive",
     paragraphs: [
-      `${site.fictionNotice}. Les noms, adresses, numéros de téléphone, tarifs et chiffres présentés sont inventés.`,
+      `${site.fictionNotice}. Les noms, adresses, agences, tarifs et chiffres présentés sont inventés.`,
       "Toute ressemblance avec une banque existante serait fortuite.",
     ],
   },

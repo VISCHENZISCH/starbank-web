@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora, Unbounded } from "next/font/google";
+import { Figtree, Sora, Unbounded } from "next/font/google";
 import { ChatButton } from "@/components/ChatButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Reveal, revealBootScript } from "@/components/Reveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
-/* Unbounded: the StarBank wordmark only. Sora: headings. Inter: body text, interface and amounts (tabular figures). */
+/* Unbounded: the StarBank wordmark only. Sora: headings. Figtree: body text, interface and amounts (tabular figures). */
 const logo = Unbounded({
   variable: "--font-unbounded",
   subsets: ["latin"],
@@ -21,7 +22,7 @@ const heading = Sora({
   display: "swap",
 });
 
-const body = Inter({
+const body = Figtree({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -29,7 +30,7 @@ const body = Inter({
 
 export const metadata: Metadata = {
   title: { default: `${site.name}, ${site.tagline.toLowerCase()}`, template: `%s | ${site.name}` },
-  description: "StarBank, banque fictive au Bénin : comptes, cartes, crédits, banque en ligne et agences. Site de démonstration du labo Star Lab.",
+  description: "StarBank, banque fictive au Bénin : comptes, cartes, crédits, banque en ligne et agences. Plateforme conçue pour le laboratoire Star Lab.",
 };
 
 export const viewport: Viewport = {
@@ -38,7 +39,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${logo.variable} ${heading.variable} ${body.variable}`}>
+    <html lang="fr" className={`${logo.variable} ${heading.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Runs before first paint so revealed sections never flash (see components/Reveal.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <Header />
         <main id="contenu" className="flex flex-1 flex-col">
@@ -47,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ChatButton />
         <SmoothScroll />
+        <Reveal />
       </body>
     </html>
   );

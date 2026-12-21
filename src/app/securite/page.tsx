@@ -22,7 +22,7 @@ export default function SecuritePage() {
       <section id="signalement" aria-labelledby="signalement-titre" className="container-sb py-12 sm:py-16 lg:py-20">
         <div className="on-dark -mx-5 rounded-none sm:mx-0 grid gap-10 bg-night px-5 py-10 text-white sm:rounded-lg sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-14">
           <div>
-            <h2 id="signalement-titre" className="h-sub title-rule text-white">
+            <h2 id="signalement-titre" className="h-sub text-white">
               {reportSteps.title}
             </h2>
             <p className="mt-4 text-lg text-mist">{reportSteps.text}</p>

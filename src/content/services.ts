@@ -1,3 +1,4 @@
+import { site } from "./site";
 import type { UnavailableService } from "./types";
 
 const home = { label: "Retour à l'accueil", href: "/" };
@@ -17,7 +18,7 @@ export const unavailable = {
   },
   forms: {
     title: "Envoi en ligne",
-    text: "L'envoi de formulaires n'est pas encore disponible. Vous pouvez nous joindre par téléphone ou en agence.",
+    text: `L'envoi de formulaires n'est pas encore disponible. Écrivez-nous à ${site.email}, appelez le ${site.phone} ou rendez-vous en agence.`,
     actions: [home, { label: "Nos agences", href: "/agences" }],
   },
 } satisfies Record<string, UnavailableService>;

@@ -7,7 +7,7 @@ export function HelpSection() {
     <section aria-labelledby="aide-titre" className="container-sb py-12 sm:py-16 lg:py-24">
       <div className="on-dark -mx-5 rounded-none sm:mx-0 grid gap-10 overflow-hidden bg-navy px-5 py-10 text-white sm:rounded-lg sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-14">
         <div className="flex flex-col">
-          <h2 id="aide-titre" className="h-section title-rule text-white">
+          <h2 id="aide-titre" className="h-section text-white">
             {helpSection.title}
           </h2>
           <p className="mt-5 max-w-md text-lg text-mist">{helpSection.text}</p>
@@ -20,7 +20,7 @@ export function HelpSection() {
                   </span>
                   <span>
                     <span className="block text-sm text-mist">{c.label}</span>
-                    <span className="amount block text-lg group-hover:underline">{c.value}</span>
+                    <span className="amount block text-lg break-all group-hover:underline">{c.value}</span>
                   </span>
                 </a>
               </li>

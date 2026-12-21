@@ -3,7 +3,7 @@ import type { PriceGroup } from "@/content/types";
 export function PriceTable({ group }: { group: PriceGroup }) {
   return (
     <section id={group.id} aria-labelledby={`${group.id}-titre`}>
-      <h2 id={`${group.id}-titre`} className="title-rule text-2xl font-semibold sm:text-3xl">
+      <h2 id={`${group.id}-titre`} className="text-2xl font-semibold sm:text-3xl">
         {group.title}
       </h2>
       <div className="-mx-5 mt-5 overflow-hidden border-y border-line sm:mx-0 sm:rounded-sm sm:border-0 sm:ring-1 sm:ring-line">

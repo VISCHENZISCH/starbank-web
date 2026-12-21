@@ -1,3 +1,4 @@
+import { site } from "./site";
 import type { JobOffer } from "./types";
 
 export const careersHero = {
@@ -60,8 +61,8 @@ export const applicationForm = {
   },
   notSent: {
     title: "Votre candidature n'a pas été envoyée",
-    text: "L'envoi en ligne n'est pas encore disponible sur ce site de démonstration : aucune donnée n'a été transmise. Vous pouvez déposer votre candidature dans l'une de nos agences.",
-    action: { label: "Trouver une agence", href: "/agences" },
+    text: `Ce formulaire n'envoie pas encore de candidature : aucune donnée n'a été transmise. Envoyez votre CV à ${site.email} en précisant l'offre visée.`,
+    action: { label: "Envoyer mon CV par e-mail", href: site.emailHref },
   },
   consent: { before: "J'accepte que mes données soient traitées selon la ", label: "politique de confidentialité", href: "/mentions-legales#confidentialite" },
 };

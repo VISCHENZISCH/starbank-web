@@ -3,13 +3,15 @@ import type { MainNavItem, NavLink } from "./types";
 export const site = {
   name: "StarBank",
   tagline: "Votre étoile pour avancer",
-  phone: "+229 01 00 00 00 00",
-  phoneHref: "tel:+2290100000000",
+  phone: "+229 01 99 84 15 19",
+  phoneHref: "tel:+2290199841519",
+  email: "vischenzisch@gmail.com",
+  emailHref: "mailto:vischenzisch@gmail.com",
   fraudPhone: "+229 01 00 00 00 99",
   fraudPhoneHref: "tel:+2290100000099",
   hours: "Du lundi au vendredi de 8 h à 18 h, le samedi de 9 h à 13 h",
   copyrightYear: 2026,
-  fictionNotice: "StarBank est une banque fictive créée pour le labo Star Lab",
+  fictionNotice: "StarBank est une banque fictive conçue pour le laboratoire Star Lab",
   approvalNotice: "Agrément bancaire fictif n° BJ-FICTIF-0000. Aucune autorité de contrôle réelle n'est concernée.",
 };
 
@@ -18,7 +20,7 @@ export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/ouvrir-
 export const utilityLinks: NavLink[] = [
   { label: "À propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
-  { label: "Agences / DAB", href: "/agences" },
+  { label: "Agences et DAB", href: "/agences" },
   { label: "Sécurité", href: "/securite" },
   { label: "Tarifs", href: "/tarifs" },
 ];
@@ -29,11 +31,11 @@ export const mainNav: MainNavItem[] = [
     href: "/particuliers",
     menu: {
       links: [
-        { label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune" },
-        { label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, plan épargne logement" },
-        { label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Premium" },
+        { label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune, Compte Essentiel" },
+        { label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, Plan Épargne Logement, Livret Étoile" },
+        { label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Étoile Premium" },
         { label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
-        { label: "Crédit consommation", href: "/particuliers#credits", description: "Équipement, études, projets" },
+        { label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
         { label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
       ],
       promo: {

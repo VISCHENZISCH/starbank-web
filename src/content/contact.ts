@@ -5,7 +5,7 @@ export const contactHero = {
   image: "/images/unsplash/banniere-contact.jpg",
   eyebrow: "Contact",
   title: "Nous contacter",
-  text: `Notre service client vous répond au ${site.phone}. ${site.hours}.`,
+  text: `Notre service client vous répond au ${site.phone} et à ${site.email}. ${site.hours}.`,
 };
 
 export const faq: { id: string; title: string; items: FaqItem[] } = {

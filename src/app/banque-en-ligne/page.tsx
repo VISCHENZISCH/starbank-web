@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { FeatureBlock } from "@/components/FeatureBlock";
 import { FeatureGrid } from "@/components/FeatureGrid";
-import { Icon } from "@/components/Icon";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { HeroScene } from "@/components/Visuals";
 import { loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
-import { demoBalance } from "@/content/home";
 
 export const metadata: Metadata = { title: "Banque en ligne", description: onlineHero.text };
 
@@ -24,25 +22,9 @@ export default function BanqueEnLignePage() {
         </div>
       </section>
 
-      <section aria-labelledby="appli-titre" className="bg-tint">
-        <div className="container-sb grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-20">
-          <div>
-            <SectionHeading id="appli-titre" title={mobileApp.title} text={mobileApp.text} />
-            <ul className="mt-8 space-y-4">
-              {mobileApp.points.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-lg text-ink">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-white [--icon-accent:var(--color-gold)]">
-                    <Icon name="check" className="size-4" />
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-sm text-neutral-600">{mobileApp.note}</p>
-          </div>
-          <HeroScene balance={demoBalance} />
-        </div>
-      </section>
+      <div className="bg-tint py-6 sm:py-10">
+        <FeatureBlock feature={mobileApp} reverse />
+      </div>
 
       <section aria-labelledby="securite-titre" className="container-sb py-12 sm:py-16 lg:py-20">
         <SectionHeading id="securite-titre" title={loginSecurity.title} text={loginSecurity.text} />

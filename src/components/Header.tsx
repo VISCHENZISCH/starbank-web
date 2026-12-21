@@ -16,7 +16,7 @@ export function Header() {
         Aller au contenu
       </a>
       <div className="container-sb relative flex h-16 items-center justify-between gap-4 lg:h-20">
-        <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} />
+        <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} email={site.email} emailHref={site.emailHref} />
         <div className="flex shrink-0 items-center gap-4 xl:gap-6">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.06em] text-white/85 uppercase">
             <BeninFlag />

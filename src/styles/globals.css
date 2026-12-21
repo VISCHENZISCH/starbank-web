@@ -126,18 +126,6 @@
   @apply text-[1.6rem] leading-tight font-semibold sm:text-[2rem];
 }
 
-/* Short gold rule above section titles. */
-@utility title-rule {
-  &::before {
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 3px;
-    margin-bottom: 1.1rem;
-    background: var(--color-gold);
-  }
-}
-
 /* Amounts and figures: sans, tabular, easy to compare. */
 @utility amount {
   @apply font-sans font-semibold tracking-normal tabular-nums;
@@ -176,4 +164,29 @@
 /* Form controls: hover, focus, invalid (after interaction) and disabled states. */
 @utility field {
   @apply mt-1.5 min-h-12 w-full rounded-sm bg-white px-4 font-normal text-ink ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 hover:ring-neutral-500 focus:ring-2 focus:ring-navy focus:outline-none disabled:cursor-not-allowed disabled:bg-tint disabled:text-neutral-500 user-invalid:ring-2 user-invalid:ring-danger;
+}
+
+/* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,
+ * which is never set under prefers-reduced-motion. The first section (hero, banner) only fades. */
+@layer base {
+  .js-reveal main section {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js-reveal main > section:first-child,
+  .js-reveal main > article:first-child section {
+    translate: none;
+  }
+  .js-reveal main section section {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .js-reveal main section[data-shown] {
+    opacity: 1;
+    translate: none;
+  }
 }

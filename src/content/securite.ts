@@ -28,10 +28,11 @@ export const reportSteps = {
     { title: "Faites opposition", text: `Appelez le ${site.fraudPhone}, 7 j/7 et 24 h/24, ou bloquez votre carte dans l'application.` },
     { title: "Prévenez votre conseiller", text: `Contactez le service client au ${site.phone} pour sécuriser vos accès en ligne.` },
     { title: "Changez vos codes", text: "Modifiez votre code secret de banque en ligne dès que possible." },
-    { title: "Signalez le message", text: "Transférez le SMS ou l'e-mail frauduleux au service client, sans cliquer sur ses liens." },
+    { title: "Signalez le message", text: `Transférez le SMS ou l'e-mail frauduleux à ${site.email}, sans cliquer sur ses liens.` },
   ],
   contacts: [
-    { icon: "shield", label: "Opposition, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
+    { icon: "shield", label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
     { icon: "phone", label: "Service client", value: site.phone, href: site.phoneHref },
+    { icon: "mail", label: "Signaler par e-mail", value: site.email, href: site.emailHref },
   ] as const,
 };

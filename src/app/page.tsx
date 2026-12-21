@@ -24,7 +24,7 @@ export default function HomePage() {
       <section aria-labelledby="actus-titre" className="border-t border-line py-12 sm:py-16 lg:py-20">
         <div className="container-sb">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="actus-titre" className="h-sub title-rule">
+            <h2 id="actus-titre" className="h-sub">
               {newsSection.title}
             </h2>
             <Link href={newsSection.link.href} className="text-link">

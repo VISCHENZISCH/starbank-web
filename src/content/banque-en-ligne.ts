@@ -1,3 +1,4 @@
+import type { Feature as FeatureBlockData } from "@/components/FeatureBlock";
 import type { Feature } from "./types";
 
 export const onlineHero = {
@@ -20,7 +21,9 @@ export const onlineServices = {
   ] satisfies Feature[],
 };
 
-export const mobileApp = {
+export const mobileApp: FeatureBlockData = {
+  id: "appli",
+  eyebrow: "Application mobile",
   title: "L'application StarBank",
   text: "Une application pensée pour les connexions lentes : elle reste rapide même en 3G et consomme peu de données.",
   points: [
@@ -29,6 +32,7 @@ export const mobileApp = {
     "Mode hors ligne pour consulter votre dernier solde",
   ],
   note: "Application fictive : elle n'est publiée sur aucune boutique d'applications.",
+  image: "/images/unsplash/bloc-application.jpg",
 };
 
 export const loginSecurity = {

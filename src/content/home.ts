@@ -42,7 +42,7 @@ export const fraudAlert = {
     { title: "Jamais de lien pour « débloquer » un compte", detail: "Tapez toujours vous-même l'adresse de la banque." },
   ],
   cta: { label: "Reconnaître une fraude", href: "/securite" },
-  hotline: { label: "Opposition et signalement, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
+  hotline: { label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
   sms: {
     sender: "Numéro masqué",
     time: "09:41",
@@ -128,17 +128,12 @@ export const bankCards: BankCard[] = [
   },
 ];
 
-export const agenciesSection = {
-  title: "Cinq agences, une même constellation",
-  text: "Du nord au littoral, nos conseillers vous reçoivent avec ou sans rendez-vous.",
-  link: { label: "Horaires et carte des agences", href: "/agences" },
-};
-
 export const helpSection = {
   title: "Comment pouvons-nous vous aider ?",
-  text: "Laissez-nous un message, un conseiller vous répond sous 48 heures ouvrées.",
+  text: `Écrivez-nous ou appelez le service client : un conseiller vous répond sous 48 heures ouvrées.`,
   channels: [
     { icon: "phone", label: "Service client", value: site.phone, href: site.phoneHref },
+    { icon: "mail", label: "E-mail", value: site.email, href: site.emailHref },
     { icon: "shield", label: "Opposition carte, 7 j/7", value: site.fraudPhone, href: site.fraudPhoneHref },
   ] as const,
   hours: site.hours,
@@ -149,8 +144,8 @@ export const helpSection = {
     action: "/api/contact",
     notSent: {
       title: "Votre message n'a pas été envoyé",
-      text: "L'envoi en ligne n'est pas encore disponible sur ce site de démonstration : aucune donnée n'a été transmise. Appelez le service client ou rendez-vous dans l'une de nos agences.",
-      action: { label: "Trouver une agence", href: "/agences" },
+      text: `Ce formulaire n'envoie pas encore de message : aucune donnée n'a été transmise. Écrivez-nous à ${site.email} ou appelez le ${site.phone}.`,
+      action: { label: "Nous écrire par e-mail", href: site.emailHref },
     },
   },
 };

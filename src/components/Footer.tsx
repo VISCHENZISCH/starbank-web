@@ -43,6 +43,12 @@ export function Footer() {
                 {site.phone}
               </a>
             </li>
+            <li>
+              <a href={site.emailHref} className="inline-flex items-center gap-2 font-medium break-all hover:underline">
+                <Icon name="mail" className="size-4 shrink-0 text-mist" />
+                {site.email}
+              </a>
+            </li>
             <li className="flex items-start gap-2 text-mist">
               <Icon name="clock" className="mt-0.5 size-4 shrink-0" />
               {site.hours}

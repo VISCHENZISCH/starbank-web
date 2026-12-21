@@ -65,7 +65,7 @@ export function AlertBanner() {
 
         </div>
         <div>
-          <h2 id="fraude-titre" className="h-section title-rule max-w-[18ch]">
+          <h2 id="fraude-titre" className="h-section max-w-[18ch]">
             {fraudAlert.title}
           </h2>
           <p className="mt-5 max-w-[54ch] text-lg text-neutral-700">{fraudAlert.text}</p>

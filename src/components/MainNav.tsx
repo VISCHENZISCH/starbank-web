@@ -13,12 +13,14 @@ type Props = {
   onlineBankingUrl: string;
   phone: string;
   phoneHref: string;
+  email: string;
+  emailHref: string;
 };
 
 const itemClass =
   "relative flex h-20 cursor-pointer items-center px-2 text-[0.8rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.875rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
-export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref }: Props) {
+export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref, email, emailHref }: Props) {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -192,6 +194,10 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
           <a href={phoneHref} className="flex items-center gap-2 font-bold text-navy">
             <Icon name="phone" className="size-4" />
             {phone}
+          </a>
+          <a href={emailHref} className="-mt-3 flex items-center gap-2 font-semibold break-all text-navy">
+            <Icon name="mail" className="size-4 shrink-0" />
+            {email}
           </a>
         </nav>
       </div>
