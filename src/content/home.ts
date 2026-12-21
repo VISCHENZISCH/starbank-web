@@ -1,5 +1,6 @@
-import type { BankCard, Offer } from "./types";
-import { compteEtoile, creditHabitat, epargneHorizon } from "./particuliers";
+import type { Feature } from "@/components/FeatureBlock";
+import type { BankCard } from "./types";
+import { compteEtoile, epargneHorizon } from "./particuliers";
 import { packPro } from "./professionnels";
 import { site } from "./site";
 
@@ -29,12 +30,6 @@ export const hero = {
       cta: { label: "Se protéger de la fraude", href: "/securite" },
       image: "/images/unsplash/hero-securite.jpg",
     },
-  ],
-  facts: [
-    { icon: "pin", text: "5 agences, du nord au littoral" },
-    { icon: "receipt", text: "Tous les tarifs publiés en FCFA" },
-    { icon: "lock", text: "Virements confirmés par code" },
-    { icon: "shield", text: "Opposition carte 7 j/7" },
   ],
 } as const;
 
@@ -88,13 +83,47 @@ export const fraudAlert = {
   },
 };
 
-export const offersSection = {
-  title: "Nos offres phares",
-  text: "Les offres que nos clients choisissent le plus souvent pour démarrer. Tous les frais sont détaillés sur la page Tarifs.",
-  link: { label: "Voir tous les tarifs", href: "/tarifs" },
-};
-
-export const offers: Offer[] = [epargneHorizon, { ...compteEtoile, featured: true }, creditHabitat, packPro];
+/**
+ * Home page body: one block per offer, all in the same image + panel layout (side alternates).
+ * Photos are Unsplash placeholders in public/images/unsplash/ (landscape ~1400×1000).
+ */
+export const homeFeatures: Feature[] = [
+  {
+    id: "comptes",
+    eyebrow: "Comptes",
+    title: compteEtoile.title,
+    text: `${compteEtoile.text} Un seul prix, sans frais cachés.`,
+    figure: { value: compteEtoile.price, label: compteEtoile.priceNote },
+    cta: { label: "Découvrir nos comptes", href: "/particuliers#comptes" },
+    image: "/images/unsplash/bloc-comptes.jpg",
+  },
+  {
+    id: "epargne",
+    eyebrow: "Épargne",
+    title: epargneHorizon.title,
+    text: `${epargneHorizon.text} Vous gardez la main sur votre argent à tout moment.`,
+    figure: { value: epargneHorizon.price, label: epargneHorizon.priceNote },
+    cta: { label: "Découvrir l'épargne", href: "/particuliers#epargne" },
+    image: "/images/unsplash/bloc-epargne.jpg",
+  },
+  {
+    id: "banque-en-ligne",
+    eyebrow: "Banque en ligne",
+    title: "Votre banque, à toute heure",
+    text: "Consultez vos comptes, faites vos virements et payez vos factures d'eau et d'électricité depuis votre téléphone. Chaque opération sensible est confirmée par un code à usage unique.",
+    cta: { label: "Découvrir la banque en ligne", href: "/banque-en-ligne" },
+    image: "/images/unsplash/bloc-en-ligne.jpg",
+  },
+  {
+    id: "professionnels",
+    eyebrow: "Professionnels",
+    title: packPro.title,
+    text: `${packPro.text} Pour les commerçants, artisans et PME.`,
+    figure: { value: packPro.price, label: packPro.priceNote },
+    cta: { label: "Découvrir l'offre pro", href: "/professionnels" },
+    image: "/images/unsplash/bloc-pro.jpg",
+  },
+];
 
 export const bankCards: BankCard[] = [
   {
@@ -125,23 +154,6 @@ export const bankCards: BankCard[] = [
     pitch: "Pour séparer les dépenses de votre entreprise.",
   },
 ];
-
-export const onlineSection = {
-  title: "Votre banque, à toute heure",
-  paragraphs: [
-    "Consultez vos comptes, faites vos virements et payez vos factures d'eau et d'électricité depuis votre téléphone ou votre ordinateur.",
-    "Chaque opération sensible est confirmée par un code à usage unique envoyé sur votre téléphone.",
-  ],
-  question: { label: "Une question ? Contactez-nous", href: "/contact" },
-  chart: {
-    balanceLabel: "Solde du compte",
-    balance: demoBalance,
-    trend: "+4,2 % ce mois-ci",
-    incoming: { label: "Virement reçu", value: "150 000 FCFA" },
-    bill: { label: "Facture d'électricité payée", value: "18 500 FCFA" },
-    months: ["Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
-  },
-};
 
 export const agenciesSection = {
   title: "Cinq agences, une même constellation",

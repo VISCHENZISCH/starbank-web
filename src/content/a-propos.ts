@@ -1,14 +1,29 @@
-import { site } from "./site";
-import type { Feature, TextSection } from "./types";
+import type { Feature } from "./types";
 
 export const aboutHero = {
+  image: "/images/unsplash/banniere-a-propos.jpg",
   eyebrow: "À propos",
-  title: "Une banque béninoise, proche de ses clients",
-  text: "StarBank accompagne les particuliers et les entreprises du Bénin avec des services simples, des tarifs publiés et cinq agences du nord au littoral.",
+  title: "Une banque simulée pour le laboratoire Star Lab",
+  text: "StarBank n'existe pas. Cette plateforme a été conçue pour le laboratoire Star Lab afin de simuler l'architecture du système d'information d'une banque.",
+};
+
+/** The Star Lab project: what this platform is and what it is not. */
+export const project = {
+  id: "projet",
+  title: "Le projet",
+  paragraphs: [
+    "Une banque repose sur un ensemble de briques qui communiquent entre elles : un site public, une banque en ligne, des services internes. StarBank reproduit cet ensemble pour que le laboratoire Star Lab puisse l'étudier dans un cadre réaliste et maîtrisé.",
+    "Ce site vitrine en est la partie publique : il présente les offres, les agences et les contacts, comme le ferait une vraie banque. Le bouton « Ma banque en ligne » mène vers les autres briques du laboratoire.",
+  ],
+  items: [
+    { icon: "home", title: "Un site public", text: "Offres, tarifs, agences et contacts, présentés comme sur le site d'une vraie banque." },
+    { icon: "lock", title: "Des briques internes", text: "La banque en ligne et les services du laboratoire, accessibles par « Ma banque en ligne »." },
+    { icon: "shield", title: "Des données fictives", text: "Noms, chiffres et agences sont inventés. Aucune donnée réelle de client n'est traitée." },
+  ] satisfies Feature[],
 };
 
 export const history = {
-  title: "Notre histoire",
+  title: "Une histoire fictive",
   milestones: [
     { year: "2012", text: "Création de StarBank à Cotonou, avec une première agence boulevard de la Marina." },
     { year: "2015", text: "Ouverture des agences de Porto-Novo et d'Abomey-Calavi." },
@@ -41,13 +56,4 @@ export const annualReport = {
     { value: "310", label: "collaborateurs" },
   ],
   note: "Le rapport annuel complet est disponible sur demande auprès de nos agences.",
-};
-
-export const approval: TextSection = {
-  id: "agrement",
-  title: "Agrément",
-  paragraphs: [
-    `${site.approvalNotice}`,
-    `${site.fictionNotice}. Aucune donnée réelle de client n'est traitée sur ce site.`,
-  ],
 };

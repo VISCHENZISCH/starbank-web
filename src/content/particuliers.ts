@@ -34,15 +34,15 @@ export const creditHabitat: Offer = {
 };
 
 export const particuliersHero = {
+  image: "/images/unsplash/banniere-particuliers.jpg",
   eyebrow: "Particuliers",
   title: "Une banque simple pour chaque étape de votre vie",
-  text: "Comptes, épargne, cartes, crédits et assurance. Des offres claires, des tarifs publiés en FCFA et un conseiller dans chacune de nos agences.",
+  text: "Comptes, épargne, cartes et crédits. Des offres claires, des tarifs publiés en FCFA et un conseiller dans chacune de nos agences.",
   links: [
     { label: "Comptes", href: "#comptes" },
     { label: "Épargne", href: "#epargne" },
     { label: "Cartes", href: "#cartes" },
     { label: "Crédits", href: "#credits" },
-    { label: "Assurance", href: "#assurance" },
   ] satisfies NavLink[],
 };
 
@@ -121,40 +121,6 @@ export const particuliersSections: ProductSection[] = [
         text: "Frais de scolarité et fournitures, remboursés en dix mois.",
         price: "10 mois",
         priceNote: "de durée de remboursement",
-        cta: advisor,
-      },
-    ],
-  },
-  {
-    id: "assurance",
-    title: "Assurance",
-    text: "Protégez votre famille et vos remboursements de crédit.",
-    offers: [
-      {
-        id: "prevoyance",
-        icon: "shield",
-        title: "Prévoyance Famille",
-        text: "Un capital versé à vos proches en cas de décès ou d'invalidité.",
-        price: "2 000 FCFA",
-        priceNote: "par mois, dès",
-        cta: advisor,
-      },
-      {
-        id: "assurance-emprunteur",
-        icon: "home",
-        title: "Assurance emprunteur",
-        text: "Vos mensualités de crédit sont prises en charge en cas d'incapacité de travail.",
-        price: "0,30 %",
-        priceNote: "du capital emprunté par an",
-        cta: advisor,
-      },
-      {
-        id: "assurance-moyens",
-        icon: "card",
-        title: "Assurance Moyens de paiement",
-        text: "Remboursement des opérations frauduleuses après perte ou vol de votre carte.",
-        price: "1 000 FCFA",
-        priceNote: "par mois",
         cta: advisor,
       },
     ],

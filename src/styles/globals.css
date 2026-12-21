@@ -43,6 +43,7 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-unbounded), var(--font-heading), ui-sans-serif, sans-serif;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -69,7 +70,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -95,9 +95,6 @@
     color: var(--color-white);
   }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {

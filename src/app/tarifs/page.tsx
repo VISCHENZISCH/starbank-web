@@ -14,7 +14,7 @@ export default function TarifsPage() {
         {priceGroups.map((g) => (
           <PriceTable key={g.id} group={g} />
         ))}
-        <p className="flex max-w-3xl items-start gap-3 rounded-sm border-l-[3px] border-gold bg-tint p-6 text-neutral-700">
+        <p className="flex max-w-3xl items-start gap-3 rounded-sm bg-tint p-6 text-neutral-700">
           <Icon name="receipt" className="size-6 shrink-0 text-navy" />
           {brochureNote}
         </p>

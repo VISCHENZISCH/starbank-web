@@ -21,7 +21,7 @@ export default function ParticuliersPage() {
           <CardPicker cards={bankCards} cta={cardsBlock.cta} />
         </div>
       </section>
-      {rest.filter((s) => s.id !== "assurance").map((s, i) => (
+      {rest.map((s, i) => (
         <ProductSection key={s.id} section={s} tinted={i % 2 === 0} />
       ))}
     </>

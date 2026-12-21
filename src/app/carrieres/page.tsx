@@ -13,22 +13,24 @@ export default function CarrieresPage() {
       <PageHero {...careersHero} />
       <section aria-labelledby="offres-emploi-titre" className="container-sb py-12 sm:py-16 lg:py-20">
         <SectionHeading id="offres-emploi-titre" title="Nos offres d'emploi" />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+        <ul className="mt-10 divide-y divide-line border-y border-line">
           {jobOffers.map((o) => (
-            <li key={o.slug} id={o.slug} className="flex flex-col rounded-sm border border-line bg-white p-6 sm:p-7">
-              <p className="flex flex-wrap gap-2 text-sm font-semibold text-navy">
-                <span className="inline-flex items-center gap-1.5 rounded-xs bg-tint px-2.5 py-1">
-                  <Icon name="pin" className="size-4" />
-                  {o.city}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xs bg-tint px-2.5 py-1">
-                  <Icon name="briefcase" className="size-4" />
-                  {o.contract}
-                </span>
-              </p>
-              <h3 className="mt-4 text-xl font-semibold">{o.title}</h3>
-              <p className="mt-2 text-neutral-700">{o.summary}</p>
-              <ul className="mt-4 space-y-2">
+            <li key={o.slug} id={o.slug} className="grid gap-4 py-7 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+              <div>
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-neutral-600">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="pin" className="size-4" />
+                    {o.city}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="briefcase" className="size-4" />
+                    {o.contract}
+                  </span>
+                </p>
+                <h3 className="mt-2 text-xl font-semibold">{o.title}</h3>
+                <p className="mt-2 text-neutral-700">{o.summary}</p>
+              </div>
+              <ul className="space-y-2 lg:pt-7">
                 {o.missions.map((m) => (
                   <li key={m} className="flex items-start gap-2 text-ink">
                     <Icon name="check" className="mt-1 size-4 shrink-0 text-navy" />

@@ -85,7 +85,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                           <Link
                             href={l.href}
                             onClick={close}
-                            className="group/l flex items-center justify-between gap-4 border-l-[3px] border-transparent px-7 py-3.5 transition-colors hover:border-gold hover:bg-white"
+                            className="group/l flex items-center justify-between gap-4 px-7 py-3.5 transition-colors hover:bg-white"
                           >
                             <span>
                               <span className="block font-semibold text-navy">{l.label}</span>
@@ -136,7 +136,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
         <span className="sr-only">{mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
       </button>
 
-      <div id="menu-mobile" hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
+      <div id="menu-mobile" data-lenis-prevent hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
         <nav aria-label="Navigation mobile" className="container-sb flex flex-col gap-6 py-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">

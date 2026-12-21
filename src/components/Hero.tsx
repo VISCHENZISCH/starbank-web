@@ -19,7 +19,7 @@ function subscribeReduced(onChange: () => void) {
  * Slides cross-fade every 7 s; autoplay stops on pause, on hover/focus and under prefers-reduced-motion.
  */
 export function Hero() {
-  const { slides, facts } = hero;
+  const { slides } = hero;
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
@@ -116,16 +116,6 @@ export function Hero() {
         </div>
       </section>
 
-      <div className="border-b border-line bg-white">
-        <ul className="container-sb grid grid-cols-1 gap-x-10 gap-y-4 py-6 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between [--icon-accent:var(--color-gold-deep)]">
-          {facts.map((f) => (
-            <li key={f.text} className="flex items-center gap-3 font-semibold text-navy">
-              <Icon name={f.icon} className="size-6 shrink-0" />
-              {f.text}
-            </li>
-          ))}
-        </ul>
-      </div>
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Feature } from "./types";
 
 export const onlineHero = {
+  image: "/images/unsplash/banniere-banque-en-ligne.jpg",
   eyebrow: "Banque en ligne",
   title: "Votre banque sur votre téléphone et votre ordinateur",
   text: "Consultez vos comptes, faites vos virements et payez vos factures à toute heure. Chaque opération sensible est confirmée par un code à usage unique.",

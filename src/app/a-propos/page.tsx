@@ -4,7 +4,7 @@ import { KeyFigures } from "@/components/KeyFigures";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Timeline } from "@/components/Timeline";
-import { aboutHero, annualReport, governance, history } from "@/content/a-propos";
+import { aboutHero, annualReport, governance, history, project } from "@/content/a-propos";
 
 export const metadata: Metadata = { title: "À propos", description: aboutHero.text };
 
@@ -12,21 +12,34 @@ export default function AProposPage() {
   return (
     <>
       <PageHero {...aboutHero} />
-      <section aria-labelledby="histoire-titre" className="container-sb py-12 sm:py-16 lg:py-20">
-        <SectionHeading id="histoire-titre" title={history.title} />
-        <div className="mt-10">
-          <Timeline items={history.milestones} />
+      <section id={project.id} aria-labelledby="projet-titre" className="container-sb py-12 sm:py-16 lg:py-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <SectionHeading id="projet-titre" title={project.title} />
+          <div className="space-y-5 text-lg text-neutral-700">
+            {project.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+        <div className="mt-12">
+          <FeatureGrid items={project.items} />
         </div>
       </section>
-      <section id={governance.id} aria-labelledby="gouvernance-titre" className="bg-tint">
+      <section aria-labelledby="histoire-titre" className="bg-tint">
         <div className="container-sb py-12 sm:py-16 lg:py-20">
-          <SectionHeading id="gouvernance-titre" title={governance.title} text={governance.text} />
+          <SectionHeading id="histoire-titre" title={history.title} />
           <div className="mt-10">
-            <FeatureGrid items={governance.items} columns={4} />
+            <Timeline items={history.milestones} />
           </div>
         </div>
       </section>
-      <section id={annualReport.id} aria-labelledby="rapport-titre" className="container-sb py-12 sm:py-16 lg:py-20">
+      <section id={governance.id} aria-labelledby="gouvernance-titre" className="container-sb py-12 sm:py-16 lg:py-20">
+        <SectionHeading id="gouvernance-titre" title={governance.title} text={governance.text} />
+        <div className="mt-10">
+          <FeatureGrid items={governance.items} columns={4} />
+        </div>
+      </section>
+      <section id={annualReport.id} aria-labelledby="rapport-titre" className="container-sb border-t border-line py-12 sm:py-16 lg:py-20">
         <SectionHeading id="rapport-titre" title={annualReport.title} text={annualReport.text} />
         <div className="mt-10">
           <KeyFigures figures={annualReport.figures} />

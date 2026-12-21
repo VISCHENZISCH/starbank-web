@@ -62,7 +62,7 @@ Le contenu vit dans `src/content/` : les composants n'en contiennent jamais.
 
 ## Identité visuelle
 
-Logo et titres en **Sora** (« Star » ivoire ou bleu profond, « Bank » or), texte, interface et montants en **Inter** (chiffres tabulaires via l'utilitaire `amount`). Boutons et menus en capitales espacées.
+Logo en **Unbounded** (« Star » ivoire ou bleu profond, « Bank » or), titres en **Sora**, texte, interface et montants en **Inter** (chiffres tabulaires via l'utilitaire `amount`). Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
 
 | Couleur | Jeton | Usage |
 |---|---|---|
@@ -75,7 +75,7 @@ Logo et titres en **Sora** (« Star » ivoire ou bleu profond, « Bank » or), t
 
 Règles de contraste : l'or (1,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `gold-deep` (5,5:1). Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-outline`, `field`, `h-hero`, `h-section`, `h-sub`, `title-rule`, `amount`.
 
-Photos provisoires : `public/images/unsplash/` (Unsplash, à remplacer). Le carrousel du hero est décrit dans `src/content/home.ts` (`hero.slides`), les photos des méga-menus dans `src/content/site.ts` (`promo.image`).
+Photos provisoires : `public/images/unsplash/` (Unsplash, à remplacer en gardant les mêmes noms). Elles sont référencées dans `src/content/home.ts` (`hero.slides`, `homeFeatures`), `src/content/site.ts` (`promo.image` des méga-menus) et dans le champ `image` des en-têtes de page (`src/content/*.ts`).
 
 ## Déploiement
 

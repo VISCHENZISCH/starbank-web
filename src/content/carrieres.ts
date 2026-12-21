@@ -1,6 +1,7 @@
 import type { JobOffer } from "./types";
 
 export const careersHero = {
+  image: "/images/unsplash/banniere-carrieres.jpg",
   eyebrow: "Carrières",
   title: "Rejoignez les équipes StarBank",
   text: "Conseillers, analystes, ingénieurs : nous recrutons des talents dans nos cinq agences et au siège de Cotonou.",

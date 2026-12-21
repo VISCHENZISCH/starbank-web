@@ -13,6 +13,7 @@ export const packPro: Offer = {
 };
 
 export const professionnelsHero = {
+  image: "/images/unsplash/banniere-professionnels.jpg",
   eyebrow: "Professionnels",
   title: "Les services bancaires de votre activité",
   text: "Commerçants, artisans, professions libérales et PME : un conseiller dédié vous accompagne pour vos encaissements, votre trésorerie et vos échanges avec l'étranger.",

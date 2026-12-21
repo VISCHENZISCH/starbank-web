@@ -2,6 +2,7 @@ import { site } from "./site";
 import type { FaqItem } from "./types";
 
 export const contactHero = {
+  image: "/images/unsplash/banniere-contact.jpg",
   eyebrow: "Contact",
   title: "Nous contacter",
   text: `Notre service client vous répond au ${site.phone}. ${site.hours}.`,

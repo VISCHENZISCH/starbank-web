@@ -3,18 +3,27 @@ import type { ReactNode } from "react";
 import type { NavLink } from "@/content/types";
 import { Watermark } from "./Watermark";
 
-type Props = { eyebrow: string; title: string; text: string; links?: NavLink[]; children?: ReactNode };
+/** `image`: optional banner photo (landscape ~2400×900, subject on the right; the left side darkens for the text). */
+type Props = { eyebrow: string; title: string; text: string; image?: string; links?: NavLink[]; children?: ReactNode };
 
-export function PageHero({ eyebrow, title, text, links, children }: Props) {
+export function PageHero({ eyebrow, title, text, image, links, children }: Props) {
   return (
     <section aria-labelledby="page-titre" className="on-dark relative isolate overflow-hidden bg-night text-white">
-      <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
-      <div className="container-sb py-12 sm:py-16 lg:py-20">
+      {image ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+          <img src={image} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover object-[70%_35%]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/70 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/70 lg:via-45% lg:to-night/10" />
+        </>
+      ) : (
+        <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
+      )}
+      <div className={`container-sb py-12 sm:py-16 lg:py-20 ${image ? "lg:py-28" : ""}`}>
         <p className="font-semibold text-gold">{eyebrow}</p>
         <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
           {title}
         </h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-mist">{text}</p>
+        <p className={`mt-5 max-w-[62ch] text-lg leading-relaxed ${image ? "text-white/90" : "text-mist"}`}>{text}</p>
         {children ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{children}</div> : null}
         {links ? (
           <nav aria-label="Sur cette page" className="mt-10">
