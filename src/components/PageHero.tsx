@@ -27,14 +27,15 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
         {children ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{children}</div> : null}
         {links ? (
           <nav aria-label="Sur cette page" className="mt-10">
-            <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            <ul className="-mx-5 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:overflow-visible sm:px-0">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-semibold whitespace-nowrap text-white ring-1 ring-white/25 transition-colors hover:bg-white hover:text-navy hover:ring-white"
+                    className="group inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-white transition-colors hover:text-gold"
                   >
-                    {l.label}
+                    {/* Thin dashed underline, gold on hover: a link, not a button. */}
+                    <span className="border-b border-dashed border-white/55 pb-1 transition-colors group-hover:border-gold">{l.label}</span>
                   </Link>
                 </li>
               ))}
