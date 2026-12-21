@@ -52,7 +52,7 @@ export const particuliersSections: ProductSection[] = [
     title: "Comptes courants",
     text: "Gérez votre argent au quotidien, en agence comme sur votre téléphone.",
     offers: [
-      { ...compteEtoile, featured: true },
+      compteEtoile,
       {
         id: "compte-jeune",
         icon: "user",

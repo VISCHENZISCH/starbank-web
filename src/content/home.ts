@@ -33,33 +33,6 @@ export const hero = {
   ],
 } as const;
 
-export const segmentsSection = {
-  title: "Une banque pour chacun",
-  slides: [
-    {
-      audience: "Étudiants et jeunes actifs",
-      title: "Compte Jeune",
-      text: "Pour les 18 à 25 ans : carte, application et virements sans frais de tenue de compte.",
-      cta: { label: "Découvrir le Compte Jeune", href: "/particuliers#comptes" },
-      visual: "phone",
-    },
-    {
-      audience: "Particuliers",
-      title: "Compte Étoile",
-      text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis pour 1 500 FCFA par mois.",
-      cta: { label: "Découvrir l'offre", href: "/particuliers#comptes" },
-      visual: "offer",
-    },
-    {
-      audience: "Professionnels",
-      title: "Pack Pro Étoile",
-      text: "Compte pro, terminal de paiement et virements de masse pour 7 500 FCFA par mois.",
-      cta: { label: "Voir le Pack Pro", href: "/professionnels#comptes" },
-      visual: "terminal",
-    },
-  ],
-} as const;
-
 export const fraudAlert = {
   title: "StarBank ne vous demandera jamais votre code.",
   text: "Les fraudeurs se font passer pour votre banque par téléphone, SMS ou e-mail. Un message qui vous presse d'agir est déjà un signal d'alerte.",

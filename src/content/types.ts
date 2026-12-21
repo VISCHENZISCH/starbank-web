@@ -11,7 +11,6 @@ export type MainNavItem = NavLink & {
 
 export type Offer = {
   id: string;
-  featured?: boolean;
   icon: IconName;
   title: string;
   text: string;

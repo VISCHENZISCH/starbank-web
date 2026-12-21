@@ -31,7 +31,7 @@ export const professionnelsSections: ProductSection[] = [
     title: "Comptes professionnels",
     text: "Séparez vos finances personnelles et professionnelles dès le premier jour.",
     offers: [
-      { ...packPro, featured: true },
+      packPro,
       {
         id: "compte-pro",
         icon: "wallet",
