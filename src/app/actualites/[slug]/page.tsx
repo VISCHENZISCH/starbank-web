@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
             Toutes les actualités
           </Link>
           <p className="mt-6 text-sm text-neutral-600">
-            <span className="font-semibold text-orange-deep">{article.category}</span>, le <time dateTime={article.date}>{formatDate(article.date)}</time>
+            <span className="font-semibold text-gold-deep">{article.category}</span>, le <time dateTime={article.date}>{formatDate(article.date)}</time>
           </p>
           <h1 className="mt-3 max-w-[24ch] text-4xl leading-tight font-semibold sm:text-5xl">{article.title}</h1>
           <p className="mt-5 max-w-[62ch] text-lg text-neutral-700">{article.excerpt}</p>

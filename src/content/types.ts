@@ -5,7 +5,8 @@ export type NavLink = { label: string; href: string };
 export type MenuLink = NavLink & { description?: string };
 
 export type MainNavItem = NavLink & {
-  menu?: { links: MenuLink[]; promo: { title: string; text: string; cta: NavLink } };
+  /** promo.image: decorative photo of the mega-menu (public/…, portrait, ~800×900). */
+  menu?: { links: MenuLink[]; promo: { title: string; text: string; cta: NavLink; image?: string } };
 };
 
 export type Offer = {
@@ -72,6 +73,8 @@ export type JobOffer = {
 
 export type UnavailableService = {
   title: string;
+  /** Page heading; defaults to "Service non disponible". */
+  heading?: string;
   text: string;
   actions: NavLink[];
 };

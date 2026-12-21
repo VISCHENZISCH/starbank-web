@@ -5,13 +5,31 @@ import { site } from "./site";
 
 export const demoBalance = "1 250 000 FCFA";
 
+/**
+ * Home hero: full-width photo carousel. Images are placeholders from Unsplash (public/images/unsplash/),
+ * landscape ~2400×1200, subject on the right: the left side darkens for the text.
+ */
 export const hero = {
-  title: "Votre étoile pour avancer, ici et maintenant.",
-  text: "StarBank est la banque de proximité du Bénin : comptes, cartes, crédits et banque en ligne, avec des tarifs clairs en FCFA.",
-  primary: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
-  secondary: { label: "Découvrir nos offres", href: "/particuliers" },
-  /** Decorative photo: put the file in public/images/hero.jpg (landscape, 2400 px wide, people on the right). */
-  image: { src: "/images/hero.jpg", alt: "" },
+  slides: [
+    {
+      title: "Votre étoile pour avancer, ici et maintenant.",
+      text: "StarBank est la banque de proximité du Bénin : comptes, cartes, crédits et banque en ligne, avec des tarifs clairs en FCFA.",
+      cta: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
+      image: "/images/hero.jpg",
+    },
+    {
+      title: "Un compte pour chaque étape de votre vie.",
+      text: "Compte Jeune, Compte Étoile, épargne et crédit : trouvez l'offre qui vous ressemble.",
+      cta: { label: "Découvrir nos offres", href: "/particuliers" },
+      image: "/images/unsplash/hero-particuliers.jpg",
+    },
+    {
+      title: "StarBank ne vous demandera jamais votre code.",
+      text: "Ni par téléphone, ni par SMS, ni par e-mail. Apprenez à repérer les tentatives de fraude.",
+      cta: { label: "Se protéger de la fraude", href: "/securite" },
+      image: "/images/unsplash/hero-securite.jpg",
+    },
+  ],
   facts: [
     { icon: "pin", text: "5 agences, du nord au littoral" },
     { icon: "receipt", text: "Tous les tarifs publiés en FCFA" },
@@ -77,13 +95,6 @@ export const offersSection = {
 };
 
 export const offers: Offer[] = [epargneHorizon, { ...compteEtoile, featured: true }, creditHabitat, packPro];
-
-export const cardsSection = {
-  title: "Une carte pour chaque usage",
-  subtitle: "Choisissez votre carte",
-  text: "Comparez les plafonds et la cotisation, puis demandez votre carte en agence. Vous pouvez la bloquer à tout moment depuis l'application.",
-  cta: { label: "Comparer les cartes", href: "/particuliers#cartes" },
-};
 
 export const bankCards: BankCard[] = [
   {
@@ -151,6 +162,11 @@ export const helpSection = {
     consent: { before: "J'accepte la ", label: "politique de confidentialité", href: "/mentions-legales#confidentialite" },
     submit: "Envoyer le message",
     action: "/api/contact",
+    notSent: {
+      title: "Votre message n'a pas été envoyé",
+      text: "L'envoi en ligne n'est pas encore disponible sur ce site de démonstration : aucune donnée n'a été transmise. Appelez le service client ou rendez-vous dans l'une de nos agences.",
+      action: { label: "Trouver une agence", href: "/agences" },
+    },
   },
 };
 

@@ -10,7 +10,7 @@ export function PageHero({ eyebrow, title, text, links, children }: Props) {
     <section aria-labelledby="page-titre" className="on-dark relative isolate overflow-hidden bg-night text-white">
       <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
       <div className="container-sb py-12 sm:py-16 lg:py-20">
-        <p className="font-semibold text-orange">{eyebrow}</p>
+        <p className="font-semibold text-gold">{eyebrow}</p>
         <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
           {title}
         </h1>

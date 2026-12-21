@@ -19,7 +19,7 @@ function Brand({ x, y, inverted = false }: { x: number; y: number; inverted?: bo
       <Mark x={x} y={y - 14} size={18} inverted={inverted} />
       <text x={x + 22} y={y} className="font-sans text-[13px] font-bold tabular-nums">
         <tspan className={inverted ? "fill-ivory" : "fill-navy"}>Star</tspan>
-        <tspan className="fill-orange">Bank</tspan>
+        <tspan className="fill-gold">Bank</tspan>
       </text>
     </g>
   );
@@ -163,7 +163,7 @@ export function TabletMockup() {
       <Mark x={546} y={188} size={26} inverted />
       <text x="386" y="204" className="font-display text-[11px] font-bold">
         <tspan className="fill-ivory">Star</tspan>
-        <tspan className="fill-orange">Bank</tspan>
+        <tspan className="fill-gold">Bank</tspan>
       </text>
       <rect x="386" y="222" width="30" height="22" rx="4" className="fill-gold" />
       <text x="386" y="280" className="fill-white font-sans text-[13px] font-semibold tracking-[0.14em] tabular-nums">4821 0000 0000 2026</text>

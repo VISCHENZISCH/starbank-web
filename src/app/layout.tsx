@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Source_Sans_3 } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
+import { ChatButton } from "@/components/ChatButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+/* Sora: logo and headings. Inter: body text, interface and amounts (tabular figures). Both are variable fonts. */
+const heading = Sora({
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const source = Source_Sans_3({
-  variable: "--font-source",
+const body = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
   display: "swap",
 });
 
@@ -30,13 +30,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${playfair.variable} ${source.variable}`}>
+    <html lang="fr" className={`${heading.variable} ${body.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <Header />
         <main id="contenu" className="flex flex-1 flex-col">
           {children}
         </main>
         <Footer />
+        <ChatButton />
       </body>
     </html>
   );

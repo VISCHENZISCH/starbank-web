@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /*
- * StarBank design system.
- * Contrast rules (measured on white / night):
- *  - orange #F36B21 : 3.0:1 on white -> accents, rules and underlines only on light; text on dark (5.9:1).
- *    Orange buttons carry night text (5.9:1), never white.
- *  - gold #E8B44A and mist #AAB6C5 : dark surfaces only (9.4:1 and 8.7:1 on night).
- *  - orange-deep #B4490E : focus ring and small orange text on light (5.4:1).
+ * StarBank design system. One accent: the gold of the star.
+ * Contrast rules (WCAG, measured):
+ *  - gold #E8B44A : text, rules and buttons on dark surfaces (9.4:1 on night). On light surfaces
+ *    it is decoration only (rules, underlines): 1.9:1 on white. Gold buttons carry night text (9.4:1).
+ *  - gold-deep #8A6216 : gold text, links and focus ring on light (5.5:1 on white, 5.0:1 on tint).
+ *  - mist #AAB6C5 : secondary text on dark only (8.7:1 on night).
  */
 @theme {
   --color-*: initial;
@@ -16,9 +16,9 @@
   /* Brand */
   --color-night: #07182b; /* bleu nuit : header, hero, footer */
   --color-navy: #0b2038; /* bleu profond : titres, boutons, surfaces sombres */
-  --color-orange: #f36b21; /* accent */
-  --color-orange-deep: #b4490e; /* accent lisible sur fond clair */
-  --color-gold: #e8b44a; /* détails sur fond sombre */
+  --color-gold: #e8b44a; /* or de l'étoile : accent unique */
+  --color-gold-bright: #f2c564; /* survol des boutons or */
+  --color-gold-deep: #8a6216; /* or lisible sur fond clair : texte, liens, focus */
   --color-mist: #aab6c5; /* texte secondaire sur fond sombre */
 
   /* Surfaces and lines on light */
@@ -41,8 +41,8 @@
   --color-success: #067647;
   --color-success-soft: #e7f6ee;
 
-  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -74,14 +74,14 @@
   }
   body {
     text-rendering: optimizeLegibility;
-    --focus: var(--color-orange-deep);
-    @apply bg-white font-sans text-[1.0625rem] text-ink antialiased;
+    --focus: var(--color-gold-deep);
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-[-0.01em] text-balance text-navy;
+    @apply font-display font-semibold tracking-[-0.02em] text-balance text-navy;
   }
   [id] {
     scroll-margin-top: 6rem;
@@ -115,7 +115,7 @@
 /* Dark surfaces: focus ring and icon accents switch to the bright tones. */
 @utility on-dark {
   --icon-accent: var(--color-gold);
-  --focus: var(--color-orange);
+  --focus: var(--color-gold);
 }
 
 /* Type scale: hero > section > sub-section. */
@@ -123,13 +123,13 @@
   @apply text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[4.25rem];
 }
 @utility h-section {
-  @apply text-[2.15rem] leading-[1.1] font-semibold sm:text-5xl;
+  @apply text-[2rem] leading-[1.12] font-semibold sm:text-[2.6rem];
 }
 @utility h-sub {
-  @apply text-[1.75rem] leading-tight font-semibold sm:text-4xl;
+  @apply text-[1.6rem] leading-tight font-semibold sm:text-[2rem];
 }
 
-/* Short orange rule above section titles. */
+/* Short gold rule above section titles. */
 @utility title-rule {
   &::before {
     content: "";
@@ -137,7 +137,7 @@
     width: 3rem;
     height: 3px;
     margin-bottom: 1.1rem;
-    background: var(--color-orange);
+    background: var(--color-gold);
   }
 }
 
@@ -147,12 +147,12 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-sm px-6 whitespace-nowrap text-[0.95rem] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-sm px-6 text-sm font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
 }
 
 /* Main call to action: one per view. */
 @utility btn-accent {
-  @apply btn bg-orange text-night hover:bg-[#ff7d36] active:bg-[#e05d16];
+  @apply btn bg-gold text-night hover:bg-gold-bright active:bg-[#d9a43a];
   --icon-accent: var(--color-night);
 }
 
@@ -173,7 +173,7 @@
 }
 
 @utility text-link {
-  @apply font-semibold text-navy underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-deep;
+  @apply font-semibold text-navy underline decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-gold-deep;
 }
 
 /* Form controls: hover, focus, invalid (after interaction) and disabled states. */

@@ -1,11 +1,50 @@
+"use client";
+
 import Link from "next/link";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { applicationForm } from "@/content/carrieres";
 import type { JobOffer } from "@/content/types";
+import { Icon } from "./Icon";
+import { NotSentNotice } from "./NotSentNotice";
+
+function fileError(file: File | undefined) {
+  const { errors, maxBytes } = applicationForm.file;
+  if (!file) return "";
+  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  if (!isPdf) return errors.type;
+  if (file.size > maxBytes) return errors.size;
+  return "";
+}
 
 export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
   const f = applicationForm;
+  const [fileName, setFileName] = useState("");
+  const [error, setError] = useState("");
+  const [notSent, setNotSent] = useState(false);
+
+  function onFileChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    const message = fileError(file);
+    e.target.setCustomValidity(message);
+    setFileName(file?.name ?? "");
+    setError(message);
+    setNotSent(false);
+  }
+
+  // Online sending is not available yet (static site): say so instead of posting into the void.
+  function onSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setNotSent(true);
+  }
+
   return (
-    <form action={f.action} method="post" encType="multipart/form-data" className="-mx-5 grid gap-4 border-y border-line bg-white px-5 py-6 sm:mx-0 sm:grid-cols-2 sm:rounded-md sm:border-0 sm:p-8 sm:ring-1 sm:ring-line">
+    <form
+      action={f.action}
+      method="post"
+      encType="multipart/form-data"
+      onSubmit={onSubmit}
+      className="-mx-5 grid gap-4 border-y border-line bg-white px-5 py-6 sm:mx-0 sm:grid-cols-2 sm:rounded-md sm:border-0 sm:p-8 sm:ring-1 sm:ring-line"
+    >
       <label className="text-sm font-semibold text-ink">
         Nom complet
         <input name="nom" required autoComplete="name" className="field" />
@@ -28,16 +67,33 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
           <option value="spontanee">{f.spontaneous}</option>
         </select>
       </label>
-      <label className="text-sm font-semibold text-ink sm:col-span-2">
-        CV au format PDF, 2 Mo maximum
-        <input
-          name="cv"
-          type="file"
-          required
-          accept=".pdf,application/pdf"
-          className="mt-1.5 block w-full rounded-sm bg-white p-2 text-sm text-neutral-700 ring-1 ring-neutral-300 file:mr-4 file:rounded-md file:border-0 file:bg-navy file:px-4 file:py-2 file:font-semibold file:text-white focus:ring-2 focus:ring-navy focus:outline-none user-invalid:ring-2 user-invalid:ring-danger"
-        />
-      </label>
+      <div className="sm:col-span-2">
+        <label className="text-sm font-semibold text-ink">
+          {f.file.label}
+          <input
+            name="cv"
+            type="file"
+            required
+            accept=".pdf,application/pdf"
+            onChange={onFileChange}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "cv-erreur" : undefined}
+            className="peer sr-only"
+          />
+          <span
+            className={`mt-1.5 flex min-h-12 cursor-pointer items-center gap-4 rounded-sm bg-white p-2 font-normal ring-1 transition-shadow hover:ring-neutral-500 peer-focus-visible:ring-2 peer-focus-visible:ring-navy ${error ? "ring-2 ring-danger" : "ring-neutral-300"}`}
+          >
+            <span className="rounded-sm bg-navy px-4 py-2 text-sm font-semibold text-white">{f.file.button}</span>
+            <span className={`min-w-0 truncate text-sm ${fileName ? "text-ink" : "text-neutral-500"}`}>{fileName || f.file.empty}</span>
+          </span>
+        </label>
+        {error ? (
+          <p id="cv-erreur" className="mt-2 flex items-start gap-2 text-sm text-danger">
+            <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
+            {error}
+          </p>
+        ) : null}
+      </div>
       <div aria-hidden="true" className="hidden">
         <input name="site_web" tabIndex={-1} autoComplete="off" />
       </div>
@@ -53,6 +109,9 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
       <button type="submit" className="btn-primary sm:col-span-2">
         {f.submit}
       </button>
+      <div role="status" className="sm:col-span-2 empty:hidden">
+        {notSent ? <NotSentNotice notice={f.notSent} /> : null}
+      </div>
     </form>
   );
 }

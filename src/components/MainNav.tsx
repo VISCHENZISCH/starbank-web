@@ -16,7 +16,7 @@ type Props = {
 };
 
 const itemClass =
-  "relative flex h-20 cursor-pointer items-center px-2 text-[0.875rem] font-semibold text-white/80 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-orange after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-3.5 xl:text-[0.95rem] xl:after:inset-x-3.5";
+  "relative flex h-20 cursor-pointer items-center px-2 text-[0.8rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.875rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref }: Props) {
   const pathname = usePathname();
@@ -53,6 +53,13 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
   return (
     <>
       <nav ref={navRef} aria-label="Navigation principale" className="hidden items-center lg:flex">
+        <Link href={openAccount.href} className="btn-accent mr-2 min-h-11 px-3.5 text-xs xl:mr-5 xl:px-5 xl:text-sm">
+          <Icon name="lock" className="size-4" />
+          {openAccount.label}
+        </Link>
+        <Link href="/" aria-label="Accueil" aria-current={pathname === "/" ? "page" : undefined} className={`${itemClass} px-2.5`}>
+          <Icon name="home" className="size-5" />
+        </Link>
         <ul className="flex items-center">
           {items.map((item) =>
             item.menu ? (
@@ -69,34 +76,39 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-4 top-[calc(100%+0.5rem)] grid grid-cols-[1fr_19rem] rounded-md bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange)] before:absolute before:inset-x-0 before:-top-3 before:h-3 sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-5 top-full grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] overflow-hidden bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold-deep)] sm:inset-x-6 lg:inset-x-8"
                 >
-                  <div className="p-8">
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      className="text-link font-display text-lg"
-                    >
-                      Tout l&apos;espace {item.label}
-                    </Link>
-                    <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1">
+                  <div className="bg-tint py-3">
+                    <ul>
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
-                          <Link href={l.href} onClick={close} className="group/l flex items-start gap-3 rounded-md px-4 py-3 transition-colors hover:bg-tint">
-                            <Icon name="star" className="mt-1 size-3.5 shrink-0 text-orange-deep opacity-0 transition-opacity group-hover/l:opacity-100" />
+                          <Link
+                            href={l.href}
+                            onClick={close}
+                            className="group/l flex items-center justify-between gap-4 border-l-[3px] border-transparent px-7 py-3.5 transition-colors hover:border-gold hover:bg-white"
+                          >
                             <span>
-                              <span className="block font-semibold text-ink">{l.label}</span>
+                              <span className="block font-semibold text-navy">{l.label}</span>
                               {l.description ? <span className="mt-0.5 block text-sm text-neutral-600">{l.description}</span> : null}
                             </span>
+                            <Icon name="chevron" className="size-4 shrink-0 text-neutral-500 transition-transform group-hover/l:translate-x-0.5 group-hover/l:text-navy" />
                           </Link>
                         </li>
                       ))}
                     </ul>
+                    <Link href={item.href} onClick={close} className="text-link mx-7 mt-3 mb-2 inline-block text-sm">
+                      Tout l&apos;espace {item.label}
+                    </Link>
                   </div>
-                  <div className="on-dark relative m-2 flex flex-col justify-end overflow-hidden rounded-sm bg-night p-7 text-white">
-                    <p className="relative font-display text-2xl font-semibold tracking-tight">{item.menu.promo.title}</p>
-                    <p className="relative mt-2 text-sm leading-relaxed text-mist">{item.menu.promo.text}</p>
-                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-light relative mt-6 self-start">
+                  <div className="on-dark relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden bg-night p-8 text-white">
+                    {item.menu.promo.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+                      <img src={item.menu.promo.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
+                    ) : null}
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/0" />
+                    <p className="font-display text-2xl font-bold">{item.menu.promo.title}</p>
+                    <p className="mt-2 max-w-[38ch] text-white/90">{item.menu.promo.text}</p>
+                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-6 self-start">
                       {item.menu.promo.cta.label}
                     </Link>
                   </div>
@@ -111,15 +123,11 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
             ),
           )}
         </ul>
-        <Link href={openAccount.href} className="btn-accent ml-3 min-h-11 px-4 xl:px-5">
-          <Icon name="user" className="hidden size-5 xl:block" />
-          {openAccount.label}
-        </Link>
       </nav>
 
       <button
         type="button"
-        className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
+        className="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
         aria-expanded={mobileOpen}
         aria-controls="menu-mobile"
         onClick={() => setMobileOpen((v) => !v)}
@@ -128,7 +136,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
         <span className="sr-only">{mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
       </button>
 
-      <div id="menu-mobile" hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange)] lg:hidden">
+      <div id="menu-mobile" hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
         <nav aria-label="Navigation mobile" className="container-sb flex flex-col gap-6 py-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">

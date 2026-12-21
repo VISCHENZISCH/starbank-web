@@ -7,7 +7,7 @@ import { OnlineBankingButton } from "./OnlineBankingButton";
 export function Footer() {
   return (
     <footer className="on-dark text-white">
-      <div className="bg-orange text-night">
+      <div className="bg-gold text-night">
         <div className="container-sb flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-3 font-semibold">
             <Icon name="alert" className="size-5 shrink-0 [--icon-accent:var(--color-night)]" />

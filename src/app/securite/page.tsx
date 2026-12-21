@@ -29,7 +29,7 @@ export default function SecuritePage() {
             <ol className="mt-8 space-y-6">
               {reportSteps.steps.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-orange font-semibold text-night">{i + 1}</span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold font-semibold text-night">{i + 1}</span>
                   <span>
                     <span className="block font-display text-lg font-semibold">{s.title}</span>
                     <span className="block text-mist">{s.text}</span>
@@ -41,7 +41,7 @@ export default function SecuritePage() {
           <ul className="space-y-4 self-center">
             {reportSteps.contacts.map((c) => (
               <li key={c.label}>
-                <a href={c.href} className="flex items-center gap-4 rounded-sm bg-white p-5 text-navy transition-colors hover:bg-ivory [--focus:var(--color-orange)] [--icon-accent:var(--color-orange)]">
+                <a href={c.href} className="flex items-center gap-4 rounded-sm bg-white p-5 text-navy transition-colors hover:bg-ivory [--focus:var(--color-gold)] [--icon-accent:var(--color-gold)]">
                   <span className="flex size-12 items-center justify-center rounded-full bg-tint">
                     <Icon name={c.icon} className="size-6" />
                   </span>

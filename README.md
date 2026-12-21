@@ -62,18 +62,20 @@ Le contenu vit dans `src/content/` : les composants n'en contiennent jamais.
 
 ## Identité visuelle
 
-Logo et titres en **Playfair Display** (« Star » ivoire ou bleu profond, « Bank » orange), texte, interface et montants en **Source Sans 3** (chiffres tabulaires via l'utilitaire `amount`).
+Logo et titres en **Sora** (« Star » ivoire ou bleu profond, « Bank » or), texte, interface et montants en **Inter** (chiffres tabulaires via l'utilitaire `amount`). Boutons et menus en capitales espacées.
 
 | Couleur | Jeton | Usage |
 |---|---|---|
 | ![#07182B](https://img.shields.io/badge/-07182B-07182B) | `night` | Bleu nuit : header, hero, en-têtes de page, footer |
 | ![#0B2038](https://img.shields.io/badge/-0B2038-0B2038) | `navy` | Bleu profond : titres, boutons secondaires, surfaces sombres |
-| ![#F36B21](https://img.shields.io/badge/-F36B21-F36B21) | `orange` | Accent : CTA principal (texte bleu nuit), filets, soulignements |
-| ![#E8B44A](https://img.shields.io/badge/-E8B44A-E8B44A) | `gold` | Détails sur fond sombre uniquement (orbite du logo, puce de carte) |
+| ![#E8B44A](https://img.shields.io/badge/-E8B44A-E8B44A) | `gold` | Or de l'étoile, accent unique : CTA principal (texte bleu nuit), filets, soulignements, texte sur fond sombre |
+| ![#8A6216](https://img.shields.io/badge/-8A6216-8A6216) | `gold-deep` | Or lisible sur fond clair : liens, petit texte, anneau de focus |
 | ![#AAB6C5](https://img.shields.io/badge/-AAB6C5-AAB6C5) | `mist` | Texte secondaire sur fond sombre uniquement |
 | ![#F2F4F7](https://img.shields.io/badge/-F2F4F7-F2F4F7) | `tint` / `line` | Fonds de section clairs, bordures |
 
-Règles de contraste : l'orange (3,0:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `orange-deep` (#B4490E, 5,4:1), qui sert aussi d'anneau de focus. Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-outline`, `field`, `h-hero`, `h-section`, `h-sub`, `title-rule`, `amount`.
+Règles de contraste : l'or (1,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `gold-deep` (5,5:1). Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-outline`, `field`, `h-hero`, `h-section`, `h-sub`, `title-rule`, `amount`.
+
+Photos provisoires : `public/images/unsplash/` (Unsplash, à remplacer). Le carrousel du hero est décrit dans `src/content/home.ts` (`hero.slides`), les photos des méga-menus dans `src/content/site.ts` (`promo.image`).
 
 ## Déploiement
 

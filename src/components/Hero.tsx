@@ -1,83 +1,131 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+"use client";
+
 import Link from "next/link";
-import { demoBalance, hero } from "@/content/home";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { hero } from "@/content/home";
 import { Icon } from "./Icon";
-import { STAR } from "./Logo";
-import { HeroScene } from "./Visuals";
 
-const crisp = { vectorEffect: "non-scaling-stroke" } as const;
+const DELAY = 7000;
+const reducedQuery = "(prefers-reduced-motion: reduce)";
 
-/** Checked at build time (static export): drop a photo at public/images/hero.jpg to switch the hero to photo mode. */
-const hasPhoto = existsSync(join(process.cwd(), "public", hero.image.src));
-
-function PhotoBackground() {
-  return (
-    <>
-      {/* Desktop: the photo sits on the right ~78 % and its left edge melts into bleu nuit, so the text keeps a calm field. */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-      <img
-        src={hero.image.src}
-        alt={hero.image.alt}
-        className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[55%_30%] lg:w-[78%]"
-        fetchPriority="high"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-night/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-night lg:from-[24%] lg:via-night/60 lg:via-[40%] lg:to-transparent lg:to-[64%]"
-      />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night/80 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-night/95 to-transparent" />
-    </>
-  );
+function subscribeReduced(onChange: () => void) {
+  const mq = window.matchMedia(reducedQuery);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }
 
-function IllustratedBackground() {
-  return (
-    <>
-      <svg viewBox="5 5 22 21" fill="none" aria-hidden="true" className="absolute top-8 right-[-12rem] -z-10 hidden w-[48rem] sm:block lg:right-[-8rem]">
-        <path d={STAR} className="stroke-white/[0.07]" strokeWidth="1.25" strokeLinejoin="round" {...crisp} />
-      </svg>
-      <div className="absolute right-[2%] bottom-24 -z-10 hidden w-[34rem] lg:block xl:right-[6%]">
-        <HeroScene balance={demoBalance} />
-      </div>
-    </>
-  );
-}
-
+/**
+ * Full-width photo carousel under the transparent header (home page only).
+ * Slides cross-fade every 7 s; autoplay stops on pause, on hover/focus and under prefers-reduced-motion.
+ */
 export function Hero() {
-  return (
-    <section aria-labelledby="hero-titre" className="on-dark relative isolate -mt-16 overflow-hidden bg-night text-white lg:-mt-20">
-      {hasPhoto ? <PhotoBackground /> : <IllustratedBackground />}
+  const { slides, facts } = hero;
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
+  const running = playing && !held && !reduced;
 
-      <div className="container-sb flex min-h-[38rem] flex-col pt-16 sm:min-h-[42rem] lg:min-h-[46rem] lg:pt-20">
-        <div className="flex flex-1 items-center py-14 lg:py-16">
-          <div className="max-w-xl">
-            <h1 id="hero-titre" className="text-[2.75rem] leading-[1.04] font-normal text-white sm:text-6xl lg:text-[4.5rem]">
-              {hero.title}
-            </h1>
-            <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-white/85">{hero.text}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={hero.primary.href} className="btn-accent min-h-11 px-5 text-sm tracking-[0.08em] uppercase">
-                {hero.primary.label}
-                <Icon name="chevron" className="size-4" />
-              </Link>
-              <Link href={hero.secondary.href} className="btn-outline-light min-h-11 px-5 text-sm tracking-[0.08em] uppercase">
-                {hero.secondary.label}
-              </Link>
-            </div>
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % slides.length), DELAY);
+    return () => window.clearTimeout(id);
+  }, [running, active, slides.length]);
+
+  return (
+    <>
+      <section
+        aria-roledescription="carrousel"
+        aria-label="À la une"
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+        className="on-dark relative isolate -mt-16 overflow-hidden bg-night text-white lg:-mt-20"
+      >
+        {slides.map((s, i) => (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+          <img
+            key={s.image}
+            src={s.image}
+            alt=""
+            fetchPriority={i === 0 ? "high" : "low"}
+            loading={i === 0 ? "eager" : "lazy"}
+            className={`absolute inset-0 -z-20 size-full object-cover object-[62%_30%] transition-[opacity,scale] duration-[1200ms] ease-out ${
+              i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+            }`}
+          />
+        ))}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/60 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/55 lg:via-45% lg:to-transparent lg:to-75%" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-night/85 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-night/80 to-transparent" />
+
+        <div className="container-sb flex min-h-[36rem] flex-col pt-16 sm:min-h-[40rem] lg:min-h-[44rem] lg:pt-20">
+          <div className="grid flex-1 items-center py-14">
+            {slides.map((s, i) => {
+              const current = i === active;
+              const Title = i === 0 ? "h1" : "h2";
+              return (
+                <div
+                  key={s.title}
+                  role="group"
+                  aria-roledescription="diapositive"
+                  aria-label={`${i + 1} sur ${slides.length}`}
+                  aria-hidden={!current}
+                  inert={!current}
+                  className={`col-start-1 row-start-1 max-w-2xl transition-[opacity,translate] duration-700 ease-out ${
+                    current ? "translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+                  }`}
+                >
+                  <Title className="text-[2.4rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.6rem]">{s.title}</Title>
+                  <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
+                  <Link href={s.cta.href} className="btn-accent mt-8">
+                    {s.cta.label}
+                    <Icon name="chevron" className="size-4" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-center gap-4 pb-8">
+            <ul className="flex items-center">
+              {slides.map((s, i) => (
+                <li key={s.title}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-label={`Afficher la diapositive ${i + 1}`}
+                    aria-current={i === active ? "true" : undefined}
+                    className="flex h-8 cursor-pointer items-center px-1.5"
+                  >
+                    <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-8 bg-gold" : "w-1.5 bg-white/60 hover:bg-white"}`} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => setPlaying((p) => !p)}
+              aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
+            >
+              <Icon name={playing ? "pause" : "play"} className="size-4" />
+            </button>
           </div>
         </div>
+      </section>
 
-        <ul className="grid grid-cols-1 gap-x-10 gap-y-4 border-t border-white/15 py-7 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:py-9">
-          {hero.facts.map((f) => (
-            <li key={f.text} className="flex items-center gap-3 text-base font-semibold text-white lg:text-lg">
-              <Icon name={f.icon} className="size-6 shrink-0 text-white/70" />
+      <div className="border-b border-line bg-white">
+        <ul className="container-sb grid grid-cols-1 gap-x-10 gap-y-4 py-6 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between [--icon-accent:var(--color-gold-deep)]">
+          {facts.map((f) => (
+            <li key={f.text} className="flex items-center gap-3 font-semibold text-navy">
+              <Icon name={f.icon} className="size-6 shrink-0" />
               {f.text}
             </li>
           ))}
         </ul>
       </div>
-    </section>
+    </>
   );
 }

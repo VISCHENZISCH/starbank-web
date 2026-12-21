@@ -100,7 +100,7 @@ export function HeroScene({ balance }: { balance: string }) {
 
 const cardTone = {
   white: { box: "bg-ivory text-navy ring-1 ring-line", orbit: "stroke-gold", sub: "text-neutral-600", inverted: false },
-  blue: { box: "bg-navy text-ivory ring-1 ring-white/10", orbit: "stroke-orange", sub: "text-mist", inverted: true },
+  blue: { box: "bg-navy text-ivory ring-1 ring-white/10", orbit: "stroke-gold", sub: "text-mist", inverted: true },
   deep: { box: "bg-night text-ivory ring-1 ring-gold/60", orbit: "stroke-gold", sub: "text-mist", inverted: true },
 };
 
@@ -135,14 +135,14 @@ export function BalanceChart({ data }: { data: { balanceLabel: string; balance: 
   return (
     <div aria-hidden="true" className="on-dark relative -mx-5 overflow-hidden bg-night px-5 pt-28 pb-6 text-white sm:mx-0 sm:rounded-lg sm:px-8">
       <svg viewBox="0 0 520 240" fill="none" className="w-full">
-        <path d="M0 200 C 60 190 80 150 130 160 S 210 120 250 130 S 330 70 380 88 S 470 30 520 24" className="stroke-orange" strokeWidth="2.5" />
+        <path d="M0 200 C 60 190 80 150 130 160 S 210 120 250 130 S 330 70 380 88 S 470 30 520 24" className="stroke-gold" strokeWidth="2.5" />
         {[
           [130, 160],
           [250, 130],
           [380, 88],
         ].map(([x, y]) => (
           <g key={x}>
-            <circle cx={x} cy={y} r="13" className="fill-night stroke-orange" strokeWidth="2" />
+            <circle cx={x} cy={y} r="13" className="fill-night stroke-gold" strokeWidth="2" />
             <path d={`M${x} ${y - 6}Q${x} ${y} ${x + 6} ${y}Q${x} ${y} ${x} ${y + 6}Q${x} ${y} ${x - 6} ${y}Q${x} ${y} ${x} ${y - 6}Z`} className="fill-white" />
           </g>
         ))}

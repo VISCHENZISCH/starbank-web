@@ -13,17 +13,17 @@ export function StarMark({ className, inverted = false }: MarkProps) {
       <path d={STAR} strokeWidth="1.4" strokeLinejoin="round" className={inverted ? "fill-ivory stroke-ivory" : "fill-navy stroke-navy"} />
       <path d={ORBIT_FRONT} fill="none" className={knockout} strokeWidth="4.4" strokeLinecap="round" />
       <path d={ORBIT_FRONT} fill="none" className="stroke-gold" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="24.86" cy="17.88" r="2.1" strokeWidth="1.4" className={`fill-orange ${knockout}`} />
+      <circle cx="24.86" cy="17.88" r="2.1" strokeWidth="1.4" className={`fill-gold ${knockout}`} />
     </svg>
   );
 }
 
-/** The serif wordmark on its own: "Star" ivory (navy on light), "Bank" orange. */
+/** The wordmark on its own (Sora bold): "Star" ivory (navy on light), "Bank" gold (deep gold on light). */
 export function Wordmark({ inverted = false, className = "" }: { inverted?: boolean; className?: string }) {
   return (
-    <span className={`font-display leading-none font-bold tracking-[0.005em] ${className}`}>
+    <span className={`font-display leading-none font-bold tracking-[-0.035em] ${className}`}>
       <span className={inverted ? "text-ivory" : "text-navy"}>Star</span>
-      <span className="text-orange">Bank</span>
+      <span className={inverted ? "text-gold" : "text-gold-deep"}>Bank</span>
     </span>
   );
 }

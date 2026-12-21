@@ -30,6 +30,7 @@ const icons = {
     accent: spark(17.5, 6.5, 2.6),
   },
   mail: { line: "M5.5 6.5h9M4 9v8.5A1.5 1.5 0 0 0 5.5 19h13a1.5 1.5 0 0 0 1.5-1.5V12M4.5 8.5l7.5 5.5 3.5-2.6", accent: dot(19, 6.5, 2.4) },
+  chat: { line: "M6.5 4.75h11a2.25 2.25 0 0 1 2.25 2.25v7.5a2.25 2.25 0 0 1-2.25 2.25H11l-4.25 3.5v-3.5h-.25A2.25 2.25 0 0 1 4.25 14.5V7A2.25 2.25 0 0 1 6.5 4.75Z", accent: `${dot(8.5, 10.75, 1.1)}${dot(12, 10.75, 1.1)}${dot(15.5, 10.75, 1.1)}` },
   alert: { line: "M10.3 4.6a2 2 0 0 1 3.4 0l6.9 11.9a2 2 0 0 1-1.7 3H5.1a2 2 0 0 1-1.7-3L10.3 4.6ZM12 9.5V13", accent: dot(12, 16.25, 1.3) },
   card: {
     line: "M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM3.5 9.5h17M6.5 14.5h4",
@@ -55,7 +56,7 @@ export function Icon({ name, className = "size-5" }: Props) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
       {line ? <path d={line} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {accent ? <path d={accent} className="fill-[var(--icon-accent,var(--color-orange))]" /> : null}
+      {accent ? <path d={accent} className="fill-[var(--icon-accent,var(--color-gold))]" /> : null}
     </svg>
   );
 }

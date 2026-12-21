@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 export function OfferCard({ offer }: { offer: Offer }) {
   if (offer.featured) {
     return (
-      <article className="on-dark flex h-full flex-col rounded-sm border-t-[3px] border-orange bg-night p-7 text-white sm:p-8">
+      <article className="on-dark flex h-full flex-col rounded-sm border-t-[3px] border-gold bg-night p-7 text-white sm:p-8">
         <Icon name={offer.icon} className="size-10 text-ivory" />
         <h3 className="mt-7 text-2xl font-semibold text-white">{offer.title}</h3>
         <p className="mt-3 leading-relaxed text-mist">{offer.text}</p>

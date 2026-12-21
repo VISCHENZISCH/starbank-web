@@ -47,5 +47,20 @@ export const applicationForm = {
   spontaneous: "Candidature spontanée",
   submit: "Envoyer ma candidature",
   action: "/api/candidature",
+  file: {
+    label: "CV au format PDF, 2 Mo maximum",
+    button: "Choisir un fichier",
+    empty: "Aucun fichier choisi",
+    maxBytes: 2 * 1024 * 1024,
+    errors: {
+      type: "Le CV doit être un fichier PDF.",
+      size: "Le fichier dépasse 2 Mo. Réduisez sa taille puis choisissez-le à nouveau.",
+    },
+  },
+  notSent: {
+    title: "Votre candidature n'a pas été envoyée",
+    text: "L'envoi en ligne n'est pas encore disponible sur ce site de démonstration : aucune donnée n'a été transmise. Vous pouvez déposer votre candidature dans l'une de nos agences.",
+    action: { label: "Trouver une agence", href: "/agences" },
+  },
   consent: { before: "J'accepte que mes données soient traitées selon la ", label: "politique de confidentialité", href: "/mentions-legales#confidentialite" },
 };

@@ -3,7 +3,7 @@ import { ORBIT_BACK, ORBIT_FRONT, STAR } from "./Logo";
 const tones = {
   light: { line: "stroke-line", dot: "fill-line", surface: "fill-white" },
   tinted: { line: "stroke-line", dot: "fill-line", surface: "fill-tint" },
-  dark: { line: "stroke-white/15", dot: "fill-orange/70", surface: "fill-night" },
+  dark: { line: "stroke-white/15", dot: "fill-gold/70", surface: "fill-night" },
 };
 
 export function Watermark({ className = "", tone = "light" }: { className?: string; tone?: keyof typeof tones }) {

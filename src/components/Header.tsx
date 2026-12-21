@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { onlineBankingUrl } from "@/lib/env";
 import { mainNav, openAccount, site, utilityLinks } from "@/content/site";
+import { BeninFlag } from "./BeninFlag";
 import { HeaderBar } from "./HeaderBar";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
@@ -14,11 +15,17 @@ export function Header() {
       >
         Aller au contenu
       </a>
-      <div className="container-sb relative flex h-16 items-center justify-between gap-6 lg:h-20">
-        <Link href="/" aria-label="StarBank, accueil" className="shrink-0 rounded-sm">
-          <Logo inverted />
-        </Link>
+      <div className="container-sb relative flex h-16 items-center justify-between gap-4 lg:h-20">
         <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} />
+        <div className="flex shrink-0 items-center gap-4 xl:gap-6">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.06em] text-white/85 uppercase">
+            <BeninFlag />
+            <span className="sr-only xl:not-sr-only">Bénin</span>
+          </p>
+          <Link href="/" aria-label="StarBank, accueil" className="rounded-sm">
+            <Logo inverted />
+          </Link>
+        </div>
       </div>
     </HeaderBar>
   );

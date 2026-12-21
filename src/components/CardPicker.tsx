@@ -32,7 +32,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
             {cards.map((c, i) => (
               <label
                 key={c.id}
-                className="cursor-pointer rounded-sm bg-white px-4 py-2.5 font-semibold text-navy ring-1 ring-line transition-colors hover:ring-navy has-checked:bg-navy has-checked:text-white has-checked:ring-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
+                className="cursor-pointer rounded-sm bg-white px-4 py-2.5 font-semibold text-navy ring-1 ring-line transition-colors hover:ring-navy has-checked:bg-navy has-checked:text-white has-checked:ring-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold-deep"
               >
                 <input type="radio" name="carte" className="sr-only" checked={i === active} onChange={() => setActive(i)} />
                 {c.name}

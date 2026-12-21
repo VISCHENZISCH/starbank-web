@@ -5,8 +5,9 @@ const contact = { label: "Contacter un conseiller", href: "/contact" };
 
 export const unavailable = {
   openAccount: {
-    title: "Ouverture de compte en ligne",
-    text: "L'ouverture de compte en ligne n'est pas disponible pour le moment. Nos conseillers vous accueillent dans nos cinq agences pour ouvrir votre compte.",
+    title: "Ouverture de compte en ligne bientôt disponible",
+    heading: "Ouvrez votre compte en agence",
+    text: "L'ouverture de compte en ligne arrive bientôt. En attendant, nos conseillers vous accueillent dans nos cinq agences pour ouvrir votre compte.",
     actions: [{ label: "Trouver une agence", href: "/agences" }, contact],
   },
   clientArea: {

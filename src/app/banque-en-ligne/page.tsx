@@ -31,7 +31,7 @@ export default function BanqueEnLignePage() {
             <ul className="mt-8 space-y-4">
               {mobileApp.points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-lg text-ink">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-white [--icon-accent:var(--color-orange)]">
+                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy text-white [--icon-accent:var(--color-gold)]">
                     <Icon name="check" className="size-4" />
                   </span>
                   {p}
