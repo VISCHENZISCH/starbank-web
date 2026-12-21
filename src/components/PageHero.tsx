@@ -18,7 +18,7 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
       ) : (
         <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
       )}
-      <div className={`container-sb py-12 sm:py-16 lg:py-20 ${image ? "lg:py-28" : ""}`}>
+      <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? "pb-10 sm:pb-12 lg:py-28" : "pb-12 sm:pb-16"}`}>
         <p className="font-semibold text-gold">{eyebrow}</p>
         <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
           {title}
@@ -42,6 +42,8 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
           </nav>
         ) : null}
       </div>
+      {/* Mobile: the page content starts on a white card that overlaps the bottom of the banner. */}
+      {image ? <div aria-hidden="true" className="mx-4 h-8 bg-white sm:mx-6 lg:hidden" /> : null}
     </section>
   );
 }

@@ -150,6 +150,17 @@ export const helpSection = {
   },
 };
 
+export const quickLinks = {
+  title: "Accès rapides",
+  links: [
+    { label: "Banque en ligne et application", href: "/banque-en-ligne" },
+    { label: "Choisir sa carte", href: "/particuliers#cartes" },
+    { label: "Se protéger de la fraude", href: "/securite" },
+    { label: "Agences et DAB", href: "/agences" },
+    { label: "Tarifs en FCFA", href: "/tarifs" },
+  ],
+};
+
 export const newsSection = {
   title: "Actualités",
   link: { label: "Toutes les actualités", href: "/actualites" },

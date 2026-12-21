@@ -20,6 +20,10 @@ type Props = {
 const itemClass =
   "relative flex h-20 cursor-pointer items-center px-2 text-[0.8rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.875rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
+// Mobile menu rows: full width, hairline separated, plain text (the active page is gold-marked).
+const mobileRow =
+  "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[1.05rem] text-ink transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-gold-deep sm:px-6";
+
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref, email, emailHref }: Props) {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -138,35 +142,34 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
         <span className="sr-only">{mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
       </button>
 
-      <div id="menu-mobile" data-lenis-prevent hidden={!mobileOpen} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
-        <nav aria-label="Navigation mobile" className="container-sb flex flex-col gap-6 py-6">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">
-              <Icon name="lock" className="size-4" />
-              Ma banque en ligne
-            </a>
-            <Link href={openAccount.href} onClick={close} className="btn-accent">
-              {openAccount.label}
-            </Link>
-          </div>
-          <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
+      <div id="menu-mobile" data-lenis-prevent hidden={!mobileOpen} className="fixed inset-x-0 top-26 bottom-0 z-40 overflow-y-auto bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
+        <nav aria-label="Navigation mobile">
+          <ul className="divide-y divide-neutral-200 border-b border-neutral-200">
+            <li>
+              <Link href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={mobileRow}>
+                Accueil
+              </Link>
+            </li>
             {items.map((item) => (
               <li key={item.href}>
                 {item.menu ? (
                   <details className="group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    <summary className={`${mobileRow} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                       {item.label}
-                      <Icon name="chevron" className="size-5 rotate-90 text-navy transition-transform group-open:-rotate-90" />
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 shrink-0 text-navy">
+                        <path d="M5 12h14" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                        <path d="M12 5v14" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" className="origin-center transition-transform group-open:scale-y-0" />
+                      </svg>
                     </summary>
-                    <ul className="mb-4 rounded-md bg-tint py-1">
+                    <ul className="bg-tint py-2">
                       <li>
-                        <Link href={item.href} onClick={close} className="block px-4 py-3 text-sm font-bold text-navy">
+                        <Link href={item.href} onClick={close} className="block px-8 py-3 text-sm font-semibold text-navy">
                           Tout l&apos;espace {item.label}
                         </Link>
                       </li>
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
-                          <Link href={l.href} onClick={close} className="block px-4 py-3 text-sm text-ink">
+                          <Link href={l.href} onClick={close} className="block px-8 py-3 text-sm text-ink">
                             {l.label}
                           </Link>
                         </li>
@@ -174,31 +177,38 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                     </ul>
                   </details>
                 ) : (
-                  <Link href={item.href} onClick={close} className="flex items-center justify-between py-4 text-lg font-semibold text-ink">
+                  <Link href={item.href} onClick={close} aria-current={isActive(item.href) ? "page" : undefined} className={mobileRow}>
                     {item.label}
-                    <Icon name="chevron" className="size-5 text-navy" />
                   </Link>
                 )}
               </li>
             ))}
           </ul>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-            {utility.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={close} className="text-neutral-700 underline-offset-4 hover:underline">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <a href={phoneHref} className="flex items-center gap-2 font-bold text-navy">
-            <Icon name="phone" className="size-4" />
-            {phone}
-          </a>
-          <a href={emailHref} className="-mt-3 flex items-center gap-2 font-semibold break-all text-navy">
-            <Icon name="mail" className="size-4 shrink-0" />
-            {email}
-          </a>
+          <div className="container-sb flex flex-col gap-6 py-7">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+              {utility.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={close} className="text-neutral-700 underline-offset-4 hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="space-y-3 border-t border-neutral-200 pt-6">
+              <a href={phoneHref} className="flex items-center gap-2 font-semibold text-navy">
+                <Icon name="phone" className="size-4" />
+                {phone}
+              </a>
+              <a href={emailHref} className="flex items-center gap-2 font-semibold break-all text-navy">
+                <Icon name="mail" className="size-4 shrink-0" />
+                {email}
+              </a>
+            </div>
+            <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">
+              <Icon name="lock" className="size-4" />
+              Ma banque en ligne
+            </a>
+          </div>
         </nav>
       </div>
     </>

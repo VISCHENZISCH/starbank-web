@@ -3,6 +3,7 @@ import { FeatureBlock } from "@/components/FeatureBlock";
 import { HelpSection } from "@/components/HelpSection";
 import { Hero } from "@/components/Hero";
 import { NewsCard } from "@/components/NewsCard";
+import { QuickLinks } from "@/components/QuickLinks";
 import { latestArticles } from "@/content/actualites";
 import { homeFeatures, newsSection } from "@/content/home";
 
@@ -20,6 +21,8 @@ export default function HomePage() {
       </div>
 
       <HelpSection />
+
+      <QuickLinks />
 
       <section aria-labelledby="actus-titre" className="border-t border-line py-12 sm:py-16 lg:py-20">
         <div className="container-sb">
