@@ -68,6 +68,14 @@ export const homeFeatures: Feature[] = [
     image: "/images/unsplash/bloc-comptes.jpg",
   },
   {
+    id: "cartes",
+    eyebrow: "Cartes",
+    title: "Une carte pour chaque usage",
+    text: "Carte Étoile pour le quotidien, Premium pour voyager, Pro pour votre activité. Vous la bloquez et la débloquez à tout moment depuis l'application.",
+    figure: { value: "Dès 5 000 FCFA", label: "par an, Carte Étoile" },
+    cta: { label: "Comparer les cartes", href: "/particuliers#cartes" },
+  },
+  {
     id: "epargne",
     eyebrow: "Épargne",
     title: epargneHorizon.title,

@@ -1,3 +1,4 @@
+import { bankCards } from "./particuliers";
 import { site } from "./site";
 import type { Feature } from "./types";
 
@@ -19,6 +20,20 @@ export const phishingTips = {
     { icon: "phone", title: "Un faux conseiller", text: "Raccrochez et rappelez le service client au numéro officiel." },
     { icon: "card", title: "Un remboursement inattendu", text: "Personne n'a besoin de vos codes pour vous rembourser." },
   ] satisfies Feature[],
+};
+
+/** "Votre carte": the card details never to share, marked on its front and back. */
+export const cardSecrets = {
+  id: "carte",
+  title: "Ce qui ne se communique jamais",
+  text: "Ces informations suffisent à payer en ligne à votre place. StarBank ne vous les demandera jamais, ni par téléphone, ni par SMS, ni par e-mail.",
+  card: bankCards[0],
+  items: [
+    { title: "Le numéro complet de la carte", text: "Les 16 chiffres au recto. Un conseiller n'en a jamais besoin pour vous aider." },
+    { title: "La date de fin de validité", text: "Associée au numéro, elle permet déjà certains paiements en ligne." },
+    { title: "Le code de sécurité au verso", text: "Les 3 chiffres près de la signature : ne le donnez à personne, ne le photographiez pas." },
+    { title: "Votre code secret", text: "Il n'est écrit nulle part sur la carte. Composez-le à l'abri des regards et ne le notez jamais." },
+  ],
 };
 
 export const reportSteps = {

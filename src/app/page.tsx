@@ -4,7 +4,9 @@ import { HelpSection } from "@/components/HelpSection";
 import { Hero } from "@/components/Hero";
 import { NewsCard } from "@/components/NewsCard";
 import { QuickLinks } from "@/components/QuickLinks";
+import { CardFan } from "@/components/Visuals";
 import { Watermark } from "@/components/Watermark";
+import { bankCards } from "@/content/particuliers";
 import { latestArticles } from "@/content/actualites";
 import { homeFeatures, newsSection } from "@/content/home";
 
@@ -17,7 +19,7 @@ export default function HomePage() {
       {/* Light grey band, white panels: the same block for every offer, side alternating. */}
       <div className="bg-tint pt-3 pb-8 sm:pt-4 sm:pb-10 lg:pt-2 lg:pb-12">
         {homeFeatures.map((f, i) => (
-          <FeatureBlock key={f.id} feature={f} reverse={i % 2 === 1} />
+          <FeatureBlock key={f.id} feature={f} reverse={i % 2 === 1} visual={f.id === "cartes" ? <CardFan cards={bankCards} /> : undefined} />
         ))}
       </div>
 
