@@ -7,24 +7,26 @@ import { Icon } from "./Icon";
 const angles = [-64, -32, 0, 32, 64];
 
 // btn/shift: the round button and the offset that centres it on the ring (half its width).
+// ring: how far the ring sits outside the photo, half a button plus a light gap, so the buttons
+// rest on the ring beside the photo instead of over it.
 const sizes = {
   md: {
-    box: "size-44 min-[380px]:size-48 sm:size-64",
-    ring: "-inset-5 sm:-inset-7",
-    btn: "size-12 sm:size-14",
-    shift: "-translate-x-6 sm:-translate-x-7",
-    icon: "size-6 sm:size-7",
+    box: "size-28 min-[380px]:size-44 sm:size-60",
+    ring: "-inset-8 min-[380px]:-inset-[2.125rem] sm:-inset-10",
+    btn: "size-11 min-[380px]:size-12 sm:size-14",
+    shift: "-translate-x-[1.375rem] min-[380px]:-translate-x-6 sm:-translate-x-7",
+    icon: "size-5 min-[380px]:size-6 sm:size-7",
     label: "text-xs sm:text-sm",
-    pad: "pl-5 pr-32 sm:pl-0 sm:pr-44",
+    pad: "pl-8 pr-32 min-[380px]:pl-9 min-[380px]:pr-36 sm:pl-10 sm:pr-48",
   },
   lg: {
-    box: "size-44 min-[380px]:size-52 sm:size-72 lg:size-80",
-    ring: "-inset-5 sm:-inset-8",
-    btn: "size-12 sm:size-14",
-    shift: "-translate-x-6 sm:-translate-x-7",
-    icon: "size-6 sm:size-7",
+    box: "size-36 min-[380px]:size-44 sm:size-64 lg:size-72",
+    ring: "-inset-8 min-[380px]:-inset-[2.125rem] sm:-inset-10",
+    btn: "size-11 min-[380px]:size-12 sm:size-14",
+    shift: "-translate-x-[1.375rem] min-[380px]:-translate-x-6 sm:-translate-x-7",
+    icon: "size-5 min-[380px]:size-6 sm:size-7",
     label: "text-xs sm:text-sm",
-    pad: "pl-5 pr-32 sm:pl-0 sm:pr-44",
+    pad: "pl-8 pr-32 min-[380px]:pl-9 min-[380px]:pr-36 sm:pl-10 sm:pr-48",
   },
 };
 
