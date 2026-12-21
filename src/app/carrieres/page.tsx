@@ -29,6 +29,9 @@ export default function CarrieresPage() {
                 </p>
                 <h3 className="mt-2 text-xl font-semibold">{o.title}</h3>
                 <p className="mt-2 text-neutral-700">{o.summary}</p>
+                <a href="#candidature" className="text-link mt-4 inline-block text-sm">
+                  Postuler à cette offre
+                </a>
               </div>
               <ul className="space-y-2 lg:pt-7">
                 {o.missions.map((m) => (

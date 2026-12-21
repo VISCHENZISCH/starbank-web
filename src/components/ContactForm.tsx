@@ -28,11 +28,11 @@ export function ContactForm() {
       <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase sm:col-span-2">
         Sujet
         <select name="sujet" required defaultValue="" className="field-dark">
-          <option value="" disabled className="text-ink">
+          <option value="" disabled>
             Choisissez un sujet
           </option>
           {form.subjects.map((s) => (
-            <option key={s} className="text-ink">
+            <option key={s}>
               {s}
             </option>
           ))}

@@ -43,19 +43,19 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
       method="post"
       encType="multipart/form-data"
       onSubmit={onSubmit}
-      className="-mx-5 grid gap-4 border-y border-line bg-white px-5 py-6 sm:mx-0 sm:grid-cols-2 sm:rounded-md sm:border-0 sm:p-8 sm:ring-1 sm:ring-line"
+      className="grid gap-x-8 gap-y-7 sm:grid-cols-2"
     >
-      <label className="text-sm font-semibold text-ink">
+      <label className="text-xs font-semibold tracking-[0.1em] text-neutral-600 uppercase">
         Nom complet
-        <input name="nom" required autoComplete="name" className="field" />
+        <input name="nom" required autoComplete="name" className="field-line" />
       </label>
-      <label className="text-sm font-semibold text-ink">
+      <label className="text-xs font-semibold tracking-[0.1em] text-neutral-600 uppercase">
         E-mail
-        <input name="email" type="email" required autoComplete="email" className="field" />
+        <input name="email" type="email" required autoComplete="email" className="field-line" />
       </label>
-      <label className="text-sm font-semibold text-ink sm:col-span-2">
+      <label className="text-xs font-semibold tracking-[0.1em] text-neutral-600 uppercase sm:col-span-2">
         Offre
-        <select name="offre" required defaultValue="" className="field">
+        <select name="offre" required defaultValue="" className="field-line">
           <option value="" disabled>
             Choisissez une offre
           </option>
@@ -68,7 +68,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
         </select>
       </label>
       <div className="sm:col-span-2">
-        <label className="text-sm font-semibold text-ink">
+        <label className="text-xs font-semibold tracking-[0.1em] text-neutral-600 uppercase">
           {f.file.label}
           <input
             name="cv"
@@ -81,10 +81,10 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
             className="peer sr-only"
           />
           <span
-            className={`mt-1.5 flex min-h-12 cursor-pointer items-center gap-4 rounded-sm bg-white p-2 font-normal ring-1 transition-shadow hover:ring-neutral-500 peer-focus-visible:ring-2 peer-focus-visible:ring-navy ${error ? "ring-2 ring-danger" : "ring-neutral-300"}`}
+            className={`mt-1 flex min-h-12 cursor-pointer items-center gap-4 border-b py-2 font-normal tracking-normal normal-case transition-colors hover:border-navy peer-focus-visible:border-solid peer-focus-visible:border-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-gold-deep ${error ? "border-solid border-danger" : "border-dashed border-neutral-500"}`}
           >
             <span className="rounded-sm bg-navy px-4 py-2 text-sm font-semibold text-white">{f.file.button}</span>
-            <span className={`min-w-0 truncate text-sm ${fileName ? "text-ink" : "text-neutral-500"}`}>{fileName || f.file.empty}</span>
+            <span className={`min-w-0 truncate text-sm ${fileName ? "text-ink" : "text-neutral-600"}`}>{fileName || f.file.empty}</span>
           </span>
         </label>
         {error ? (
@@ -106,7 +106,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
           </Link>
         </span>
       </label>
-      <button type="submit" className="btn-primary sm:col-span-2">
+      <button type="submit" className="btn-primary sm:col-span-2 sm:justify-self-start sm:px-10">
         {f.submit}
       </button>
       <div role="status" className="sm:col-span-2 empty:hidden">

@@ -169,6 +169,16 @@
 /* Same controls on a dark band: underlined, transparent, white text. */
 @utility field-dark {
   @apply mt-1 min-h-12 w-full rounded-none border-b border-white/40 bg-transparent px-0 text-base font-normal tracking-normal text-white normal-case [color-scheme:dark] transition-colors placeholder:text-white/45 hover:border-white/70 focus:border-gold focus:outline-none user-invalid:border-[#ff9b8f];
+  /* The open list of a select: dark too, so the options stay readable. */
+  & option {
+    background-color: var(--color-night);
+    color: var(--color-white);
+  }
+}
+
+/* Light surfaces, underlined version: thin dashed line, solid navy on focus. */
+@utility field-line {
+  @apply mt-1 min-h-12 w-full rounded-none border-b border-dashed border-neutral-500 bg-transparent px-0 text-base font-normal tracking-normal text-ink normal-case transition-colors placeholder:text-neutral-500 hover:border-navy focus:border-solid focus:border-navy focus:outline-none user-invalid:border-solid user-invalid:border-danger;
 }
 
 /* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,

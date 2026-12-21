@@ -32,7 +32,7 @@ export function FeatureBlock({ feature: f, reverse = false }: { feature: Feature
           <img src={f.image} alt="" loading="lazy" className="size-full object-cover lg:aspect-[16/10] lg:h-auto" />
         </div>
         <div
-          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[25rem] flex-col justify-end bg-linear-to-t from-night via-night/80 via-55% to-night/5 p-7 text-white sm:min-h-[28rem] sm:p-10 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:text-ink lg:shadow-lift lg:[--focus:var(--color-gold-deep)] lg:col-span-5 ${
+          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[25rem] flex-col justify-end bg-linear-to-t from-night via-night/85 via-60% to-night/15 p-7 text-white sm:min-h-[28rem] sm:p-10 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:text-ink lg:shadow-lift lg:[--focus:var(--color-gold-deep)] lg:col-span-5 ${
             reverse ? "lg:col-start-1" : "lg:col-start-8"
           }`}
         >
