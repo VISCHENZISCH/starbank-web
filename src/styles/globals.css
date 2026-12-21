@@ -158,7 +158,7 @@
 }
 
 @utility text-link {
-  @apply font-semibold text-navy underline decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-gold-deep;
+  @apply font-semibold text-navy underline decoration-gold-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-gold-deep hover:decoration-gold-deep;
 }
 
 /* Form controls: hover, focus, invalid (after interaction) and disabled states. */

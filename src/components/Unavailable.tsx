@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { UnavailableService } from "@/content/types";
+import { servicesOpenAt } from "@/lib/env";
+import { Countdown } from "./Countdown";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -16,6 +18,7 @@ export function Unavailable({ service }: { service: UnavailableService }) {
           {service.heading ?? "Service non disponible"}
         </h1>
         <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-neutral-700">{service.text}</p>
+        <Countdown to={servicesOpenAt} label="Disponible dans" />
         <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           {service.actions.map((a, i) => (
             <Link key={a.href} href={a.href} className={i === 0 ? "btn-accent" : "btn-outline"}>

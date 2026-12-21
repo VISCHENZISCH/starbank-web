@@ -19,7 +19,7 @@ export function NewsCard({ article, featured = false }: { article: Article; feat
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
         <h3 className={`mt-2 leading-snug font-semibold ${featured ? "text-3xl" : "text-lg"}`}>
-          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">
+          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold-deep group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4">
             {article.title}
           </Link>
         </h3>

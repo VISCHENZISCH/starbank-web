@@ -49,7 +49,7 @@ export function ContactForm() {
         <input type="checkbox" name="consentement" required className="mt-0.5 size-5 accent-gold" />
         <span>
           {form.consent.before}
-          <Link href={form.consent.href} className="font-semibold text-white underline decoration-gold decoration-2 underline-offset-4 hover:text-gold">
+          <Link href={form.consent.href} className="font-semibold text-white underline decoration-gold decoration-dashed decoration-1 underline-offset-4 hover:text-gold">
             {form.consent.label}
           </Link>
         </span>

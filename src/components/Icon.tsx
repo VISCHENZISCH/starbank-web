@@ -6,10 +6,10 @@ const dot = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0
 const icons = {
   arrow: { line: "M8.5 12h10.5M14.5 7.5 19 12l-4.5 4.5", accent: dot(4.5, 12, 1.8) },
   arrowUpRight: { line: "M8 16 16.5 7.5M9.5 7.5h7v7", accent: dot(6.5, 17.5, 1.6) },
-  // StarBank padlock: shackle over a shield-shaped body, keyhole in the accent colour.
+  // StarBank padlock: short shackle on a wide rounded body, keyhole in the accent colour.
   lock: {
-    line: "M8.25 10V7.5a3.75 3.75 0 0 1 7.5 0V10M6 10h12v5.25c0 3-2.6 5.2-6 6-3.4-.8-6-3-6-6V10Z",
-    accent: "M12 12.6a1.5 1.5 0 0 1 .78 2.78l.42 2.12h-2.4l.42-2.12A1.5 1.5 0 0 1 12 12.6Z",
+    line: "M8.75 10.5V8.5a3.25 3.25 0 0 1 6.5 0v2M7 10.5h10A1.75 1.75 0 0 1 18.75 12.25v6A1.75 1.75 0 0 1 17 20H7a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 7 10.5Z",
+    accent: "M12 13.4a1.3 1.3 0 0 1 .65 2.43v1.67h-1.3v-1.67A1.3 1.3 0 0 1 12 13.4Z",
   },
   user: { line: "M12 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM4.75 20c.9-3.7 3.7-5.6 7.25-5.6 1.5 0 2.9.35 4 1", accent: spark(18.5, 18, 2.8) },
   pin: { line: "M12 21c4.2-4.3 6.75-7.75 6.75-11.25a6.75 6.75 0 1 0-13.5 0C5.25 13.25 7.8 16.7 12 21Z", accent: spark(12, 9.75, 3) },

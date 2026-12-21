@@ -59,7 +59,7 @@ export function FeatureBlock({ feature: f, reverse = false }: { feature: Feature
           ) : null}
           {f.cta ? (
             <>
-              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-gold decoration-2 underline-offset-[7px] lg:hidden">
+              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-gold decoration-dashed decoration-1 underline-offset-4 hover:text-gold lg:hidden">
                 {f.cta.label}
               </Link>
               <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">

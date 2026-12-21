@@ -36,7 +36,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
               >
                 <input type="radio" name="carte" className="peer sr-only" checked={i === active} onChange={() => setActive(i)} />
                 {/* Same thin dashed underline as the page links; the chosen card gets a solid gold one. */}
-                <span className="border-b border-dashed border-neutral-400 pb-1 transition-colors peer-checked:border-solid peer-checked:border-gold">{c.name}</span>
+                <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors peer-checked:border-solid peer-checked:border-gold">{c.name}</span>
               </label>
             ))}
           </div>

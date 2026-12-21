@@ -2,16 +2,17 @@ import { contactSection } from "@/content/contact";
 import { ContactRing, SmartLink } from "./ContactRing";
 import { Icon } from "./Icon";
 
+/** First section of the Contact page (it carries the page h1): actions around a photo, then the details. */
 export function ContactOrbit() {
   const c = contactSection;
   return (
-    <section aria-labelledby="contactez-titre" className="on-dark bg-night py-16 text-white sm:py-20 lg:py-24">
+    <section aria-labelledby="contactez-titre" className="on-dark bg-night pt-14 pb-16 text-white sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div className="container-sb">
         <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
-          <h2 id="contactez-titre" className="max-w-[10ch] text-[2.75rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
+          <h1 id="contactez-titre" className="max-w-[10ch] text-[2.75rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
             {c.title}
             <span className="text-gold">.</span>
-          </h2>
+          </h1>
           <p className="max-w-md text-mist">{c.text}</p>
         </div>
 

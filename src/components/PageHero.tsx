@@ -35,7 +35,7 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
                     className="group inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-white transition-colors hover:text-gold"
                   >
                     {/* Thin dashed underline, gold on hover: a link, not a button. */}
-                    <span className="border-b border-dashed border-white/55 pb-1 transition-colors group-hover:border-gold">{l.label}</span>
+                    <span className="border-b border-dashed border-white/55 pb-0.5 transition-colors group-hover:border-gold">{l.label}</span>
                   </Link>
                 </li>
               ))}
