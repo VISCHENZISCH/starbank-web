@@ -14,7 +14,7 @@ const tones = {
 export function OnlineBankingButton({ tone = "dark", className = "" }: Props) {
   return (
     <a href={onlineBankingUrl} rel="noopener noreferrer" className={`${tones[tone]} ${className}`}>
-      <Icon name="lock" className="-my-1 size-5 shrink-0" />
+      <Icon name="shield" className="-my-1.5 size-6 shrink-0" />
       Ma banque en ligne
     </a>
   );

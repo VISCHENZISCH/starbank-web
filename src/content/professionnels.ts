@@ -1,3 +1,4 @@
+import { bankCards } from "./particuliers";
 import type { NavLink, Offer, ProductSection } from "./types";
 
 const advisor: NavLink = { label: "Rencontrer un conseiller", href: "/contact" };
@@ -19,6 +20,7 @@ export const professionnelsHero = {
   text: "Commerçants, artisans, professions libérales et PME : un conseiller dédié vous accompagne pour vos encaissements, votre trésorerie et vos échanges avec l'étranger.",
   links: [
     { label: "Comptes pro", href: "#comptes" },
+    { label: "Carte Pro", href: "#carte-pro" },
     { label: "Trésorerie", href: "#tresorerie" },
     { label: "Virements de masse", href: "#virements" },
     { label: "International", href: "#international" },
@@ -137,3 +139,12 @@ export const professionnelsSections: ProductSection[] = [
     ],
   },
 ];
+
+/** Carte Pro block: the same card stack as on Particuliers, with the professional card only. */
+export const proCardsBlock = {
+  id: "carte-pro",
+  title: "Carte Pro",
+  text: "Une carte au nom de votre entreprise pour régler vos achats et retirer des espèces, avec des plafonds adaptés à votre activité.",
+  cta: { label: "Demander une Carte Pro", href: "/ouvrir-un-compte" } satisfies NavLink,
+  cards: bankCards.filter((c) => c.id === "pro"),
+};

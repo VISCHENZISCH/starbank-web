@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { hero } from "@/content/home";
+import { openAccount } from "@/content/site";
 import { Icon } from "./Icon";
 
 const DELAY = 7000;
@@ -80,8 +81,10 @@ export function Hero() {
                   <Title className="text-[2.4rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.6rem]">{s.title}</Title>
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
                   <Link href={s.cta.href} className="btn-accent mt-8">
+                    {/* The account-opening button carries the security badge, like everywhere else. */}
+                    {s.cta.href === openAccount.href ? <Icon name="shield" className="-my-1.5 size-6 shrink-0" /> : null}
                     {s.cta.label}
-                    <Icon name="chevron" className="size-4" />
+                    {s.cta.href === openAccount.href ? null : <Icon name="chevron" className="size-4" />}
                   </Link>
                 </div>
               );
@@ -99,7 +102,7 @@ export function Hero() {
                     aria-current={i === active ? "true" : undefined}
                     className="flex h-8 cursor-pointer items-center px-1.5"
                   >
-                    <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-8 bg-gold" : "w-1.5 bg-white/60 hover:bg-white"}`} />
+                    <span className={`block h-1 transition-all duration-300 ${i === active ? "w-8 bg-gold" : "w-4 bg-white/55 hover:bg-white"}`} />
                   </button>
                 </li>
               ))}

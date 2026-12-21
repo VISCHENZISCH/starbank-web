@@ -19,7 +19,7 @@ export function Footer() {
         </div>
       </div>
       <div className="bg-night">
-      <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-5 lg:py-16">
+      <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.4fr] lg:py-16">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2 className="font-display text-lg font-semibold text-ivory">{col.title}</h2>
@@ -56,7 +56,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-          <OnlineBankingButton tone="light" className="mt-6 md:mt-0 lg:mt-6 lg:w-full lg:px-3 lg:text-center lg:whitespace-normal xl:w-auto xl:px-6" />
+          <OnlineBankingButton tone="light" className="mt-6 md:mt-0 lg:mt-6 lg:px-5 xl:px-6" />
         </div>
       </div>
       <div className="container-sb">
