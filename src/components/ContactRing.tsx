@@ -6,9 +6,26 @@ import { Icon } from "./Icon";
 // Actions sit on the ring around the photo, on its right half, from -64° to +64°.
 const angles = [-64, -32, 0, 32, 64];
 
+// btn/shift: the round button and the offset that centres it on the ring (half its width).
 const sizes = {
-  md: { box: "size-48 sm:size-60", ring: "-inset-5 sm:-inset-6" },
-  lg: { box: "size-52 sm:size-72 lg:size-80", ring: "-inset-5 sm:-inset-7" },
+  md: {
+    box: "size-44 min-[380px]:size-48 sm:size-64",
+    ring: "-inset-5 sm:-inset-7",
+    btn: "size-12 sm:size-14",
+    shift: "-translate-x-6 sm:-translate-x-7",
+    icon: "size-6 sm:size-7",
+    label: "text-xs sm:text-sm",
+    pad: "pl-5 pr-32 sm:pl-0 sm:pr-44",
+  },
+  lg: {
+    box: "size-44 min-[380px]:size-52 sm:size-72 lg:size-80",
+    ring: "-inset-5 sm:-inset-8",
+    btn: "size-12 sm:size-14",
+    shift: "-translate-x-6 sm:-translate-x-7",
+    icon: "size-6 sm:size-7",
+    label: "text-xs sm:text-sm",
+    pad: "pl-5 pr-32 sm:pl-0 sm:pr-44",
+  },
 };
 
 /** Internal routes go through next/link, tel:, mailto: and #anchors stay plain links. */
@@ -28,7 +45,7 @@ export function SmartLink({ href, className, children }: { href: string; classNa
 export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: { size?: keyof typeof sizes; faqHref?: string; className?: string }) {
   const s = sizes[size];
   return (
-    <div className={`flex pr-28 sm:pr-36 ${className}`}>
+    <div className={`flex ${s.pad} ${className}`}>
       <div className={`relative ${s.box}`}>
         <div aria-hidden="true" className={`absolute rounded-full ring-1 ring-white/25 ${s.ring}`} />
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
@@ -40,14 +57,14 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
             return (
               <li
                 key={a.label}
-                className="absolute -translate-x-[1.375rem] -translate-y-1/2"
+                className={`absolute -translate-y-1/2 ${s.shift}`}
                 style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
               >
                 <SmartLink href={href} className="group flex items-center gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-gold group-hover:text-night group-hover:[--icon-accent:var(--color-night)]">
-                    <Icon name={a.icon} className="size-5" />
+                  <span className={`flex ${s.btn} shrink-0 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-gold group-hover:text-night group-hover:[--icon-accent:var(--color-night)]`}>
+                    <Icon name={a.icon} className={s.icon} />
                   </span>
-                  <span className="text-xs font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase group-hover:text-gold">{a.label}</span>
+                  <span className={`${s.label} font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase group-hover:text-gold`}>{a.label}</span>
                 </SmartLink>
               </li>
             );

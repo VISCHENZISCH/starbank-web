@@ -71,10 +71,8 @@ export function AlertBanner() {
           <p className="mt-5 max-w-[54ch] text-lg text-neutral-700">{fraudAlert.text}</p>
           <ul className="mt-8 space-y-5">
             {fraudAlert.rules.map((r) => (
-              <li key={r.title} className="flex gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger">
-                  <Icon name="ban" className="size-6 [--icon-accent:var(--color-danger)]" />
-                </span>
+              <li key={r.title} className="flex gap-3.5">
+                <Icon name="ban" className="mt-0.5 size-7 shrink-0 text-danger [--icon-accent:var(--color-danger)]" />
                 <span>
                   <span className="block font-display text-lg font-semibold text-navy">{r.title}</span>
                   <span className="block text-neutral-700">{r.detail}</span>

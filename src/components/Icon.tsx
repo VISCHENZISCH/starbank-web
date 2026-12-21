@@ -59,7 +59,7 @@ type Props = { name: IconName; className?: string };
 export function Icon({ name, className = "size-5" }: Props) {
   const { line, accent } = icons[name];
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" shapeRendering="geometricPrecision" className={className}>
       {line ? <path d={line} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /> : null}
       {accent ? <path d={accent} className="fill-[var(--icon-accent,var(--color-gold))]" /> : null}
     </svg>
