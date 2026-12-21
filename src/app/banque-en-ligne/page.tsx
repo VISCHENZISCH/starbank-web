@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { CardControls } from "@/components/CardControls";
 import { FeatureBlock } from "@/components/FeatureBlock";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
+import { cardManagement, loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
 
 export const metadata: Metadata = { title: "Banque en ligne", description: onlineHero.text };
 
@@ -22,14 +23,25 @@ export default function BanqueEnLignePage() {
         </div>
       </section>
 
-      <div className="bg-tint py-6 sm:py-10">
+      <section id={cardManagement.id} aria-labelledby="carte-titre" className="bg-tint">
+        <div className="container-sb py-12 sm:py-16 lg:py-20">
+          <SectionHeading id="carte-titre" title={cardManagement.title} text={cardManagement.text} />
+          <div className="mt-10">
+            <CardControls card={cardManagement.card} settings={cardManagement.settings} note={cardManagement.note} />
+          </div>
+        </div>
+      </section>
+
+      <div className="py-6 sm:py-10">
         <FeatureBlock feature={mobileApp} reverse />
       </div>
 
-      <section aria-labelledby="securite-titre" className="container-sb py-12 sm:py-16 lg:py-20">
-        <SectionHeading id="securite-titre" title={loginSecurity.title} text={loginSecurity.text} />
-        <div className="mt-10">
-          <FeatureGrid items={loginSecurity.items} columns={4} />
+      <section aria-labelledby="securite-titre" className="bg-tint">
+        <div className="container-sb py-12 sm:py-16 lg:py-20">
+          <SectionHeading id="securite-titre" title={loginSecurity.title} text={loginSecurity.text} />
+          <div className="mt-10">
+            <FeatureGrid items={loginSecurity.items} columns={4} />
+          </div>
         </div>
       </section>
     </>

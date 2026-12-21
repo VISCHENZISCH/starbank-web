@@ -1,4 +1,5 @@
 import type { Feature as FeatureBlockData } from "@/components/FeatureBlock";
+import { bankCards } from "./particuliers";
 import type { Feature } from "./types";
 
 export const onlineHero = {
@@ -19,6 +20,20 @@ export const onlineServices = {
     { icon: "mail", title: "Échanger avec un conseiller", text: "Une messagerie sécurisée, avec une réponse sous 48 heures ouvrées." },
     { icon: "wallet", title: "Suivre votre épargne", text: "Versements programmés et suivi des intérêts de vos livrets." },
   ] satisfies Feature[],
+};
+
+/** "Gérer votre carte": the card with its in-app switches (front-end demo, nothing is saved). */
+export const cardManagement = {
+  id: "carte",
+  title: "Gérer votre carte",
+  text: "Bloquez, débloquez et réglez votre carte depuis l'application, sans passer en agence.",
+  card: bankCards[0],
+  note: "Démonstration : essayez les réglages, rien n'est enregistré.",
+  settings: [
+    { id: "bloquer", label: "Bloquer temporairement", detail: "Carte égarée ? Bloquez-la, puis débloquez-la si vous la retrouvez.", on: false },
+    { id: "sans-contact", label: "Paiement sans contact", detail: "Payez en approchant la carte du terminal.", on: true },
+    { id: "etranger", label: "Paiements à l'étranger", detail: "À activer avant un voyage hors de la zone UEMOA.", on: false },
+  ],
 };
 
 export const mobileApp: FeatureBlockData = {
