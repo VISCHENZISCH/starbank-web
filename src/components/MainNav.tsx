@@ -59,8 +59,8 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
   return (
     <>
       <nav ref={navRef} aria-label="Navigation principale" className="hidden items-center lg:flex">
-        <Link href={openAccount.href} className="btn-accent mr-2 min-h-11 px-3.5 text-xs xl:mr-5 xl:px-5 xl:text-sm">
-          <Icon name="lock" className="size-4" />
+        <Link href={openAccount.href} className="btn-accent mr-2 min-h-11 gap-1.5 px-3.5 text-xs xl:mr-5 xl:px-5 xl:text-sm">
+          <Icon name="lock" className="-my-1 size-5 shrink-0" />
           {openAccount.label}
         </Link>
         <Link href="/" aria-label="Accueil" aria-current={pathname === "/" ? "page" : undefined} className={`${itemClass} px-2.5`}>
@@ -205,7 +205,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
               </a>
             </div>
             <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">
-              <Icon name="lock" className="size-4" />
+              <Icon name="lock" className="-my-1 size-5 shrink-0" />
               Ma banque en ligne
             </a>
           </div>

@@ -166,6 +166,11 @@
   @apply mt-1.5 min-h-12 w-full rounded-sm bg-white px-4 font-normal text-ink ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 hover:ring-neutral-500 focus:ring-2 focus:ring-navy focus:outline-none disabled:cursor-not-allowed disabled:bg-tint disabled:text-neutral-500 user-invalid:ring-2 user-invalid:ring-danger;
 }
 
+/* Same controls on a dark band: underlined, transparent, white text. */
+@utility field-dark {
+  @apply mt-1 min-h-12 w-full rounded-none border-b border-white/40 bg-transparent px-0 text-base font-normal tracking-normal text-white normal-case [color-scheme:dark] transition-colors placeholder:text-white/45 hover:border-white/70 focus:border-gold focus:outline-none user-invalid:border-[#ff9b8f];
+}
+
 /* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,
  * which is never set under prefers-reduced-motion. The first section (hero, banner) only fades. */
 @layer base {

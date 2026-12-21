@@ -1,12 +1,13 @@
 import { helpSection } from "@/content/home";
 import { ContactForm } from "./ContactForm";
-import { Icon } from "./Icon";
+import { ContactRing } from "./ContactRing";
 
-export function HelpSection() {
+/** `ring={false}` where the page already shows the contact ring and details (Contact). */
+export function HelpSection({ ring = true }: { ring?: boolean }) {
   return (
     <section aria-labelledby="aide-titre" className="container-sb py-12 sm:py-16 lg:py-24">
-      {/* Mobile: title, form, then the channels. From lg: title and channels left, form right. */}
-      <div className="on-dark -mx-5 grid gap-10 overflow-hidden bg-navy px-5 py-10 text-white sm:mx-0 sm:rounded-lg sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:p-14">
+      {/* Mobile: title, form, then the contact ring. From lg: title and ring left, form right. */}
+      <div className="on-dark -mx-5 grid gap-12 overflow-hidden bg-night px-5 py-12 text-white sm:mx-0 sm:rounded-lg sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:p-14">
         <div>
           <h2 id="aide-titre" className="h-section text-white">
             {helpSection.title}
@@ -18,24 +19,12 @@ export function HelpSection() {
           <ContactForm />
         </div>
 
-        <div className="flex flex-col lg:pt-10">
-          <ul className="space-y-4 lg:mt-auto">
-            {helpSection.channels.map((c) => (
-              <li key={c.label}>
-                <a href={c.href} className="group flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-navy">
-                    <Icon name={c.icon} className="size-6" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm text-mist">{c.label}</span>
-                    <span className="amount block text-lg break-all group-hover:underline">{c.value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-mist">{helpSection.hours}</p>
-        </div>
+        {ring ? (
+          <div className="lg:pt-14">
+            <ContactRing size="md" faqHref="/contact#faq" className="justify-center lg:justify-start lg:pl-6" />
+            <p className="mt-12 text-center text-sm text-mist lg:text-left">{helpSection.hours}</p>
+          </div>
+        ) : null}
       </div>
     </section>
   );

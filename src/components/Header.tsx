@@ -30,7 +30,7 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} email={site.email} emailHref={site.emailHref} />
           <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-accent min-h-10 gap-1.5 px-3 text-[0.7rem] max-[379px]:px-2.5 lg:hidden">
-            <Icon name="lock" className="size-4" />
+            <Icon name="lock" className="-my-1 size-5 shrink-0" />
             {/* Very small phones: the padlock alone, the label stays for screen readers. */}
             <span className="max-[379px]:sr-only">Connexion</span>
           </a>

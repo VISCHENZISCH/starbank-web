@@ -10,7 +10,7 @@ export default function TarifsPage() {
   return (
     <>
       <PageHero {...tarifsHero} links={priceGroups.map((g) => ({ label: g.title, href: `#${g.id}` }))} />
-      <div className="container-sb grid gap-14 py-12 sm:py-16 lg:py-20">
+      <div className="container-sb grid gap-16 py-12 sm:py-16 lg:gap-24 lg:py-24">
         {priceGroups.map((g) => (
           <PriceTable key={g.id} group={g} />
         ))}

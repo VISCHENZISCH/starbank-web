@@ -1,0 +1,50 @@
+import { contactSection } from "@/content/contact";
+import { ContactRing, SmartLink } from "./ContactRing";
+import { Icon } from "./Icon";
+
+export function ContactOrbit() {
+  const c = contactSection;
+  return (
+    <section aria-labelledby="contactez-titre" className="on-dark bg-night py-16 text-white sm:py-20 lg:py-24">
+      <div className="container-sb">
+        <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
+          <h2 id="contactez-titre" className="max-w-[10ch] text-[2.75rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
+            {c.title}
+            <span className="text-gold">.</span>
+          </h2>
+          <p className="max-w-md text-mist">{c.text}</p>
+        </div>
+
+        <ContactRing className="mt-14 justify-center" />
+
+        {/* Details: small label, large value, arrow. */}
+        <dl className="mx-auto mt-20 max-w-5xl border-t border-white/15">
+          {c.details.map((d) => {
+            const href = "href" in d ? d.href : undefined;
+            const value = (
+              <>
+                <span className="amount block text-2xl leading-tight text-white sm:text-4xl">{d.value}</span>
+                {"note" in d ? <span className="mt-1 block text-sm text-mist">{d.note}</span> : null}
+              </>
+            );
+            return (
+              <div key={d.label} className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center sm:gap-6 sm:py-6">
+                <dt className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">{d.label}</dt>
+                <dd className="min-w-0">
+                  {href ? (
+                    <SmartLink href={href} className="group flex items-center justify-between gap-4 break-all hover:text-gold">
+                      <span className="min-w-0">{value}</span>
+                      <Icon name="arrowUpRight" className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+                    </SmartLink>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </section>
+  );
+}
