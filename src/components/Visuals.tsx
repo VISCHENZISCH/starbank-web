@@ -248,3 +248,24 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
     </div>
   );
 }
+
+/**
+ * The three cards fanned out, front faces only: used beside the card fees on Tarifs. Each card is
+ * 76% of the box and steps down and right, so every logo stays visible and nothing leaves the box.
+ */
+export function CardFan({ cards, className = "" }: { cards: Pick<BankCard, "id" | "name" | "tone">[]; className?: string }) {
+  const place = [
+    { left: "3%", top: "6%", rotate: "-7deg" },
+    { left: "12%", top: "21%", rotate: "-2deg" },
+    { left: "21%", top: "36%", rotate: "3deg" },
+  ];
+  return (
+    <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.8] w-full max-w-md ${className}`}>
+      {cards.slice(0, 3).map((c, i) => (
+        <div key={c.id} className="absolute w-[76%]" style={{ left: place[i].left, top: place[i].top, rotate: place[i].rotate }}>
+          <CardArt card={c} />
+        </div>
+      ))}
+    </div>
+  );
+}

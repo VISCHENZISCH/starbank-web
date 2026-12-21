@@ -1,15 +1,19 @@
+import type { ReactNode } from "react";
 import type { PriceGroup } from "@/content/types";
 
 /**
  * One group of fees: title on the left, hairline rows on the right (label, then the amount).
  * Still a real table for assistive tech; the header row is visually hidden.
  */
-export function PriceTable({ group }: { group: PriceGroup }) {
+export function PriceTable({ group, aside }: { group: PriceGroup; aside?: ReactNode }) {
   return (
     <section id={group.id} aria-labelledby={`${group.id}-titre`} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
-      <h2 id={`${group.id}-titre`} className="h-sub self-start lg:sticky lg:top-40">
-        {group.title}
-      </h2>
+      <div className="self-start lg:sticky lg:top-40">
+        <h2 id={`${group.id}-titre`} className="h-sub">
+          {group.title}
+        </h2>
+        {aside ? <div className="mt-8 lg:mt-10 lg:pr-6">{aside}</div> : null}
+      </div>
       <table className="w-full border-t border-line text-left">
         <thead className="sr-only">
           <tr>
