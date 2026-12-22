@@ -1,0 +1,15 @@
+.git
+.github
+.next
+out
+node_modules
+.env
+.env.*
+!.env.example
+*.pem
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md
+README.md
+deploy/*
+!deploy/nginx

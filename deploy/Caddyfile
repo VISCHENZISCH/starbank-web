@@ -1,0 +1,27 @@
+# Entrée du VPS, puis renvoi vers les conteneurs.
+# SITE_ADDRESS vient de /opt/starbank/.env :
+#   :80              (actuel) HTTP simple sur l'IP du VPS, sans certificat
+#   starbank.example (plus tard) HTTPS automatique Let's Encrypt ; voir plus bas
+#                    pour HSTS et la redirection www
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		-Server
+		# Avec un domaine en HTTPS uniquement, décommenter :
+		# Strict-Transport-Security "max-age=31536000"
+	}
+
+	# Le jour où l'API arrive (service "api" dans compose.yaml) :
+	# handle /api/* {
+	# 	reverse_proxy api:3000
+	# }
+
+	reverse_proxy web:8080
+}
+
+# Avec un domaine, décommenter pour rediriger www vers le domaine nu :
+# www.{$SITE_ADDRESS} {
+# 	redir https://{$SITE_ADDRESS}{uri} permanent
+# }

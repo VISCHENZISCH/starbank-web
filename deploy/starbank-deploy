@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Seule commande permise à la clé SSH de GitHub Actions (command= dans
+# authorized_keys de l'utilisateur deploy). Installé dans /usr/local/bin.
+#
+#   deploy <tag>   met en ligne l'image WEB_IMAGE:<tag> (ex. sha-1a2b3c4)
+#   status         affiche la version active et les dernières mises en ligne
+#
+# Depuis GitHub : le jeton GHCR du job arrive sur l'entrée standard, au format
+# "<utilisateur> <jeton>", et ne sert que le temps du pull.
+# Retour arrière, en root sur le VPS :
+#   sudo -u deploy starbank-deploy deploy sha-<ancien>
+set -euo pipefail
+
+STACK_DIR=/opt/starbank
+LOG="$STACK_DIR/deploys.log"
+
+read -r action tag extra <<<"${SSH_ORIGINAL_COMMAND:-$*}" || true
+
+cd "$STACK_DIR"
+
+case "${action:-}" in
+  status)
+    grep '^WEB_TAG=' .env
+    tail -n 10 "$LOG" 2>/dev/null || true
+    docker compose ps
+    exit 0
+    ;;
+  deploy) ;;
+  *)
+    echo "Commande refusée. Permis : deploy <tag> | status" >&2
+    exit 1
+    ;;
+esac
+
+if [[ ! ${tag:-} =~ ^sha-[0-9a-f]{7,40}$ || -n ${extra:-} ]]; then
+  echo "Tag invalide : attendu sha-<commit>" >&2
+  exit 1
+fi
+
+# Identifiants Docker temporaires, effacés à la sortie.
+DOCKER_CONFIG="$(mktemp -d)"
+export DOCKER_CONFIG
+trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+if [[ ! -t 0 ]] && read -r ghcr_user ghcr_token; then
+  printf '%s' "$ghcr_token" | docker login ghcr.io -u "$ghcr_user" --password-stdin >/dev/null
+fi
+
+previous="$(sed -n 's/^WEB_TAG=//p' .env)"
+sed -i "s/^WEB_TAG=.*/WEB_TAG=$tag/" .env
+
+if ! docker compose pull web || ! docker compose up -d --wait --wait-timeout 60; then
+  echo "Échec : retour à $previous" >&2
+  sed -i "s/^WEB_TAG=.*/WEB_TAG=$previous/" .env
+  docker compose up -d --wait --wait-timeout 60 || true
+  echo "$(date -u +%FT%TZ) ECHEC $tag (retour $previous)" >> "$LOG"
+  exit 1
+fi
+
+echo "$(date -u +%FT%TZ) OK $tag (avant $previous)" >> "$LOG"
+# Images inutilisées de plus de 7 jours : une version plus ancienne se re-télécharge.
+docker image prune -af --filter "until=168h" >/dev/null || true
+echo "Active : $tag"

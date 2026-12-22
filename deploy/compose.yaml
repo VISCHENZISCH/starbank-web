@@ -1,0 +1,55 @@
+# Pile StarBank sur le VPS, installée dans /opt/starbank par setup-vps.sh.
+# Les valeurs (SITE_ADDRESS, WEB_IMAGE, WEB_TAG) viennent de /opt/starbank/.env ;
+# WEB_TAG est mis à jour par chaque déploiement.
+name: starbank
+
+services:
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS manquant dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [front]
+
+  web:
+    image: ${WEB_IMAGE:?WEB_IMAGE manquant dans .env}:${WEB_TAG:?WEB_TAG manquant dans .env}
+    restart: unless-stopped
+    # Pas de port publié : seul Caddy y accède, par le réseau interne.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+      start_interval: 1s
+    networks: [front]
+
+  # api:
+  #   image: ghcr.io/.../starbank-api:${API_TAG}
+  #   restart: unless-stopped
+  #   env_file: api.env
+  #   networks: [front]
+
+networks:
+  front:
+
+volumes:
+  caddy_data:
+  caddy_config:
