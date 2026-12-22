@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Avant chaque push de main vers origin : lint, typecheck et build. S'ils échouent,
+# le push est annulé. S'ils passent, la Release du site est créée en arrière-plan
+# dès que le commit est arrivé sur GitHub (journal : .git/starbank-deploy.log).
+#
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+# Pousser sans déployer : STARBANK_NO_DEPLOY=1 git push
+set -euo pipefail
+
+remote="$1"
+[[ "$remote" == "origin" && -z "${STARBANK_NO_DEPLOY:-}" ]] || exit 0
+
+sha=""
+while read -r local_ref local_sha _remote_ref _remote_sha; do
+  if [[ "$local_ref" == "refs/heads/main" && "$local_sha" != 0000000000000000000000000000000000000000 ]]; then
+    sha="$local_sha"
+  fi
+done
+[[ -n "$sha" ]] || exit 0
+
+if [[ "$sha" != "$(git rev-parse HEAD)" ]]; then
+  echo "deploy : main poussé n'est pas le commit courant ; passez sur main ou utilisez STARBANK_NO_DEPLOY=1." >&2
+  exit 1
+fi
+
+scripts/deploy-release.sh check
+
+log=".git/starbank-deploy.log"
+nohup scripts/deploy-release.sh publish "$sha" >"$log" 2>&1 &
+echo "deploy : publication de la Release en arrière-plan (suivi : tail -f $log)"

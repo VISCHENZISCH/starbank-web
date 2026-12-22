@@ -60,12 +60,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          gh release create "$TAG" site.tar.gz site.tar.gz.sha256 \
-            --target "$GITHUB_SHA" --latest \
-            --title "Site $TAG" --notes "Build du commit $GITHUB_SHA"
+          # Déjà publiée par le hook local (.githooks/pre-push) : rien à faire.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG déjà publiée."
+          else
+            gh release create "$TAG" site.tar.gz site.tar.gz.sha256 \
+              --target "$GITHUB_SHA" --latest \
+              --title "Site $TAG" --notes "Build du commit $GITHUB_SHA"
+          fi
           # Garder les 10 dernières Releases (pour revenir en arrière).
           gh release list --limit 100 --json tagName --jq '.[].tagName' \
-            | grep '^sha-' | tail -n +11 \
+            | { grep '^sha-' || true; } | tail -n +11 \
             | xargs -r -n1 gh release delete --yes --cleanup-tag
 
   # Attend que le VPS ait récupéré la nouvelle version (cron toutes les 2 min).
