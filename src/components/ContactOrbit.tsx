@@ -9,7 +9,7 @@ export function ContactOrbit() {
     <section aria-labelledby="contactez-titre" className="on-dark bg-night pt-14 pb-16 text-white sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div className="container-sb">
         <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
-          <h1 id="contactez-titre" className="max-w-[10ch] text-[2.75rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
+          <h1 id="contactez-titre" className="max-w-[10ch] text-[2.585rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
             {c.title}
             <span className="text-gold">.</span>
           </h1>

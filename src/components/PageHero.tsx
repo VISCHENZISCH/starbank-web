@@ -21,7 +21,7 @@ export function PageHero({ eyebrow, title, text, image, links, children, seamles
       )}
       <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? (seamless ? "pb-12 sm:pb-14 lg:py-28" : "pb-10 sm:pb-12 lg:py-28") : "pb-12 sm:pb-16"}`}>
         <p className="font-semibold text-gold">{eyebrow}</p>
-        <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
+        <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.384rem]">
           {title}
         </h1>
         <p className={`mt-5 max-w-[62ch] text-lg leading-relaxed ${image ? "text-white/90" : "text-mist"}`}>{text}</p>

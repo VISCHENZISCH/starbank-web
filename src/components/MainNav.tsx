@@ -18,11 +18,11 @@ type Props = {
 };
 
 const itemClass =
-  "relative flex h-20 cursor-pointer items-center px-2 text-[0.8rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.875rem] xl:tracking-[0.05em] xl:after:inset-x-4";
+  "relative flex h-20 cursor-pointer items-center px-2 text-[0.752rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.823rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
 // Mobile menu rows: full width, hairline separated, plain text (the active page is gold-marked).
 const mobileRow =
-  "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[1.05rem] text-ink transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-gold-deep sm:px-6";
+  "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[0.987rem] text-ink transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-gold-deep sm:px-6";
 
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref, email, emailHref }: Props) {
   const pathname = usePathname();
@@ -82,39 +82,39 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-5 top-full grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] overflow-hidden bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold-deep)] sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-5 top-full grid max-h-[calc(100dvh-8.5rem)] grid-cols-[minmax(0,1fr)_19rem] overflow-y-auto overscroll-contain bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold-deep)] sm:inset-x-6 lg:inset-x-8"
                 >
-                  <div className="bg-tint py-3">
-                    <ul>
+                  <div className="bg-tint p-3 xl:p-4">
+                    <ul className="grid grid-cols-2 gap-x-1">
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
                           <Link
                             href={l.href}
                             onClick={close}
-                            className="group/l flex items-center justify-between gap-4 px-7 py-3.5 transition-colors hover:bg-white"
+                            className="group/l flex items-center justify-between gap-3 rounded-xs px-4 py-2.5 transition-colors hover:bg-white"
                           >
                             <span>
-                              <span className="block font-semibold text-navy">{l.label}</span>
-                              {l.description ? <span className="mt-0.5 block text-sm text-neutral-600">{l.description}</span> : null}
+                              <span className="block text-[0.893rem] leading-snug font-semibold text-navy">{l.label}</span>
+                              {l.description ? <span className="mt-0.5 block text-[0.799rem] leading-snug text-neutral-600">{l.description}</span> : null}
                             </span>
                             <Icon name="chevron" className="size-4 shrink-0 text-neutral-500 transition-transform group-hover/l:translate-x-0.5 group-hover/l:text-navy" />
                           </Link>
                         </li>
                       ))}
                     </ul>
-                    <Link href={item.href} onClick={close} className="text-link mx-7 mt-3 mb-2 inline-block text-sm">
+                    <Link href={item.href} onClick={close} className="text-link mx-4 mt-2 mb-1 inline-block text-[0.752rem]">
                       Tout l&apos;espace {item.label}
                     </Link>
                   </div>
-                  <div className="on-dark relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden bg-night p-8 text-white">
+                  <div className="on-dark relative isolate flex min-h-[12.5rem] flex-col justify-end overflow-hidden bg-night p-6 text-white">
                     {item.menu.promo.image ? (
                       // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
                       <img src={item.menu.promo.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
                     ) : null}
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/0" />
-                    <p className="font-display text-2xl font-bold">{item.menu.promo.title}</p>
-                    <p className="mt-2 max-w-[38ch] text-white/90">{item.menu.promo.text}</p>
-                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-6 self-start">
+                    <p className="font-display text-xl font-bold">{item.menu.promo.title}</p>
+                    <p className="mt-1.5 max-w-[38ch] text-sm leading-normal text-white/90">{item.menu.promo.text}</p>
+                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-4 min-h-10 self-start px-4 text-xs">
                       {item.menu.promo.cta.label}
                     </Link>
                   </div>

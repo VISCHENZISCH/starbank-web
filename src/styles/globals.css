@@ -45,6 +45,19 @@
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-logo: var(--font-unbounded), var(--font-heading), ui-sans-serif, sans-serif;
 
+  /* Type scale: Tailwind's steps, about 6 % smaller (xs stays put for legibility). */
+  --text-sm: 0.825rem;
+  --text-base: 0.94rem;
+  --text-lg: 1.06rem;
+  --text-xl: 1.175rem;
+  --text-2xl: 1.41rem;
+  --text-3xl: 1.76rem;
+  --text-4xl: 2.115rem;
+  --text-5xl: 2.82rem;
+  --text-6xl: 3.525rem;
+  --text-7xl: 4.23rem;
+  --text-8xl: 5.64rem;
+
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -72,10 +85,26 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /*
+   * Desktop with display scaling (Windows at 125 % or 150 %): the browser sees a 1280-1536 px wide,
+   * 600-750 px tall viewport, so a layout sized for 1920x1080 looks oversized. Everything is in rem,
+   * so the root size scales the whole page down a notch there. A percentage keeps the user's own
+   * font-size setting; phones and tablets (below lg) are untouched.
+   */
+  @media (min-width: 64rem) and (max-width: 99.98rem), (min-width: 64rem) and (max-height: 56rem) {
+    html {
+      font-size: 93.75%;
+    }
+  }
+  @media (min-width: 64rem) and (max-height: 48rem) {
+    html {
+      font-size: 87.5%;
+    }
+  }
   body {
     text-rendering: optimizeLegibility;
     --focus: var(--color-gold-deep);
-    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    @apply bg-white font-sans text-[1rem] leading-relaxed text-ink antialiased;
   }
   h1,
   h2,
@@ -117,13 +146,13 @@
 
 /* Type scale: hero > section > sub-section. */
 @utility h-hero {
-  @apply text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[4.25rem];
+  @apply text-[2.444rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[3.995rem];
 }
 @utility h-section {
-  @apply text-[2rem] leading-[1.12] font-semibold sm:text-[2.6rem];
+  @apply text-[1.88rem] leading-[1.12] font-semibold sm:text-[2.444rem];
 }
 @utility h-sub {
-  @apply text-[1.6rem] leading-tight font-semibold sm:text-[2rem];
+  @apply text-[1.504rem] leading-tight font-semibold sm:text-[1.88rem];
 }
 
 /* Amounts and figures: sans, tabular, easy to compare. */

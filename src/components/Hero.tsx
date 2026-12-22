@@ -62,8 +62,13 @@ export function Hero() {
         {/* Mobile: the photo fades fully into the night, so the hero flows into the first offer below. */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
 
-        <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[40rem] lg:min-h-[46rem] lg:pt-31">
-          <div className="grid flex-1 items-center py-14">
+        {/*
+          From sm the content starts at the bottom edge of the header's "Ouvrir un compte" button (in the top
+          row below lg, in the navigation row from lg), then the title and text sit between two equal flexible
+          gaps: as far from that button as from the hero's own button below them. Phones keep the centred block.
+        */}
+        <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[37rem] sm:pt-[1.875rem] lg:min-h-[42rem] lg:pt-[6.625rem]">
+          <div className="grid flex-1 items-center py-14 sm:items-stretch sm:py-0">
             {slides.map((s, i) => {
               const current = i === active;
               const Title = i === 0 ? "h1" : "h2";
@@ -75,13 +80,15 @@ export function Hero() {
                   aria-label={`${i + 1} sur ${slides.length}`}
                   aria-hidden={!current}
                   inert={!current}
-                  className={`col-start-1 row-start-1 max-w-2xl transition-[opacity,translate] duration-700 ease-out ${
+                  className={`col-start-1 row-start-1 flex max-w-2xl flex-col items-start sm:pb-10 transition-[opacity,translate] duration-700 ease-out ${
                     current ? "translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
                   }`}
                 >
-                  <Title className="text-[2.4rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.6rem]">{s.title}</Title>
+                  <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
+                  <Title className="text-[2.256rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.384rem]">{s.title}</Title>
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
-                  <Link href={s.cta.href} className="btn-accent mt-8">
+                  <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
+                  <Link href={s.cta.href} className="btn-accent mt-8 sm:mt-0">
                     {/* The account-opening button carries the security badge, like everywhere else. */}
                     {s.cta.href === openAccount.href ? <Icon name="shield" className="-my-1.5 size-6 shrink-0" /> : null}
                     {s.cta.label}
