@@ -1,5 +1,5 @@
 export const onlineBankingUrl =
-  process.env.NEXT_PUBLIC_ONLINE_BANKING_URL || "/espace-client";
+  process.env.NEXT_PUBLIC_ONLINE_BANKING_URL || "/espace-client/";
 
 /** When the online services open: the unavailable pages count down to it, in the browser. */
 export const servicesOpenAt =

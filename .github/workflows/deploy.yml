@@ -1,6 +1,6 @@
-# Build de l'image Docker du site puis mise en ligne sur le VPS.
-# Chaque push sur main : lint + typecheck, build de l'image poussée sur GHCR
-# (tag sha-<commit>), puis le VPS la récupère et redémarre le conteneur web.
+# Build du site statique et publication en Release GitHub (site.tar.gz).
+# GitHub ne se connecte jamais au VPS : c'est le VPS (deploy/starbank-sync, lancé
+# par cron sous felix) qui télécharge la dernière Release et met le site à jour.
 name: Déploiement
 
 on:
@@ -19,15 +19,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    # Les NEXT_PUBLIC_* sont des variables du dépôt (Settings > Secrets and
-    # variables > Actions > Variables), pas de l'environnement production :
-    # sinon une validation manuelle bloquerait aussi le build.
+    timeout-minutes: 15
     permissions:
-      contents: read
-      packages: write
+      contents: write # créer la Release
     outputs:
-      tag: ${{ steps.meta.outputs.tag }}
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,79 +36,62 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
 
-      - id: meta
+      - id: tag
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      # Variables du dépôt : Settings > Secrets and variables > Actions > Variables.
+      # Les NEXT_PUBLIC_* sont figées dans le JS au build.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_ONLINE_BANKING_URL: ${{ vars.NEXT_PUBLIC_ONLINE_BANKING_URL }}
+          NEXT_PUBLIC_SERVICES_OPEN_AT: ${{ vars.NEXT_PUBLIC_SERVICES_OPEN_AT }}
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Préparer l'archive
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-          echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "$TAG" > out/version.txt
+          tar -czf site.tar.gz -C out .
+          sha256sum site.tar.gz > site.tar.gz.sha256
 
-      - uses: docker/setup-buildx-action@v3
+      - name: Publier la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh release create "$TAG" site.tar.gz site.tar.gz.sha256 \
+            --target "$GITHUB_SHA" --latest \
+            --title "Site $TAG" --notes "Build du commit $GITHUB_SHA"
+          # Garder les 10 dernières Releases (pour revenir en arrière).
+          gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep '^sha-' | tail -n +11 \
+            | xargs -r -n1 gh release delete --yes --cleanup-tag
 
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
-            ${{ steps.meta.outputs.image }}:latest
-          # Rattache l'image au dépôt : le jeton du job deploy peut alors la lire.
-          labels: |
-            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.revision=${{ github.sha }}
-          build-args: |
-            NEXT_PUBLIC_ONLINE_BANKING_URL=${{ vars.NEXT_PUBLIC_ONLINE_BANKING_URL }}
-            NEXT_PUBLIC_SERVICES_OPEN_AT=${{ vars.NEXT_PUBLIC_SERVICES_OPEN_AT }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-  deploy:
+  # Attend que le VPS ait récupéré la nouvelle version (cron toutes les 2 min).
+  # Ne tourne que si la variable SITE_URL (ex. http://15.235.146.181) existe.
+  verify:
     needs: build
+    if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: production
-      # SITE_URL : http://<ip-du-vps> pour l'instant, https://<domaine> plus tard.
-      url: ${{ vars.SITE_URL }}
-    permissions:
-      contents: read
-      packages: read
     steps:
-      - name: Préparer la clé SSH
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          # Empreinte du serveur fixée dans un secret : pas de ssh-keyscan,
-          # qui accepterait n'importe quel serveur se faisant passer pour le VPS.
-          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-          cat > ~/.ssh/config <<EOF
-          Host vps
-            HostName ${{ secrets.DEPLOY_HOST }}
-            Port ${{ vars.DEPLOY_PORT || '22' }}
-            User deploy
-            IdentityFile ~/.ssh/deploy_key
-            IdentitiesOnly yes
-            StrictHostKeyChecking yes
-          EOF
-
-      # La clé ne peut lancer que /usr/local/bin/starbank-deploy sur le VPS.
-      # Le jeton GHCR du job (valable le temps du job) passe par l'entrée standard.
-      - name: Mettre en ligne
-        env:
-          TAG: ${{ needs.build.outputs.tag }}
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: printf '%s %s\n' "${{ github.actor }}" "$GHCR_TOKEN" | ssh vps "deploy $TAG"
-
-      - name: Vérifier le site
+      - name: Vérifier la version en ligne
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          TAG: ${{ needs.build.outputs.tag }}
         run: |
-          for path in / /particuliers /contact; do
-            curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null \
-              -w "%{http_code} $path\n" "${SITE_URL%/}$path"
+          for i in $(seq 1 40); do
+            live="$(curl -fsS --max-time 5 "${SITE_URL%/}/version.txt?t=$(date +%s)" || true)"
+            if [ "$live" = "$TAG" ]; then
+              echo "En ligne : $TAG"
+              for path in / /particuliers/ /contact/; do
+                curl -fsS -o /dev/null -w "%{http_code} $path\n" "${SITE_URL%/}$path"
+              done
+              exit 0
+            fi
+            echo "En attente ($i/40) : en ligne '${live:-rien}', attendu $TAG"
+            sleep 15
           done
+          echo "Le VPS n'a pas publié $TAG en 10 minutes : voir 'starbank-sync status' sur le VPS." >&2
+          exit 1

@@ -1,0 +1,89 @@
+#!/bin/sh
+# Met à jour le site StarBank sur le VPS, sous l'utilisateur felix, sans sudo
+# ni Docker : seul le droit d'écriture sur le dossier web est nécessaire.
+# Lancé toutes les 2 minutes par cron : si une nouvelle Release GitHub existe,
+# son site.tar.gz est recopié dans le dossier servi par server-web.
+#
+#   starbank-sync              mise à jour vers la dernière Release (cron)
+#   starbank-sync sha-1a2b3c4  revenir à une version précise et s'y tenir
+#   starbank-sync latest       reprendre les mises à jour automatiques
+#   starbank-sync status       version en place et dernières mises à jour
+set -eu
+
+REPO=VISCHENZISCH/starbank-web
+DEST=/opt/starlab/dmz/html
+STATE="$HOME/.starbank-sync"
+LOG="$STATE/sync.log"
+
+mkdir -p "$STATE"
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; echo "$*"; }
+
+case "${1:-}" in
+  status)
+    echo "Version en place : $(cat "$DEST/version.txt" 2>/dev/null || echo aucune)"
+    if [ -f "$STATE/pinned" ]; then
+      echo "Bloquée sur : $(cat "$STATE/pinned") (starbank-sync latest pour reprendre)"
+    fi
+    tail -n 10 "$LOG" 2>/dev/null || true
+    exit 0
+    ;;
+  latest)
+    rm -f "$STATE/pinned"
+    ;;
+  sha-*)
+    echo "$1" | grep -Eq '^sha-[0-9a-f]{7,40}$' || { echo "Tag invalide" >&2; exit 1; }
+    echo "$1" > "$STATE/pinned"
+    ;;
+  "") ;;
+  *)
+    echo "Usage : starbank-sync [status | latest | sha-<commit>]" >&2
+    exit 1
+    ;;
+esac
+
+# Un seul passage à la fois (cron + lancement à la main).
+exec 9>"$STATE/lock"
+flock -n 9 || exit 0
+
+# Version voulue : celle bloquée, sinon la dernière Release (lue dans la
+# redirection de /releases/latest, sans passer par l'API et ses limites).
+if [ -f "$STATE/pinned" ]; then
+  TAG="$(cat "$STATE/pinned")"
+else
+  url="$(curl -fsS -o /dev/null -w '%{url_effective}' -L --max-time 20 \
+    "https://github.com/$REPO/releases/latest")" || { log "ECHEC : GitHub injoignable"; exit 1; }
+  TAG="${url##*/}"
+fi
+echo "$TAG" | grep -Eq '^sha-[0-9a-f]{7,40}$' || { log "ECHEC : pas de Release valide ($TAG)"; exit 1; }
+
+[ "$TAG" = "$(cat "$DEST/version.txt" 2>/dev/null)" ] && exit 0
+
+# Téléchargement et contrôle de l'archive.
+WORK="$STATE/work"
+rm -rf "$WORK" && mkdir -p "$WORK/site"
+base="https://github.com/$REPO/releases/download/$TAG"
+if ! curl -fsSL --max-time 120 -o "$WORK/site.tar.gz" "$base/site.tar.gz" \
+   || ! curl -fsSL --max-time 20 -o "$WORK/site.tar.gz.sha256" "$base/site.tar.gz.sha256" \
+   || ! (cd "$WORK" && sha256sum -c --quiet site.tar.gz.sha256); then
+  log "ECHEC $TAG : téléchargement ou somme de contrôle"
+  exit 1
+fi
+tar -xzf "$WORK/site.tar.gz" -C "$WORK/site" --no-same-owner --no-same-permissions
+[ -f "$WORK/site/index.html" ] || { log "ECHEC $TAG : archive sans index.html"; exit 1; }
+
+# Copie : JS/CSS d'abord (une page neuve ne doit jamais pointer vers un fichier
+# absent), puis les pages, puis suppression de ce qui n'existe plus.
+umask 022
+SRC="$WORK/site"
+[ -d "$SRC/_next" ] && cp -R "$SRC/_next" "$DEST/"
+cp -R "$SRC/." "$DEST/"
+(
+  cd "$DEST"
+  find . -type f | while IFS= read -r f; do
+    [ -e "$SRC/$f" ] || rm -f "$f"
+  done
+  find . -mindepth 1 -depth -type d -empty -delete
+)
+rm -rf "$WORK"
+
+log "OK $TAG : $(find "$DEST" -type f | wc -l) fichiers en place"
