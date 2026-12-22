@@ -1,0 +1,109 @@
+# Build du site statique puis mise en ligne sur le VPS.
+# Chaque push sur main : lint + typecheck + build, puis envoi de out/ dans
+# releases/<id>/ sur le VPS et bascule atomique du lien "current".
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; celui en cours n'est jamais interrompu.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+      # Les NEXT_PUBLIC_* sont figées dans le JS au build : elles viennent des
+      # variables GitHub (Settings > Environments > production > Variables).
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_ONLINE_BANKING_URL: ${{ vars.NEXT_PUBLIC_ONLINE_BANKING_URL }}
+          NEXT_PUBLIC_SERVICES_OPEN_AT: ${{ vars.NEXT_PUBLIC_SERVICES_OPEN_AT }}
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://${{ vars.DEPLOY_DOMAIN }}
+    env:
+      APP_DIR: /var/www/starbank
+      KEEP_RELEASES: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+
+      - name: Préparer la clé SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Empreinte du serveur fixée dans un secret : pas de ssh-keyscan,
+          # qui accepterait n'importe quel serveur se faisant passer pour le VPS.
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host vps
+            HostName ${{ secrets.DEPLOY_HOST }}
+            Port ${{ vars.DEPLOY_PORT || '22' }}
+            User deploy
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Envoyer la release
+        run: |
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE=$RELEASE" >> "$GITHUB_ENV"
+          # --link-dest réutilise les fichiers inchangés de la version active :
+          # seuls les fichiers modifiés transitent et prennent de la place.
+          rsync -a --delete --chmod=D755,F644 \
+            --link-dest="$APP_DIR/current/" \
+            out/ "vps:$APP_DIR/releases/$RELEASE/"
+
+      - name: Activer la release
+        run: |
+          ssh vps "set -eu
+            cd '$APP_DIR'
+            test -f 'releases/$RELEASE/index.html'
+            ln -sfn 'releases/$RELEASE' current.tmp
+            mv -Tf current.tmp current
+            ls -1d releases/*/ | sort -r | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf
+            echo \"Active : \$(readlink current)\""
+
+      - name: Vérifier le site
+        run: |
+          for path in / /particuliers /contact; do
+            curl -fsS --retry 3 --retry-delay 2 -o /dev/null \
+              -w "%{http_code} $path\n" "https://${{ vars.DEPLOY_DOMAIN }}$path"
+          done
