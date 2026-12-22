@@ -4,9 +4,10 @@ import type { NavLink } from "@/content/types";
 import { Watermark } from "./Watermark";
 
 /** `image`: optional banner photo (landscape ~2400×900, subject on the right; the left side darkens for the text). */
-type Props = { eyebrow: string; title: string; text: string; image?: string; links?: NavLink[]; children?: ReactNode };
+/** `seamless`: on mobile, no white card overlapping the banner, the page runs straight on from it. */
+type Props = { eyebrow: string; title: string; text: string; image?: string; links?: NavLink[]; children?: ReactNode; seamless?: boolean };
 
-export function PageHero({ eyebrow, title, text, image, links, children }: Props) {
+export function PageHero({ eyebrow, title, text, image, links, children, seamless = false }: Props) {
   return (
     <section aria-labelledby="page-titre" className="on-dark relative isolate overflow-hidden bg-night text-white">
       {image ? (
@@ -18,7 +19,7 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
       ) : (
         <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
       )}
-      <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? "pb-10 sm:pb-12 lg:py-28" : "pb-12 sm:pb-16"}`}>
+      <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? (seamless ? "pb-12 sm:pb-14 lg:py-28" : "pb-10 sm:pb-12 lg:py-28") : "pb-12 sm:pb-16"}`}>
         <p className="font-semibold text-gold">{eyebrow}</p>
         <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.6rem]">
           {title}
@@ -44,7 +45,7 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
         ) : null}
       </div>
       {/* Mobile: the page content starts on a white card that overlaps the bottom of the banner. */}
-      {image ? <div aria-hidden="true" className="mx-4 h-8 bg-white sm:mx-6 lg:hidden" /> : null}
+      {image && !seamless ? <div aria-hidden="true" className="mx-4 h-8 bg-white sm:mx-6 lg:hidden" /> : null}
     </section>
   );
 }

@@ -11,7 +11,7 @@ export default function ParticuliersPage() {
   const [comptes, epargne, ...rest] = particuliersSections;
   return (
     <>
-      <PageHero {...particuliersHero} />
+      <PageHero {...particuliersHero} seamless />
       <ProductSection section={comptes} />
       <ProductSection section={epargne} tinted />
       <section id={cardsBlock.id} aria-labelledby="cartes-titre" className="container-sb py-12 sm:py-16 lg:py-20">

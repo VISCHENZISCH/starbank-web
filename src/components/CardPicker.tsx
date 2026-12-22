@@ -13,7 +13,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div className="relative mx-auto w-full max-w-[17rem] py-[14%] sm:max-w-md">
+      <div className="relative mx-auto w-full max-w-[15rem] py-[14%] min-[380px]:max-w-[17rem] sm:max-w-md">
         {/* Behind the chosen card: its own back, so the pair reads like a real card seen on both faces. */}
         <div key={`${current.id}-back`} aria-hidden="true" className="absolute inset-x-0 top-[6%] translate-x-[10%] rotate-[9deg] animate-rise sm:translate-x-[18%]">
           <CardBack card={current} />
