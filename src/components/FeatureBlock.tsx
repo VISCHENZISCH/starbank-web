@@ -88,7 +88,7 @@ function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; revers
     <section id={f.id} aria-labelledby={`${f.id}-titre`} className="mx-auto w-full lg:max-w-7xl lg:px-8 lg:py-6">
       <div className="grid grid-cols-[minmax(0,1fr)] items-center bg-night lg:grid-cols-12 lg:bg-transparent">
         <div
-          className={`relative flex items-center justify-center overflow-hidden bg-night bg-[radial-gradient(60%_70%_at_50%_45%,rgb(22_58_99/0.9),transparent)] px-10 pt-14 pb-4 sm:px-20 sm:pt-16 lg:col-span-8 lg:row-start-1 lg:aspect-[16/10] lg:py-0 ${
+          className={`relative flex items-center justify-center overflow-hidden bg-night bg-[radial-gradient(closest-side,rgb(22_58_99/0.85),transparent)] lg:bg-[radial-gradient(60%_70%_at_50%_45%,rgb(22_58_99/0.9),transparent)] px-10 pt-14 pb-4 sm:px-20 sm:pt-16 lg:col-span-8 lg:row-start-1 lg:aspect-[16/10] lg:py-0 ${
             reverse ? "lg:col-start-5 lg:pl-[22%] lg:pr-10" : "lg:col-start-1 lg:pr-[22%] lg:pl-10"
           }`}
         >

@@ -59,7 +59,8 @@ export function Hero() {
         ))}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/60 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/55 lg:via-45% lg:to-transparent lg:to-75%" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-night/85 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-night/80 to-transparent" />
+        {/* Mobile: the photo fades fully into the night, so the hero flows into the first offer below. */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
 
         <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[40rem] lg:min-h-[46rem] lg:pt-31">
           <div className="grid flex-1 items-center py-14">
