@@ -19,12 +19,22 @@ export function ContactOrbit() {
         <ContactRing className="mt-14 justify-center" />
 
         {/* Details: small label, large value, arrow. */}
-        <dl className="mx-auto mt-20 max-w-5xl border-t border-white/15">
+        <dl className="mx-auto mt-12 max-w-5xl border-t border-white/15 sm:mt-20">
           {c.details.map((d) => {
             const href = "href" in d ? d.href : undefined;
             const value = (
               <>
-                <span className="amount block text-2xl leading-tight text-white sm:text-4xl">{d.value}</span>
+                <span className="amount block text-2xl leading-tight text-white sm:text-4xl">
+                  {/* An e-mail wraps before the @ on narrow screens, not in the middle of a word. */}
+                  {d.value.includes("@") ? (
+                    <>
+                      {d.value.split("@")[0]}
+                      <wbr />@{d.value.split("@")[1]}
+                    </>
+                  ) : (
+                    d.value
+                  )}
+                </span>
                 {"note" in d ? <span className="mt-1 block text-sm text-mist">{d.note}</span> : null}
               </>
             );
@@ -33,7 +43,7 @@ export function ContactOrbit() {
                 <dt className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">{d.label}</dt>
                 <dd className="min-w-0">
                   {href ? (
-                    <SmartLink href={href} className="group flex items-center justify-between gap-4 break-all hover:text-gold">
+                    <SmartLink href={href} className="group flex items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-gold">
                       <span className="min-w-0">{value}</span>
                       <Icon name="arrowUpRight" className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
                     </SmartLink>

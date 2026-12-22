@@ -16,8 +16,8 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Light grey band, white panels: the same block for every offer, side alternating. */}
-      <div className="bg-tint pt-3 pb-8 sm:pt-4 sm:pb-10 lg:pt-2 lg:pb-12">
+      {/* Mobile: one night background, sections edge to edge. From lg: light grey band, white panels. */}
+      <div className="bg-night lg:bg-tint lg:pt-2 lg:pb-12">
         {homeFeatures.map((f, i) => (
           <FeatureBlock key={f.id} feature={f} reverse={i % 2 === 1} visual={f.id === "cartes" ? <CardFan cards={bankCards} /> : undefined} />
         ))}

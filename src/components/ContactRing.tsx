@@ -6,28 +6,13 @@ import { Icon } from "./Icon";
 // Actions sit on the ring around the photo, on its right half, from -64° to +64°.
 const angles = [-64, -32, 0, 32, 64];
 
-// btn/shift: the round button and the offset that centres it on the ring (half its width).
-// ring: how far the ring sits outside the photo, half a button plus a light gap, so the buttons
-// rest on the ring beside the photo instead of over it.
+// The ring layout shows from sm (below, see the quick-action row). btn/shift: the round button and the
+// offset that centres it on the ring (half its width). ring: how far the ring sits outside the photo,
+// half a button plus a light gap, so the buttons rest on the ring beside the photo, not over it.
+const ringParts = { ring: "-inset-10", btn: "size-14", shift: "-translate-x-7", icon: "size-7", label: "text-sm", pad: "pl-10 pr-48" };
 const sizes = {
-  md: {
-    box: "size-28 min-[380px]:size-44 sm:size-60",
-    ring: "-inset-8 min-[380px]:-inset-[2.125rem] sm:-inset-10",
-    btn: "size-11 min-[380px]:size-12 sm:size-14",
-    shift: "-translate-x-[1.375rem] min-[380px]:-translate-x-6 sm:-translate-x-7",
-    icon: "size-5 min-[380px]:size-6 sm:size-7",
-    label: "text-xs sm:text-sm",
-    pad: "pl-8 pr-32 min-[380px]:pl-9 min-[380px]:pr-36 sm:pl-10 sm:pr-48",
-  },
-  lg: {
-    box: "size-36 min-[380px]:size-44 sm:size-64 lg:size-72",
-    ring: "-inset-8 min-[380px]:-inset-[2.125rem] sm:-inset-10",
-    btn: "size-11 min-[380px]:size-12 sm:size-14",
-    shift: "-translate-x-[1.375rem] min-[380px]:-translate-x-6 sm:-translate-x-7",
-    icon: "size-5 min-[380px]:size-6 sm:size-7",
-    label: "text-xs sm:text-sm",
-    pad: "pl-8 pr-32 min-[380px]:pl-9 min-[380px]:pr-36 sm:pl-10 sm:pr-48",
-  },
+  md: { ...ringParts, box: "size-60" },
+  lg: { ...ringParts, box: "size-64 lg:size-72" },
 };
 
 /** Internal routes go through next/link, tel:, mailto: and #anchors stay plain links. */
@@ -47,7 +32,27 @@ export function SmartLink({ href, className, children }: { href: string; classNa
 export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: { size?: keyof typeof sizes; faqHref?: string; className?: string }) {
   const s = sizes[size];
   return (
-    <div className={`flex ${s.pad} ${className}`}>
+    <>
+      {/* Mobile: the photo full width, then the actions as quick actions (one row of five, 3 + 2 when narrow). */}
+      <div className={`sm:hidden ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+        <img src={contactSection.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+        <ul aria-label="Nous joindre" className="flex flex-wrap justify-center border-b border-white/15 min-[380px]:grid min-[380px]:grid-cols-5">
+          {contactSection.actions.map((a) => (
+            <li key={a.label} className="basis-1/3 min-[380px]:min-w-0">
+              <SmartLink
+                href={a.href === "#faq" ? faqHref : a.href}
+                className="flex min-h-20 flex-col items-center justify-center gap-2 px-1 text-white transition-colors active:text-gold [--icon-accent:var(--color-gold)] hover:text-gold"
+              >
+                <Icon name={a.icon} className="size-7" />
+                <span className="text-[0.6875rem] font-semibold tracking-[0.02em] whitespace-nowrap uppercase">{a.label}</span>
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={`hidden sm:flex ${s.pad} ${className}`}>
       <div className={`relative ${s.box}`}>
         <div aria-hidden="true" className={`absolute rounded-full ring-1 ring-white/25 ${s.ring}`} />
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
@@ -74,5 +79,6 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
         </ul>
       </div>
     </div>
+    </>
   );
 }
