@@ -17,8 +17,8 @@ export const project = {
   ],
   items: [
     { icon: "home", title: "Un site public", text: "Offres, tarifs, agences et contacts, présentés comme sur le site d'une vraie banque." },
-    { icon: "lock", title: "Des briques internes", text: "La banque en ligne et les services du laboratoire, accessibles par « Ma banque en ligne »." },
-    { icon: "shield", title: "Des données fictives", text: "Noms, chiffres et agences sont inventés. Aucune donnée réelle de client n'est traitée." },
+    { icon: "briefcase", title: "Des briques internes", text: "La banque en ligne et les services du laboratoire, accessibles par « Ma banque en ligne »." },
+    { icon: "lock", title: "Des données fictives", text: "Noms, chiffres et agences sont inventés. Aucune donnée réelle de client n'est traitée." },
   ] satisfies Feature[],
 };
 
@@ -41,7 +41,7 @@ export const governance = {
     { icon: "briefcase", title: "Conseil d'administration", text: "Neuf administrateurs, dont trois indépendants, fixent la stratégie et contrôlent la direction." },
     { icon: "user", title: "Direction générale", text: "Elle conduit l'activité au quotidien et rend compte au conseil chaque trimestre." },
     { icon: "receipt", title: "Comité d'audit", text: "Il examine les comptes et supervise le contrôle interne." },
-    { icon: "shield", title: "Comité des risques", text: "Il suit les risques de crédit, de liquidité et de sécurité informatique." },
+    { icon: "lock", title: "Comité des risques", text: "Il suit les risques de crédit, de liquidité et de sécurité informatique." },
   ] satisfies Feature[],
 };
 

@@ -6,20 +6,16 @@ const dot = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0
 const icons = {
   arrow: { line: "M8.5 12h10.5M14.5 7.5 19 12l-4.5 4.5", accent: dot(4.5, 12, 1.8) },
   arrowUpRight: { line: "M8 16 16.5 7.5M9.5 7.5h7v7", accent: dot(6.5, 17.5, 1.6) },
-  // StarBank padlock: short shackle on a wide rounded body, keyhole in the accent colour.
+  // Security, everywhere: solid padlock with the keyhole cut out.
   lock: {
-    line: "M8.75 10.5V8.5a3.25 3.25 0 0 1 6.5 0v2M7 10.5h10A1.75 1.75 0 0 1 18.75 12.25v6A1.75 1.75 0 0 1 17 20H7a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 7 10.5Z",
-    accent: "M12 13.4a1.3 1.3 0 0 1 .65 2.43v1.67h-1.3v-1.67A1.3 1.3 0 0 1 12 13.4Z",
+    line: "",
+    accent: "",
+    solid: "M6.63 10.17V7.38a5.37 5.37 0 0 1 10.74 0v2.79h1.88a1.17 1.17 0 0 1 1.17 1.17v9.49A1.17 1.17 0 0 1 19.25 22H4.75a1.17 1.17 0 0 1-1.17-1.17v-9.49a1.17 1.17 0 0 1 1.17-1.17ZM8.3 10.17h7.4V7.6a3.7 3.7 0 0 0-7.4 0ZM11.33 16.96v2.75h1.34v-2.75a1.61 1.61 0 1 0-1.34 0Z",
   },
   user: { line: "M12 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM4.75 20c.9-3.7 3.7-5.6 7.25-5.6 1.5 0 2.9.35 4 1", accent: spark(18.5, 18, 2.8) },
   pin: { line: "M12 21c4.2-4.3 6.75-7.75 6.75-11.25a6.75 6.75 0 1 0-13.5 0C5.25 13.25 7.8 16.7 12 21Z", accent: spark(12, 9.75, 3) },
   chart: { line: "M4 19.5h16M5.5 15.5l4-4.5 3.5 3 5.5-6.5", accent: dot(18.5, 7.5, 2) },
   receipt: { line: "M6.5 3.5h11v17l-2.75-1.6-2.75 1.6-2.75-1.6-2.75 1.6v-17ZM9.5 8h5M9.5 11.5h3", accent: spark(14.75, 15, 2.4) },
-  // Security: double-outlined shield with a check, a padlock in front (keyhole in the accent colour).
-  shield: {
-    line: "M19.25 9V5.5L12 2.75 4.75 5.5V11c0 4.6 3 8.6 7.25 10.25M16.5 9V7.3L12 5.6 7.5 7.3V11c0 3.2 1.8 6.1 4.5 7.5M9.25 11.5l2 2 3.5-3.75M15.25 15.25V13.5a2.25 2.25 0 0 1 4.5 0v1.75M14 15.25h7a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-7a.75.75 0 0 1-.75-.75V16a.75.75 0 0 1 .75-.75Z",
-    accent: "M17.5 16.9a.95.95 0 0 1 .5 1.76v1.09h-1v-1.09a.95.95 0 0 1 .5-1.76Z",
-  },
   wallet: {
     line: "M17 5.5H6.5a2.5 2.5 0 0 0 0 5H19.5v8a1.5 1.5 0 0 1-1.5 1.5H6.5A2.5 2.5 0 0 1 4 17.5V8M17 5.5v5",
     accent: dot(16, 15, 1.75),
@@ -57,11 +53,13 @@ export type IconName = keyof typeof icons;
 type Props = { name: IconName; className?: string };
 
 export function Icon({ name, className = "size-5" }: Props) {
-  const { line, accent } = icons[name];
+  const icon = icons[name];
+  const { line, accent } = icon;
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" shapeRendering="geometricPrecision" className={className}>
+      {"solid" in icon ? <path d={icon.solid} fill="currentColor" fillRule="evenodd" /> : null}
       {line ? <path d={line} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {accent ? <path d={accent} className="fill-[var(--icon-accent,var(--color-gold))]" /> : null}
+      {accent ? <path d={accent} className="fill-[var(--icon-accent,var(--color-orange))]" /> : null}
     </svg>
   );
 }

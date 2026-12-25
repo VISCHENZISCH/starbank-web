@@ -120,7 +120,7 @@ export const professionnelsSections: ProductSection[] = [
     offers: [
       {
         id: "credit-documentaire",
-        icon: "shield",
+        icon: "lock",
         title: "Crédit documentaire",
         text: "Votre fournisseur est payé uniquement sur présentation des documents prévus.",
         price: "0,5 %",

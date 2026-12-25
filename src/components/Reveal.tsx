@@ -16,7 +16,7 @@ export function Reveal() {
     root.dataset.revealReady = "";
     if (!root.classList.contains("js-reveal")) return;
 
-    const sections = [...document.querySelectorAll<HTMLElement>("main section")].filter(
+    const sections = [...document.querySelectorAll<HTMLElement>("main section, main [data-reveal]")].filter(
       (el) => !el.parentElement?.closest("main section"),
     );
     const observer = new IntersectionObserver(

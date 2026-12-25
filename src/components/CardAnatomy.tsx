@@ -18,7 +18,7 @@ const back = { left: "92%", top: "40%" };
 function Marker({ n, at }: { n: number; at: { left: string; top: string } }) {
   return (
     <span
-      className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-gold-deep/60 font-display text-base leading-none font-bold text-gold-deep [text-shadow:0_0_4px_rgb(255_255_255/0.9)] sm:size-10 sm:text-xl"
+      className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-orange-deep/60 font-display text-base leading-none font-bold text-orange-deep [text-shadow:0_0_4px_rgb(255_255_255/0.9)] sm:size-10 sm:text-xl"
       style={at}
     >
       {n}
@@ -46,7 +46,7 @@ export function CardAnatomy({ card, items }: Props) {
       <ol className="divide-y divide-line border-y border-line">
         {items.map((it, i) => (
           <li key={it.title} className="flex gap-5 py-6">
-            <span className="w-6 shrink-0 font-display text-2xl leading-7 font-semibold text-gold-deep tabular-nums">{i + 1}</span>
+            <span className="w-6 shrink-0 font-display text-2xl leading-7 font-semibold text-orange-deep tabular-nums">{i + 1}</span>
             <span>
               <span className="block font-display text-lg font-semibold text-ink">{it.title}</span>
               <span className="mt-1 block text-neutral-700">{it.text}</span>

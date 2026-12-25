@@ -38,7 +38,7 @@ export default function SecuritePage() {
             <ol className="mt-8 space-y-6">
               {reportSteps.steps.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="w-6 shrink-0 font-display text-2xl leading-7 font-semibold text-gold tabular-nums">{i + 1}</span>
+                  <span className="w-6 shrink-0 font-display text-2xl leading-7 font-semibold text-orange tabular-nums">{i + 1}</span>
                   <span>
                     <span className="block font-display text-lg font-semibold">{s.title}</span>
                     <span className="block text-mist">{s.text}</span>
@@ -50,10 +50,10 @@ export default function SecuritePage() {
           <ul className="space-y-4 self-center">
             {reportSteps.contacts.map((c) => (
               <li key={c.label}>
-                <a href={c.href} className="group flex items-center gap-4 py-2 text-white transition-colors hover:text-gold [--focus:var(--color-gold)] [--icon-accent:var(--color-white)]">
+                <a href={c.href} className="group flex items-center gap-4 py-2 text-white transition-colors hover:text-orange [--focus:var(--color-orange)] [--icon-accent:var(--color-white)]">
                   <Icon name={c.icon} className="size-7 shrink-0" />
                   <span className="min-w-0">
-                    <span className="block text-sm text-white/80 transition-colors group-hover:text-gold">{c.label}</span>
+                    <span className="block text-sm text-white/80 transition-colors group-hover:text-orange">{c.label}</span>
                     <span className={`amount block text-lg sm:text-xl ${c.icon === "mail" ? "[overflow-wrap:anywhere]" : "whitespace-nowrap"}`}>
                       {/* On narrow screens the address wraps before the @, not in the middle of a word. */}
                       {c.icon === "mail" ? (

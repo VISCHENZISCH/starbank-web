@@ -12,7 +12,7 @@ export function QuickLinks() {
         <ul className="divide-y divide-line border-y border-line">
           {quickLinks.links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="flex min-h-14 items-center py-3 text-lg text-ink transition-colors hover:text-gold-deep">
+              <Link href={l.href} className="flex min-h-14 items-center py-3 text-lg text-ink transition-colors hover:text-orange-deep">
                 {l.label}
               </Link>
             </li>

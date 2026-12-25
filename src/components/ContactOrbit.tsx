@@ -11,7 +11,7 @@ export function ContactOrbit() {
         <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
           <h1 id="contactez-titre" className="max-w-[10ch] text-[2.585rem] leading-[1.02] font-semibold text-white sm:text-6xl lg:text-7xl">
             {c.title}
-            <span className="text-gold">.</span>
+            <span className="text-orange">.</span>
           </h1>
           <p className="max-w-md text-mist">{c.text}</p>
         </div>
@@ -43,9 +43,9 @@ export function ContactOrbit() {
                 <dt className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">{d.label}</dt>
                 <dd className="min-w-0">
                   {href ? (
-                    <SmartLink href={href} className="group flex items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-gold">
+                    <SmartLink href={href} className="group flex items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-orange">
                       <span className="min-w-0">{value}</span>
-                      <Icon name="arrowUpRight" className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+                      <Icon name="arrowUpRight" className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange" />
                     </SmartLink>
                   ) : (
                     value

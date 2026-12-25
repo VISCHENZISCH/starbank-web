@@ -34,11 +34,11 @@ export function CardPicker({ cards, cta, title, text }: Props) {
               {cards.map((c, i) => (
                 <label
                   key={c.id}
-                  className="flex min-h-11 cursor-pointer items-center font-semibold text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold-deep"
+                  className="flex min-h-11 cursor-pointer items-center font-semibold text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
                 >
                   <input type="radio" name="carte" className="peer sr-only" checked={i === active} onChange={() => setActive(i)} />
-                  {/* Same thin dashed underline as the page links; the chosen card gets a solid gold one. */}
-                  <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors peer-checked:border-solid peer-checked:border-gold">{c.name}</span>
+                  {/* Same thin dashed underline as the page links; the chosen card gets a solid orange one. */}
+                  <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors peer-checked:border-solid peer-checked:border-orange">{c.name}</span>
                 </label>
               ))}
             </div>

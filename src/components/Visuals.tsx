@@ -10,9 +10,9 @@ import { StarMark, Wordmark } from "./Logo";
 const cardTone = {
   white: {
     base: ["#fdfaf3", "#f1eadc", "#e9e0cd"],
-    line: "#b98f3e",
+    line: "#d9632b",
     lineOpacity: 0.16,
-    orbit: "#d9a940",
+    orbit: "#ff6a1f",
     edge: "rgb(11 32 56 / 0.12)",
     ink: "text-navy",
     sub: "text-navy/60",
@@ -24,9 +24,9 @@ const cardTone = {
     base: ["#163a63", "#0e2a4a", "#081a30"],
     line: "#8fb0d6",
     lineOpacity: 0.12,
-    orbit: "#e8b44a",
+    orbit: "#ff6a1f",
     edge: "rgb(255 255 255 / 0.10)",
-    ink: "text-ivory",
+    ink: "text-white",
     sub: "text-mist",
     emboss: "card-emboss-dark",
     inverted: true,
@@ -34,13 +34,13 @@ const cardTone = {
   },
   deep: {
     base: ["#132a45", "#0a1a2e", "#040c17"],
-    line: "#e8b44a",
+    line: "#ff6a1f",
     lineOpacity: 0.13,
-    orbit: "#e8b44a",
-    edge: "rgb(232 180 74 / 0.55)",
-    ink: "text-ivory",
+    orbit: "#ff6a1f",
+    edge: "rgb(255 106 31 / 0.55)",
+    ink: "text-white",
     sub: "text-mist",
-    emboss: "card-emboss-gold",
+    emboss: "card-emboss-orange",
     inverted: true,
     label: "Premium",
   },
@@ -123,7 +123,7 @@ export function CardArt({ card, className = "" }: { card: Pick<BankCard, "name" 
         </g>
 
         {/* Contactless (EMVCo-style waves, drawn generically). */}
-        <g transform="translate(236 206)" fill="none" stroke={t.inverted ? "#f6f1e7" : "#0b2038"} strokeOpacity="0.8" strokeWidth="5" strokeLinecap="round">
+        <g transform="translate(236 206)" fill="none" stroke={t.inverted ? "#f5f5f5" : "#0b2038"} strokeOpacity="0.8" strokeWidth="5" strokeLinecap="round">
           <path d="M4 20a30 30 0 0 1 0 14" />
           <path d="M16 10a46 46 0 0 1 0 34" />
           <path d="M28 1a62 62 0 0 1 0 52" />
@@ -200,7 +200,7 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
           </linearGradient>
           <pattern id={id("sign")} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
             <rect width="14" height="14" fill="#fbf8f1" />
-            <path d="M0 3h14M0 10h14" stroke="#e8b44a" strokeOpacity="0.35" strokeWidth="2" />
+            <path d="M0 3h14M0 10h14" stroke="#ff6a1f" strokeOpacity="0.35" strokeWidth="2" />
           </pattern>
           <linearGradient id={id("sheen")} x1="0" y1="0" x2="1" y2="0.35">
             <stop offset="0.45" stopColor="#fff" stopOpacity="0" />

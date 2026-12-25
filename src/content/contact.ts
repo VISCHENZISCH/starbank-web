@@ -18,7 +18,7 @@ export const contactSection = {
     { icon: "phone", label: "Appeler", href: site.phoneHref },
     { icon: "mail", label: "E-mail", href: site.emailHref },
     { icon: "pin", label: "Agences", href: "/agences" },
-    { icon: "shield", label: "Sécurité", href: "/securite" },
+    { icon: "lock", label: "Sécurité", href: "/securite" },
     { icon: "chat", label: "Questions", href: "#faq" },
   ],
   details: [

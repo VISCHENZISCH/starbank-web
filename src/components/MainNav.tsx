@@ -18,11 +18,11 @@ type Props = {
 };
 
 const itemClass =
-  "relative flex h-20 cursor-pointer items-center px-2 text-[0.752rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.823rem] xl:tracking-[0.05em] xl:after:inset-x-4";
+  "relative flex h-20 cursor-pointer items-center px-2 font-display text-[0.752rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-orange after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.823rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
-// Mobile menu rows: full width, hairline separated, plain text (the active page is gold-marked).
+// Mobile menu rows: full width, hairline separated, plain text (the active page is orange-marked).
 const mobileRow =
-  "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[0.987rem] text-ink transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-gold-deep sm:px-6";
+  "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[0.987rem] text-ink transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-orange-deep sm:px-6";
 
 export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, phoneHref, email, emailHref }: Props) {
   const pathname = usePathname();
@@ -59,8 +59,8 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
   return (
     <>
       <nav ref={navRef} aria-label="Navigation principale" className="hidden items-center lg:flex">
-        <Link href={openAccount.href} className="btn-accent mr-2 min-h-11 gap-1.5 px-3.5 text-xs xl:mr-5 xl:px-5 xl:text-sm">
-          <Icon name="shield" className="-my-1.5 size-6 shrink-0" />
+        <Link href={openAccount.href} className="btn-accent mr-2 min-h-11 gap-1.5 px-3.5 text-sm xl:mr-5 xl:px-5 xl:text-base">
+          <Icon name="lock" className="size-5 shrink-0" />
           {openAccount.label}
         </Link>
         <Link href="/" aria-label="Accueil" aria-current={pathname === "/" ? "page" : undefined} className={`${itemClass} px-2.5`}>
@@ -82,7 +82,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-5 top-full grid max-h-[calc(100dvh-8.5rem)] grid-cols-[minmax(0,1fr)_19rem] overflow-y-auto overscroll-contain bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold-deep)] sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-5 top-full grid max-h-[calc(100dvh-8.5rem)] grid-cols-[minmax(0,1fr)_19rem] overflow-y-auto overscroll-contain bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange-deep)] sm:inset-x-6 lg:inset-x-8"
                 >
                   <div className="bg-tint p-3 xl:p-4">
                     <ul className="grid grid-cols-2 gap-x-1">
@@ -114,7 +114,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/0" />
                     <p className="font-display text-xl font-bold">{item.menu.promo.title}</p>
                     <p className="mt-1.5 max-w-[38ch] text-sm leading-normal text-white/90">{item.menu.promo.text}</p>
-                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-4 min-h-10 self-start px-4 text-xs">
+                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-4 min-h-10 self-start px-4 text-sm">
                       {item.menu.promo.cta.label}
                     </Link>
                   </div>
@@ -142,7 +142,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
         <span className="sr-only">{mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
       </button>
 
-      <div id="menu-mobile" data-lenis-prevent hidden={!mobileOpen} className="fixed inset-x-0 top-26 bottom-0 z-40 overflow-y-auto bg-white text-ink [--focus:var(--color-gold-deep)] [--icon-accent:var(--color-gold)] lg:hidden">
+      <div id="menu-mobile" data-lenis-prevent hidden={!mobileOpen} className="fixed inset-x-0 top-26 bottom-0 z-40 overflow-y-auto bg-white text-ink [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange)] lg:hidden">
         <nav aria-label="Navigation mobile">
           <ul className="divide-y divide-neutral-200 border-b border-neutral-200">
             <li>
@@ -205,7 +205,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
               </a>
             </div>
             <a href={onlineBankingUrl} rel="noopener noreferrer" className="btn-primary">
-              <Icon name="shield" className="-my-1.5 size-6 shrink-0" />
+              <Icon name="lock" className="size-5 shrink-0" />
               Ma banque en ligne
             </a>
           </div>

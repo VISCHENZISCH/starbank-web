@@ -21,7 +21,7 @@ export function HeaderBar({ children }: { children: ReactNode }) {
 
   return (
     <header
-      className={`on-dark sticky top-0 z-40 border-b text-white transition-colors duration-300 has-[#menu-mobile:not([hidden])]:border-white/10 has-[#menu-mobile:not([hidden])]:bg-night has-[[aria-expanded=true]]:bg-night ${
+      className={`on-dark sticky top-0 z-40 border-b text-white transition-colors has-[#menu-mobile:not([hidden])]:border-white/10 has-[#menu-mobile:not([hidden])]:bg-night has-[[aria-expanded=true]]:bg-night ${
         solid ? "border-white/10 bg-night" : "border-transparent bg-transparent"
       }`}
     >

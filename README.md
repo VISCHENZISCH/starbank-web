@@ -62,18 +62,18 @@ Le contenu vit dans `src/content/` : les composants n'en contiennent jamais.
 
 ## Identité visuelle
 
-Logo en **Unbounded** (« Star » ivoire ou bleu profond, « Bank » or), titres en **Sora**, texte, interface et montants en **Figtree** (chiffres tabulaires via l'utilitaire `amount`). Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
+Même logo, mêmes polices et mêmes transitions que le back-office (`starbank-core-api`, `docs/design/DESIGN.md`). Logo en Oxanium ExtraBold vectorisé (« Star » blanc ou bleu profond, anneau et « Bank » orange). Titres, menus et boutons en **Encode Sans**, texte et montants en **Roboto** (chiffres tabulaires via l'utilitaire `amount`). Survols en fondu de 0,5 s : seules les couleurs changent. Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
 
 | Couleur | Jeton | Usage |
 |---|---|---|
 | ![#07182B](https://img.shields.io/badge/-07182B-07182B) | `night` | Bleu nuit : header, hero, en-têtes de page, footer |
 | ![#0B2038](https://img.shields.io/badge/-0B2038-0B2038) | `navy` | Bleu profond : titres, boutons secondaires, surfaces sombres |
-| ![#E8B44A](https://img.shields.io/badge/-E8B44A-E8B44A) | `gold` | Or de l'étoile, accent unique : CTA principal (texte bleu nuit), filets, soulignements, texte sur fond sombre |
-| ![#8A6216](https://img.shields.io/badge/-8A6216-8A6216) | `gold-deep` | Or lisible sur fond clair : liens, petit texte, anneau de focus |
+| ![#FF6A1F](https://img.shields.io/badge/-FF6A1F-FF6A1F) | `orange` | Orange du logo, accent unique : CTA principal (texte bleu nuit), filets, texte sur fond sombre |
+| ![#A63307](https://img.shields.io/badge/-A63307-A63307) | `orange-deep` | Orange lisible sur fond clair : liens, petit texte, anneau de focus |
 | ![#AAB6C5](https://img.shields.io/badge/-AAB6C5-AAB6C5) | `mist` | Texte secondaire sur fond sombre uniquement |
 | ![#F2F4F7](https://img.shields.io/badge/-F2F4F7-F2F4F7) | `tint` / `line` | Fonds de section clairs, bordures |
 
-Règles de contraste : l'or (1,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `gold-deep` (5,5:1). Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-outline`, `field`, `h-hero`, `h-section`, `h-sub`, `amount`.
+Règles de contraste : `orange` (2,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `orange-deep`. Les boutons reprennent ceux du back-office, adaptés au fond clair. L'étoile grise en filigrane (`SectionStar`) appartient à sa section et défile avec elle. Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-secondary`, `btn-on-dark`, `field`, `h-hero`, `h-section`, `h-sub`, `amount`.
 
 Photos provisoires : `public/images/unsplash/` (Unsplash, à remplacer en gardant les mêmes noms). Elles sont référencées dans `src/content/home.ts` (`hero.slides`, `homeFeatures`), `src/content/site.ts` (`promo.image` des méga-menus) et dans le champ `image` des en-têtes de page (`src/content/*.ts`).
 

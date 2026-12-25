@@ -16,7 +16,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-gold)] [--icon-accent:var(--color-gold)] sm:grid-cols-2">
+    <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] [--icon-accent:var(--color-orange)] sm:grid-cols-2">
       <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-dark" />
@@ -46,10 +46,10 @@ export function ContactForm() {
         <input name="site_web" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="flex items-start gap-3 text-sm sm:col-span-2">
-        <input type="checkbox" name="consentement" required className="mt-0.5 size-5 accent-gold" />
+        <input type="checkbox" name="consentement" required className="mt-0.5 size-5 accent-orange" />
         <span>
           {form.consent.before}
-          <Link href={form.consent.href} className="font-semibold text-white underline decoration-gold decoration-dashed decoration-1 underline-offset-4 hover:text-gold">
+          <Link href={form.consent.href} className="font-semibold text-white underline decoration-orange decoration-dashed decoration-1 underline-offset-4 hover:text-orange">
             {form.consent.label}
           </Link>
         </span>

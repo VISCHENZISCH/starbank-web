@@ -81,7 +81,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
             className="peer sr-only"
           />
           <span
-            className={`mt-1 flex min-h-12 cursor-pointer items-center gap-4 border-b py-2 font-normal tracking-normal normal-case transition-colors hover:border-navy peer-focus-visible:border-solid peer-focus-visible:border-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-gold-deep ${error ? "border-solid border-danger" : "border-dashed border-neutral-500"}`}
+            className={`mt-1 flex min-h-12 cursor-pointer items-center gap-4 border-b py-2 font-normal tracking-normal normal-case transition-colors hover:border-navy peer-focus-visible:border-solid peer-focus-visible:border-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-orange-deep ${error ? "border-solid border-danger" : "border-dashed border-neutral-500"}`}
           >
             <span className="rounded-sm bg-navy px-4 py-2 text-sm font-semibold text-white">{f.file.button}</span>
             <span className={`min-w-0 truncate text-sm ${fileName ? "text-ink" : "text-neutral-600"}`}>{fileName || f.file.empty}</span>

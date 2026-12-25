@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { NavLink } from "@/content/types";
-import { Watermark } from "./Watermark";
+import { SectionStar } from "./SectionStar";
 
 /** `image`: optional banner photo (landscape ~2400×900, subject on the right; the left side darkens for the text). */
 /** `seamless`: on mobile, no white card overlapping the banner, the page runs straight on from it. */
@@ -17,10 +17,10 @@ export function PageHero({ eyebrow, title, text, image, links, children, seamles
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/70 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/70 lg:via-45% lg:to-night/10" />
         </>
       ) : (
-        <Watermark tone="dark" className="absolute top-1/2 right-[-4rem] -z-10 hidden w-[24rem] -translate-y-1/2 lg:block xl:right-[3%] xl:w-[27rem]" />
+        <SectionStar tone="dark" />
       )}
       <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? (seamless ? "pb-12 sm:pb-14 lg:py-28" : "pb-10 sm:pb-12 lg:py-28") : "pb-12 sm:pb-16"}`}>
-        <p className="font-semibold text-gold">{eyebrow}</p>
+        <p className="font-semibold text-orange">{eyebrow}</p>
         <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.384rem]">
           {title}
         </h1>
@@ -33,10 +33,10 @@ export function PageHero({ eyebrow, title, text, image, links, children, seamles
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="group inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-white transition-colors hover:text-gold"
+                    className="group inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-white transition-colors hover:text-orange"
                   >
-                    {/* Thin dashed underline, gold on hover: a link, not a button. */}
-                    <span className="border-b border-dashed border-white/55 pb-0.5 transition-colors group-hover:border-gold">{l.label}</span>
+                    {/* Thin dashed underline, orange on hover: a link, not a button. */}
+                    <span className="border-b border-dashed border-white/55 pb-0.5 transition-colors group-hover:border-orange">{l.label}</span>
                   </Link>
                 </li>
               ))}

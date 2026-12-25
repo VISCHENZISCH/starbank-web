@@ -42,7 +42,7 @@ export function CountrySelect({ className = "" }: { className?: string }) {
       <div
         id={id}
         hidden={!open}
-        className="absolute top-full right-0 z-50 mt-1 w-[min(34rem,calc(100vw-2.5rem))] bg-white p-5 text-left font-normal tracking-normal text-ink normal-case shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-gold-deep)]"
+        className="absolute top-full right-0 z-50 mt-1 w-[min(34rem,calc(100vw-2.5rem))] bg-white p-5 text-left font-normal tracking-normal text-ink normal-case shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)]"
       >
         <p className="text-xs font-semibold tracking-[0.1em] text-neutral-600 uppercase">StarBank dans la zone UEMOA</p>
         <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">

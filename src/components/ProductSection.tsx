@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ProductSection as Section } from "@/content/types";
+import { SectionStar } from "./SectionStar";
 import { SectionHeading } from "./SectionHeading";
 
 /**
@@ -9,7 +10,8 @@ import { SectionHeading } from "./SectionHeading";
  */
 export function ProductSection({ section, tinted = false }: { section: Section; tinted?: boolean }) {
   return (
-    <section id={section.id} aria-labelledby={`${section.id}-titre`} className={tinted ? "bg-white lg:bg-tint" : "bg-white"}>
+    <section id={section.id} aria-labelledby={`${section.id}-titre`} className={tinted ? "relative isolate overflow-hidden lg:bg-tint" : undefined}>
+      {tinted ? <SectionStar /> : null}
       <div className="container-sb grid gap-8 py-10 sm:py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-20">
         <SectionHeading id={`${section.id}-titre`} title={section.title} text={section.text} />
         <ul className="divide-y divide-line border-y border-line">

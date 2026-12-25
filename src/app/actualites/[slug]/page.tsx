@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleArt } from "@/components/ArticleArt";
 import { Icon } from "@/components/Icon";
-import { Watermark } from "@/components/Watermark";
+import { SectionStar } from "@/components/SectionStar";
 import { articles, formatDate } from "@/content/actualites";
 
 export function generateStaticParams() {
@@ -22,7 +22,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
   if (!article) notFound();
   return (
     <article>
-      <header className="border-b border-neutral-200 bg-tint">
+      <header data-reveal className="border-b border-neutral-200 bg-tint">
         <div className="container-sb grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
           <div>
           <Link href="/actualites" className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:underline">
@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
             Toutes les actualités
           </Link>
           <p className="mt-6 text-sm text-neutral-600">
-            <span className="font-semibold text-gold-deep">{article.category}</span>, le <time dateTime={article.date}>{formatDate(article.date)}</time>
+            <span className="font-semibold text-orange-deep">{article.category}</span>, le <time dateTime={article.date}>{formatDate(article.date)}</time>
           </p>
           <h1 className="mt-3 max-w-[24ch] text-4xl leading-tight font-semibold sm:text-5xl">{article.title}</h1>
           <p className="mt-5 max-w-[62ch] text-lg text-neutral-700">{article.excerpt}</p>
@@ -40,13 +40,15 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
           </div>
         </div>
       </header>
-      <div className="container-sb grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
-        <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-ink">
-          {article.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+      <div data-reveal className="relative isolate overflow-hidden">
+        <SectionStar />
+        <div className="container-sb py-12 sm:py-16">
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-ink">
+            {article.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </div>
-        <Watermark className="mx-auto hidden w-64 lg:block" />
       </div>
     </article>
   );

@@ -5,6 +5,7 @@ import { FeatureGrid } from "@/components/FeatureGrid";
 import { OnlineBankingButton } from "@/components/OnlineBankingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SectionStar } from "@/components/SectionStar";
 import { cardManagement, loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
 
 export const metadata: Metadata = { title: "Banque en ligne", description: onlineHero.text };
@@ -36,7 +37,8 @@ export default function BanqueEnLignePage() {
         <FeatureBlock feature={mobileApp} reverse />
       </div>
 
-      <section aria-labelledby="securite-titre" className="bg-tint">
+      <section aria-labelledby="securite-titre" className="relative isolate overflow-hidden bg-tint">
+        <SectionStar />
         <div className="container-sb py-12 sm:py-16 lg:py-20">
           <SectionHeading id="securite-titre" title={loginSecurity.title} text={loginSecurity.text} />
           <div className="mt-10">

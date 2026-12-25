@@ -20,13 +20,13 @@ function FraudArt() {
       <rect x="185" y="32" width="30" height="7" rx="3.5" className="fill-navy" />
       {[150, 180, 210].map((y, i) => (
         <g key={y}>
-          <circle cx="176" cy={y} r="9" className={i === 0 ? "fill-gold" : "fill-line"} />
+          <circle cx="176" cy={y} r="9" className={i === 0 ? "fill-orange" : "fill-line"} />
           <rect x="191" y={y - 6} width="26" height="4" rx="2" className="fill-line" />
           <rect x="191" y={y + 1} width="42" height="3" rx="1.5" className="fill-line" fillOpacity="0.55" />
         </g>
       ))}
-      <path d="M232 122h30l-30 26Z" className="fill-gold" />
-      <rect x="108" y="50" width="170" height="76" rx="12" className="fill-gold" />
+      <path d="M232 122h30l-30 26Z" className="fill-orange" />
+      <rect x="108" y="50" width="170" height="76" rx="12" className="fill-orange" />
       <rect x="123" y="63" width="88" height="5" rx="2.5" className="fill-white" />
       <rect x="123" y="76" width="138" height="5" rx="2.5" className="fill-white" fillOpacity="0.85" />
       <rect x="123" y="89" width="118" height="5" rx="2.5" className="fill-white" fillOpacity="0.85" />
@@ -63,9 +63,9 @@ function AgencyArt() {
       {roads.map((d) => (
         <path key={d} d={d} className="stroke-line" strokeWidth="5" fill="none" {...crisp} />
       ))}
-      <path d="M95 98H132V156H292V184" className="stroke-gold" strokeWidth="5" fill="none" strokeLinejoin="round" strokeLinecap="round" {...crisp} />
+      <path d="M95 98H132V156H292V184" className="stroke-orange" strokeWidth="5" fill="none" strokeLinejoin="round" strokeLinecap="round" {...crisp} />
       <ellipse cx="95" cy="98" rx="7" ry="2.5" className="fill-navy" fillOpacity="0.18" />
-      <path d={pin(95, 98, 12)} className="fill-gold" />
+      <path d={pin(95, 98, 12)} className="fill-orange" />
       <circle cx="95" cy="75.8" r="4.6" className="fill-white" />
       <ellipse cx="292" cy="184" rx="9" ry="3" className="fill-navy" fillOpacity="0.18" />
       <path d={pin(292, 184, 18)} className="fill-navy" />
@@ -99,7 +99,7 @@ function OfferArt() {
         return (
           <>
             <circle cx={x} cy={y} r="13" className="fill-white" />
-            <path d={`M${x} ${y}V${y - 13}A13 13 0 0 1 ${x + 12.4} ${y + 4}Z`} className="fill-gold" />
+            <path d={`M${x} ${y}V${y - 13}A13 13 0 0 1 ${x + 12.4} ${y + 4}Z`} className="fill-orange" />
           </>
         );
       case "bars":
@@ -111,13 +111,13 @@ function OfferArt() {
           <>
             <circle cx={x - 7} cy={y - 7} r="4" className="stroke-white" strokeWidth="2.5" fill="none" {...crisp} />
             <circle cx={x + 7} cy={y + 7} r="4" className="stroke-white" strokeWidth="2.5" fill="none" {...crisp} />
-            <path d={`M${x + 10} ${y - 11}L${x - 10} ${y + 11}`} className="stroke-gold" strokeWidth="2.5" strokeLinecap="round" {...crisp} />
+            <path d={`M${x + 10} ${y - 11}L${x - 10} ${y + 11}`} className="stroke-orange" strokeWidth="2.5" strokeLinecap="round" {...crisp} />
           </>
         );
       case "coin":
         return (
           <>
-            <circle cx={x} cy={y} r="13" className="fill-gold" />
+            <circle cx={x} cy={y} r="13" className="fill-orange" />
             <path d={`M${x - 3} ${y + 6}V${y - 6}h7M${x - 3} ${y}h5`} className="stroke-white" strokeWidth="2.5" fill="none" strokeLinecap="round" {...crisp} />
           </>
         );
@@ -129,7 +129,7 @@ function OfferArt() {
       <circle cx="200" cy="125" r="150" className="fill-white" fillOpacity="0.04" />
       <path d="M20 70H60L80 90M380 180H340L320 160M18 190H64M336 56H384" className="stroke-line" strokeOpacity="0.6" strokeWidth="1" fill="none" {...crisp} />
       {[[20, 70], [380, 180], [18, 190], [384, 56]].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" className="fill-gold" />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" className="fill-orange" />
       ))}
       {[[24, 82, 34], [24, 88, 26], [342, 192, 34], [350, 198, 26]].map(([x, y, w]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={w} height="2" rx="1" className="fill-line" fillOpacity="0.6" />
@@ -147,7 +147,7 @@ function OfferArt() {
       <path d="M190 110v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5" className="stroke-white" strokeWidth="3" fill="none" {...crisp} />
       <rect x="174" y="110" width="52" height="34" rx="5" className="fill-white" />
       <path d="M174 122q26 8 52 0" className="stroke-navy" strokeWidth="2" fill="none" {...crisp} />
-      <rect x="195" y="120" width="10" height="8" rx="2" className="fill-gold" />
+      <rect x="195" y="120" width="10" height="8" rx="2" className="fill-orange" />
     </>
   );
 }
@@ -163,13 +163,13 @@ function MaintenanceArt() {
       <rect x="182" y="166" width="36" height="5" rx="2.5" className="fill-white" />
       <g transform="translate(200 98)">
         {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-          <rect key={a} x="-4.5" y="-27" width="9" height="11" rx="2" transform={`rotate(${a})`} className="fill-gold" />
+          <rect key={a} x="-4.5" y="-27" width="9" height="11" rx="2" transform={`rotate(${a})`} className="fill-orange" />
         ))}
-        <circle r="19" className="fill-gold" />
+        <circle r="19" className="fill-orange" />
         <circle r="7.5" className="fill-navy" />
       </g>
       <rect x="150" y="136" width="100" height="6" rx="3" className="fill-white" fillOpacity="0.2" />
-      <rect x="150" y="136" width="62" height="6" rx="3" className="fill-gold" />
+      <rect x="150" y="136" width="62" height="6" rx="3" className="fill-orange" />
       <circle cx="284" cy="54" r="20" className="fill-white stroke-navy" strokeWidth="3" />
       <path d="M284 42v12l8 5" className="stroke-navy" strokeWidth="3" fill="none" strokeLinecap="round" />
     </>

@@ -89,8 +89,8 @@ export function Hero() {
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
                   <Link href={s.cta.href} className="btn-accent mt-8 sm:mt-0">
-                    {/* The account-opening button carries the security badge, like everywhere else. */}
-                    {s.cta.href === openAccount.href ? <Icon name="shield" className="-my-1.5 size-6 shrink-0" /> : null}
+                    {/* The account-opening button carries the padlock, like everywhere else. */}
+                    {s.cta.href === openAccount.href ? <Icon name="lock" className="size-5 shrink-0" /> : null}
                     {s.cta.label}
                     {s.cta.href === openAccount.href ? null : <Icon name="chevron" className="size-4" />}
                   </Link>
@@ -110,7 +110,7 @@ export function Hero() {
                     aria-current={i === active ? "true" : undefined}
                     className="flex h-8 cursor-pointer items-center px-1.5"
                   >
-                    <span className={`block h-1 transition-all duration-300 ${i === active ? "w-8 bg-gold" : "w-4 bg-white/55 hover:bg-white"}`} />
+                    <span className={`block h-1 transition-all duration-300 ${i === active ? "w-8 bg-orange" : "w-4 bg-white/55 hover:bg-white"}`} />
                   </button>
                 </li>
               ))}

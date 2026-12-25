@@ -4,6 +4,7 @@ import { KeyFigures } from "@/components/KeyFigures";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Timeline } from "@/components/Timeline";
+import { SectionStar } from "@/components/SectionStar";
 import { aboutHero, annualReport, governance, history, project } from "@/content/a-propos";
 
 export const metadata: Metadata = { title: "À propos", description: aboutHero.text };
@@ -25,7 +26,8 @@ export default function AProposPage() {
           <FeatureGrid items={project.items} />
         </div>
       </section>
-      <section aria-labelledby="histoire-titre" className="bg-tint">
+      <section aria-labelledby="histoire-titre" className="relative isolate overflow-hidden bg-tint">
+        <SectionStar />
         <div className="container-sb py-12 sm:py-16 lg:py-20">
           <SectionHeading id="histoire-titre" title={history.title} />
           <div className="mt-10">

@@ -26,7 +26,7 @@ export function CardControls({ card, settings, note }: Props) {
           aria-hidden="true"
           className={`absolute top-1/2 left-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-night px-4 py-2.5 text-sm font-semibold tracking-wider text-white uppercase shadow-float transition duration-300 ${blocked ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
         >
-          <Icon name="lock" className="size-5 text-gold" />
+          <Icon name="lock" className="size-5 text-orange" />
           Carte bloquée
         </span>
       </div>
@@ -35,7 +35,7 @@ export function CardControls({ card, settings, note }: Props) {
         <ul className="divide-y divide-line border-y border-line">
           {settings.map((s) => (
             <li key={s.id}>
-              <label className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold-deep">
+              <label className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep">
                 <span>
                   <span className="block text-lg font-semibold text-ink">{s.label}</span>
                   <span className="mt-1 block text-neutral-600">{s.detail}</span>

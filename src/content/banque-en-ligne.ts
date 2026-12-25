@@ -57,6 +57,6 @@ export const loginSecurity = {
     { icon: "lock", title: "Code secret personnel", text: "Choisi par vous, jamais demandé par un conseiller, ni par téléphone, ni par e-mail." },
     { icon: "phone", title: "Code de validation par SMS", text: "Chaque nouveau bénéficiaire et chaque virement important est confirmé par un code unique." },
     { icon: "clock", title: "Déconnexion automatique", text: "Votre session se ferme après 5 minutes d'inactivité." },
-    { icon: "shield", title: "Alerte de nouvel appareil", text: "Vous êtes prévenu dès qu'un appareil inconnu se connecte à votre compte." },
+    { icon: "alert", title: "Alerte de nouvel appareil", text: "Vous êtes prévenu dès qu'un appareil inconnu se connecte à votre compte." },
   ] satisfies Feature[],
 };

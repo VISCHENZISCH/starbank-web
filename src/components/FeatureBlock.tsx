@@ -37,11 +37,11 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-night to-transparent lg:hidden" />
         </div>
         <div
-          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[34rem] flex-col justify-end bg-linear-to-t from-night via-night/85 via-55% to-night/0 px-6 pt-32 pb-12 text-white sm:min-h-[36rem] sm:px-10 sm:pb-14 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:p-10 lg:text-ink lg:shadow-lift lg:[--focus:var(--color-gold-deep)] lg:col-span-5 ${
+          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[34rem] flex-col justify-end bg-linear-to-t from-night via-night/85 via-55% to-night/0 px-6 pt-32 pb-12 text-white sm:min-h-[36rem] sm:px-10 sm:pb-14 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:p-10 lg:text-ink lg:shadow-lift lg:[--focus:var(--color-orange-deep)] lg:col-span-5 ${
             reverse ? "lg:col-start-1" : "lg:col-start-8"
           }`}
         >
-          <p className="text-sm font-semibold tracking-[0.06em] text-gold uppercase lg:text-gold-deep">{f.eyebrow}</p>
+          <p className="text-sm font-semibold tracking-[0.06em] text-orange uppercase lg:text-orange-deep">{f.eyebrow}</p>
           <h2 id={`${f.id}-titre`} className="mt-3 h-sub text-white lg:text-navy">
             {f.title}
           </h2>
@@ -56,7 +56,7 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
             <ul className="mt-6 hidden space-y-3 border-t border-line pt-5 lg:block">
               {f.points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-ink">
-                  <Icon name="check" className="mt-1 size-4 shrink-0 text-gold-deep" />
+                  <Icon name="check" className="mt-1 size-4 shrink-0 text-orange-deep" />
                   {p}
                 </li>
               ))}
@@ -64,7 +64,7 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
           ) : null}
           {f.cta ? (
             <>
-              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-gold decoration-dashed decoration-1 underline-offset-4 hover:text-gold lg:hidden">
+              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-orange decoration-dashed decoration-1 underline-offset-4 hover:text-orange lg:hidden">
                 {f.cta.label}
               </Link>
               <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">
@@ -97,7 +97,7 @@ function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; revers
         <div
           className={`relative z-10 px-6 pt-8 pb-12 text-white sm:px-10 sm:pb-14 lg:row-start-1 lg:p-10 lg:bg-white lg:text-ink lg:shadow-lift lg:col-span-5 ${reverse ? "lg:col-start-1" : "lg:col-start-8"}`}
         >
-          <p className="text-sm font-semibold tracking-[0.06em] text-gold uppercase lg:text-gold-deep">{f.eyebrow}</p>
+          <p className="text-sm font-semibold tracking-[0.06em] text-orange uppercase lg:text-orange-deep">{f.eyebrow}</p>
           <h2 id={`${f.id}-titre`} className="mt-3 h-sub text-white lg:text-navy">
             {f.title}
           </h2>
@@ -110,7 +110,7 @@ function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; revers
           ) : null}
           {f.cta ? (
             <>
-              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-gold decoration-dashed decoration-1 underline-offset-4 hover:text-gold lg:hidden">
+              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-orange decoration-dashed decoration-1 underline-offset-4 hover:text-orange lg:hidden">
                 {f.cta.label}
               </Link>
               <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">

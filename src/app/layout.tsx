@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Sora, Unbounded } from "next/font/google";
+import { Encode_Sans, Roboto } from "next/font/google";
 import { ChatButton } from "@/components/ChatButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -8,21 +8,14 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
-/* Unbounded: the StarBank wordmark only. Sora: headings. Figtree: body text, interface and amounts (tabular figures). */
-const logo = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-const heading = Sora({
+/* Same pair as the back office. Encode Sans: headings, menus and buttons. Roboto: body text and amounts (tabular figures). */
+const heading = Encode_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = Figtree({
+const body = Roboto({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -39,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${logo.variable} ${heading.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint so revealed sections never flash (see components/Reveal.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />

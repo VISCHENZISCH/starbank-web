@@ -1,24 +1,23 @@
 @import "tailwindcss";
 
 /*
- * StarBank design system. One accent: the gold of the star.
- * Contrast rules (WCAG, measured):
- *  - gold #E8B44A : text, rules and buttons on dark surfaces (9.4:1 on night). On light surfaces
- *    it is decoration only (rules, underlines): 1.9:1 on white. Gold buttons carry night text (9.4:1).
- *  - gold-deep #8A6216 : gold text, links and focus ring on light (5.5:1 on white, 5.0:1 on tint).
+ * StarBank design system. One accent: the orange of the logo.
+ * Contrast rules (WCAG):
+ *  - orange #FF6A1F : text, rules and buttons on dark surfaces. On light surfaces it is decoration only
+ *    (2.9:1 on white). Orange buttons carry night text, never white.
+ *  - orange-deep #A63307 : orange text, links and focus ring on light, watermark stars included.
  *  - mist #AAB6C5 : secondary text on dark only (8.7:1 on night).
  */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ivory: #f6f1e7;
 
   /* Brand */
   --color-night: #07182b; /* bleu nuit : header, hero, footer */
   --color-navy: #0b2038; /* bleu profond : titres, boutons, surfaces sombres */
-  --color-gold: #e8b44a; /* or de l'étoile : accent unique */
-  --color-gold-bright: #f2c564; /* survol des boutons or */
-  --color-gold-deep: #8a6216; /* or lisible sur fond clair : texte, liens, focus */
+  --color-orange: #ff6a1f; /* orange du logo : accent unique */
+  --color-orange-bright: #ff8443; /* survol des boutons orange */
+  --color-orange-deep: #a63307; /* orange lisible sur fond clair : texte, liens, focus */
   --color-mist: #aab6c5; /* texte secondaire sur fond sombre */
 
   /* Surfaces and lines on light */
@@ -43,7 +42,11 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-  --font-logo: var(--font-unbounded), var(--font-heading), ui-sans-serif, sans-serif;
+
+  /* Motion, same values as the back office: quick start, soft landing. Every transition-* utility
+     without its own duration uses them. */
+  --default-transition-duration: 0.5s;
+  --default-transition-timing-function: cubic-bezier(0.22, 0.7, 0.25, 1);
 
   /* Type scale: Tailwind's steps, about 6 % smaller (xs stays put for legibility). */
   --text-sm: 0.825rem;
@@ -103,14 +106,19 @@
   }
   body {
     text-rendering: optimizeLegibility;
-    --focus: var(--color-gold-deep);
+    --focus: var(--color-orange-deep);
     @apply bg-white font-sans text-[1rem] leading-relaxed text-ink antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-semibold tracking-[-0.02em] text-balance text-navy;
+    @apply font-display font-semibold text-balance text-navy;
+  }
+  a,
+  button,
+  summary {
+    @apply transition-colors;
   }
   [id] {
     scroll-margin-top: 6rem;
@@ -140,8 +148,8 @@
 
 /* Dark surfaces: focus ring and icon accents switch to the bright tones. */
 @utility on-dark {
-  --icon-accent: var(--color-gold);
-  --focus: var(--color-gold);
+  --icon-accent: var(--color-orange);
+  --focus: var(--color-orange);
 }
 
 /* Type scale: hero > section > sub-section. */
@@ -160,34 +168,38 @@
   @apply font-sans font-semibold tracking-normal tabular-nums;
 }
 
+/*
+ * Buttons: the back office set (flat fill, sentence case, 4px corners) adapted to light pages.
+ * At rest there is no outline; on hover the fill fades, a 1px edge appears and the inside lights up.
+ * A press moves the button down by 1px.
+ */
 @utility btn {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-sm px-6 text-sm font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-transparent px-5 font-display text-base font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,translate] active:translate-y-px disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60;
 }
 
-/* Main call to action: one per view. */
+/* Main call to action: orange fill, night text (never white: 2.9:1). */
 @utility btn-accent {
-  @apply btn bg-gold text-night hover:bg-gold-bright active:bg-[#d9a43a];
+  @apply btn bg-orange text-night hover:bg-orange-bright;
   --icon-accent: var(--color-night);
 }
 
+/* Strong action inside a light page, next to the orange one of the header. */
 @utility btn-primary {
-  @apply btn bg-navy text-white hover:bg-[#15304f] active:bg-night;
+  @apply btn bg-navy text-white hover:border-[#2f4c6d] hover:border-t-[#4c6b8e] hover:bg-[#15304f] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.08)];
 }
 
-@utility btn-light {
-  @apply btn bg-white text-navy hover:bg-ivory active:bg-tint;
+/* Secondary on light: one tone below its support, the edge darkens at the bottom instead of lighting up. */
+@utility btn-secondary {
+  @apply btn bg-neutral-200 text-navy hover:border-neutral-300 hover:border-b-[#9fadbd] hover:bg-[#d9e0e8] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.6)];
 }
 
-@utility btn-outline {
-  @apply btn border-[1.5px] border-navy text-navy hover:bg-tint active:bg-neutral-200;
-}
-
-@utility btn-outline-light {
-  @apply btn border-[1.5px] border-white/40 text-white hover:border-white hover:bg-white hover:text-navy;
+/* Secondary on night: one tone above its support, as in the back office. */
+@utility btn-on-dark {
+  @apply btn bg-[#1a2d43] text-white hover:border-[#3a5069] hover:border-t-[#5d7590] hover:bg-[#22384f] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.06)];
 }
 
 @utility text-link {
-  @apply font-semibold text-navy underline decoration-gold-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-gold-deep hover:decoration-gold-deep;
+  @apply font-semibold text-navy underline decoration-orange-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-orange-deep hover:decoration-orange-deep;
 }
 
 /* Form controls: hover, focus, invalid (after interaction) and disabled states. */
@@ -197,7 +209,7 @@
 
 /* Same controls on a dark band: underlined, transparent, white text. */
 @utility field-dark {
-  @apply mt-1 min-h-12 w-full rounded-none border-b border-white/40 bg-transparent px-0 text-base font-normal tracking-normal text-white normal-case [color-scheme:dark] transition-colors placeholder:text-white/45 hover:border-white/70 focus:border-gold focus:outline-none user-invalid:border-[#ff9b8f];
+  @apply mt-1 min-h-12 w-full rounded-none border-b border-white/40 bg-transparent px-0 text-base font-normal tracking-normal text-white normal-case [color-scheme:dark] transition-colors placeholder:text-white/45 hover:border-white/70 focus:border-orange focus:outline-none user-invalid:border-[#ff9b8f];
   /* The open list of a select: dark too, so the options stay readable. */
   & option {
     background-color: var(--color-night);
@@ -213,12 +225,12 @@
 /* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,
  * which is never set under prefers-reduced-motion. The first section (hero, banner) only fades. */
 @layer base {
-  .js-reveal main section {
+  .js-reveal main :is(section, [data-reveal]) {
     opacity: 0;
     translate: 0 1.25rem;
     transition:
-      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.7s var(--default-transition-timing-function),
+      translate 0.7s var(--default-transition-timing-function);
   }
   .js-reveal main > section:first-child,
   .js-reveal main > article:first-child section {
@@ -229,7 +241,7 @@
     translate: none;
     transition: none;
   }
-  .js-reveal main section[data-shown] {
+  .js-reveal main :is(section, [data-reveal])[data-shown] {
     opacity: 1;
     translate: none;
   }
@@ -243,7 +255,7 @@
   color: #e9edf3;
   text-shadow: 0 -0.5px 0 rgb(255 255 255 / 0.35), 0 1px 1px rgb(0 0 0 / 0.6);
 }
-@utility card-emboss-gold {
-  color: #f0d08a;
-  text-shadow: 0 -0.5px 0 rgb(255 240 200 / 0.55), 0 1px 1px rgb(0 0 0 / 0.65);
+@utility card-emboss-orange {
+  color: #ffc3a3;
+  text-shadow: 0 -0.5px 0 rgb(255 232 220 / 0.55), 0 1px 1px rgb(0 0 0 / 0.65);
 }

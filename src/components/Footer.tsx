@@ -7,7 +7,7 @@ import { OnlineBankingButton } from "./OnlineBankingButton";
 export function Footer() {
   return (
     <footer className="on-dark text-white">
-      <div className="bg-gold text-night">
+      <div className="bg-orange text-night">
         <div className="container-sb flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-3 font-semibold">
             <Icon name="alert" className="size-5 shrink-0 [--icon-accent:var(--color-night)]" />
@@ -22,7 +22,7 @@ export function Footer() {
       <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.4fr] lg:py-16">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="font-display text-lg font-semibold text-ivory">{col.title}</h2>
+            <h2 className="font-display text-lg font-semibold text-white">{col.title}</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {col.links.map((l) => (
                 <li key={l.label}>
@@ -36,7 +36,7 @@ export function Footer() {
         ))}
         <div className="col-span-2 md:col-span-4 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:border-t md:border-white/15 md:pt-10 lg:col-span-1 lg:block lg:border-0 lg:pt-0">
           <div>
-            <h2 className="font-display text-lg font-semibold text-ivory">Restons en contact</h2>
+            <h2 className="font-display text-lg font-semibold text-white">Restons en contact</h2>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <a href={site.phoneHref} className="inline-flex items-center gap-2 font-medium hover:underline">
@@ -56,7 +56,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-          <OnlineBankingButton tone="light" className="mt-6 md:mt-0 lg:mt-6 lg:px-5 xl:px-6" />
+          <OnlineBankingButton tone="on-dark" className="mt-6 md:mt-0 lg:mt-6 lg:px-5 xl:px-6" />
         </div>
       </div>
       <div className="container-sb">
