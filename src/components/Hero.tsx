@@ -88,7 +88,7 @@ export function Hero() {
                   <Title className="text-[2.256rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.384rem]">{s.title}</Title>
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
-                  <Link href={s.cta.href} className="btn-accent mt-8 sm:mt-0">
+                  <Link href={s.cta.href} className="btn-accent mt-8 max-sm:w-full sm:mt-0">
                     {/* The account-opening button carries the padlock, like everywhere else. */}
                     {s.cta.href === openAccount.href ? <Icon name="lock" className="size-5 shrink-0" /> : null}
                     {s.cta.label}
@@ -108,7 +108,7 @@ export function Hero() {
                     onClick={() => setActive(i)}
                     aria-label={`Afficher la diapositive ${i + 1}`}
                     aria-current={i === active ? "true" : undefined}
-                    className="flex h-8 cursor-pointer items-center px-1.5"
+                    className="flex h-11 cursor-pointer items-center px-2"
                   >
                     <span className={`block h-1 transition-all duration-300 ${i === active ? "w-8 bg-orange" : "w-4 bg-white/55 hover:bg-white"}`} />
                   </button>
@@ -119,7 +119,7 @@ export function Hero() {
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
-              className="flex size-9 cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
             >
               <Icon name={playing ? "pause" : "play"} className="size-4" />
             </button>

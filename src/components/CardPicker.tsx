@@ -23,18 +23,18 @@ export function CardPicker({ cards, cta, title, text }: Props) {
         </div>
       </div>
 
-      <div>
+      <div className="min-w-0">
         {title ? <h3 className="text-2xl font-semibold sm:text-3xl">{title}</h3> : null}
         {text ? <p className="mt-3 max-w-[52ch] text-lg text-neutral-700">{text}</p> : null}
         {/* A single card needs no picker: its limits are shown directly. */}
         {cards.length > 1 ? (
-          <fieldset className={title || text ? "mt-7" : undefined}>
+          <fieldset className={`min-w-0 ${title || text ? "mt-7" : ""}`}>
             <legend className="sr-only">Choisir une carte</legend>
-            <div className="flex flex-wrap gap-x-7 gap-y-2">
+            <div className="-mx-5 flex gap-x-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:px-0">
               {cards.map((c, i) => (
                 <label
                   key={c.id}
-                  className="flex min-h-11 cursor-pointer items-center font-semibold text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
+                  className="flex min-h-11 shrink-0 cursor-pointer items-center font-semibold whitespace-nowrap text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
                 >
                   <input type="radio" name="carte" className="peer sr-only" checked={i === active} onChange={() => setActive(i)} />
                   {/* Same thin dashed underline as the page links; the chosen card gets a solid orange one. */}
@@ -53,7 +53,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
             ["Retraits", current.withdrawal, "par semaine"],
             ["Paiements", current.payment, "par mois"],
           ].map(([label, value, unit]) => (
-            <div key={label} className="flex flex-col-reverse py-3 sm:px-4 sm:py-4 sm:first:pl-0">
+            <div key={label} className="flex items-baseline justify-between gap-4 py-3 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-0 sm:px-4 sm:py-4 sm:first:pl-0">
               <dt className="text-sm text-neutral-600">
                 {label}, {unit}
               </dt>
@@ -61,7 +61,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
             </div>
           ))}
         </dl>
-        <Link href={cta.href} className="btn-primary mt-8">
+        <Link href={cta.href} className="btn-primary mt-8 max-sm:w-full">
           {cta.label}
         </Link>
       </div>

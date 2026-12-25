@@ -32,7 +32,7 @@ export function CountrySelect({ className = "" }: { className?: string }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-10 cursor-pointer items-center gap-2 text-[0.7rem] font-semibold tracking-[0.08em] text-white/85 uppercase transition-colors hover:text-white aria-expanded:text-white lg:text-xs"
+        className="flex min-h-10 cursor-pointer items-center gap-2 text-[0.8rem] font-semibold tracking-[0.04em] text-white/85 uppercase transition-colors hover:text-white aria-expanded:text-white lg:text-xs lg:tracking-[0.08em]"
       >
         <Flag code={current.code} />
         {current.name}
@@ -58,7 +58,7 @@ export function CountrySelect({ className = "" }: { className?: string }) {
                   <Flag code={c.code} className="h-4 w-6 opacity-70" />
                   <span>
                     {c.name}
-                    <span className="block text-[0.7rem] leading-tight text-neutral-600">Bientôt</span>
+                    <span className="block text-xs leading-tight text-neutral-600">Bientôt</span>
                   </span>
                 </span>
               )}

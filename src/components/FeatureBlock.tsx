@@ -37,7 +37,7 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-night to-transparent lg:hidden" />
         </div>
         <div
-          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[34rem] flex-col justify-end bg-linear-to-t from-night via-night/85 via-55% to-night/0 px-6 pt-32 pb-12 text-white sm:min-h-[36rem] sm:px-10 sm:pb-14 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:p-10 lg:text-ink lg:shadow-lift lg:[--focus:var(--color-orange-deep)] lg:col-span-5 ${
+          className={`on-dark relative z-10 col-start-1 row-start-1 flex min-h-[29rem] flex-col justify-end bg-linear-to-t from-night via-night/85 via-55% to-night/0 px-6 pt-32 pb-12 text-white sm:min-h-[36rem] sm:px-10 sm:pb-14 lg:block lg:min-h-0 lg:bg-none lg:bg-white lg:p-10 lg:text-ink lg:shadow-lift lg:[--focus:var(--color-orange-deep)] lg:col-span-5 ${
             reverse ? "lg:col-start-1" : "lg:col-start-8"
           }`}
         >
@@ -64,7 +64,7 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
           ) : null}
           {f.cta ? (
             <>
-              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-orange decoration-dashed decoration-1 underline-offset-4 hover:text-orange lg:hidden">
+              <Link href={f.cta.href} className="btn-on-dark mt-6 self-start text-center whitespace-normal lg:hidden">
                 {f.cta.label}
               </Link>
               <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">
@@ -110,7 +110,7 @@ function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; revers
           ) : null}
           {f.cta ? (
             <>
-              <Link href={f.cta.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-white uppercase underline decoration-orange decoration-dashed decoration-1 underline-offset-4 hover:text-orange lg:hidden">
+              <Link href={f.cta.href} className="btn-on-dark mt-6 text-center whitespace-normal lg:hidden">
                 {f.cta.label}
               </Link>
               <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">

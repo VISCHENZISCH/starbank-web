@@ -42,7 +42,7 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
                 className="flex min-h-20 flex-col items-center justify-center gap-2 px-1 text-white transition-colors active:text-orange hover:text-orange"
               >
                 <Icon name={a.icon} className="size-7" />
-                <span className="text-[0.6875rem] font-semibold tracking-[0.02em] whitespace-nowrap uppercase">{a.label}</span>
+                <span className="text-[0.8rem] font-semibold whitespace-nowrap">{a.label}</span>
               </SmartLink>
             </li>
           ))}

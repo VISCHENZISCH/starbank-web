@@ -21,8 +21,8 @@ export function Header() {
         Aller au contenu
       </a>
       {/* Mobile and tablet: a thin first row with the account link and the country. */}
-      <div className="container-sb flex h-10 items-center justify-between border-b border-white/15 text-[0.7rem] font-semibold tracking-[0.08em] uppercase lg:hidden">
-        <Link href={openAccount.href} className="flex items-center gap-1.5 text-white/90 hover:text-white">
+      <div className="container-sb flex h-10 items-center justify-between border-b border-white/15 text-[0.8rem] font-semibold tracking-[0.04em] uppercase lg:hidden">
+        <Link href={openAccount.href} className="flex min-h-10 items-center gap-1.5 text-white/90 hover:text-white">
           <Icon name="lock" className="size-4 shrink-0" />
           {openAccount.label}
         </Link>
@@ -52,7 +52,7 @@ export function Header() {
             <span className="max-[379px]:sr-only">Connexion</span>
           </a>
         </div>
-        <Link href="/" aria-label="StarBank, accueil" className="col-start-2 row-start-1 justify-self-end rounded-sm lg:row-span-2">
+        <Link href="/" aria-label="StarBank, accueil" className="col-start-2 row-start-1 justify-self-end rounded-sm py-2.5 lg:row-span-2 lg:py-0">
           <Logo inverted size="header" />
         </Link>
       </div>

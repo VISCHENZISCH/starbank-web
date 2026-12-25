@@ -25,11 +25,11 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
       <header data-reveal className="border-b border-neutral-200 bg-tint">
         <div className="container-sb grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
           <div>
-          <Link href="/actualites" className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:underline">
+          <Link href="/actualites" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy hover:underline">
             <Icon name="chevron" className="size-4 rotate-180" />
             Toutes les actualités
           </Link>
-          <p className="mt-6 text-sm text-neutral-600">
+          <p className="mt-3 text-sm text-neutral-600">
             <span className="font-semibold text-orange-deep">{article.category}</span>, le <time dateTime={article.date}>{formatDate(article.date)}</time>
           </p>
           <h1 className="mt-3 max-w-[24ch] text-4xl leading-tight font-semibold sm:text-5xl">{article.title}</h1>

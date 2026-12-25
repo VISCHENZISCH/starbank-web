@@ -34,7 +34,7 @@ export default function HomePage() {
             <h2 id="actus-titre" className="h-sub">
               {newsSection.title}
             </h2>
-            <Link href={newsSection.link.href} className="text-link">
+            <Link href={newsSection.link.href} className="text-link inline-flex min-h-11 items-center">
               {newsSection.link.label}
             </Link>
           </div>

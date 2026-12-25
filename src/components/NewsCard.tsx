@@ -5,10 +5,10 @@ import { ArticleArt } from "./ArticleArt";
 
 export function NewsCard({ article, featured = false }: { article: Article; featured?: boolean }) {
   return (
-    <article className={`group relative flex h-full gap-5 ${featured ? "flex-col" : "flex-col sm:flex-row sm:items-center"}`}>
+    <article className={`group relative flex h-full gap-5 ${featured ? "flex-col" : "items-center"}`}>
       <div
         className={`relative shrink-0 overflow-hidden rounded-sm ring-1 ring-line ${
-          featured ? "aspect-[16/9] w-full" : "aspect-[16/10] w-full sm:aspect-square sm:w-36"
+          featured ? "aspect-[16/9] w-full" : "aspect-square w-28 sm:w-36"
         }`}
       >
         <ArticleArt category={article.category} className="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -18,7 +18,7 @@ export function NewsCard({ article, featured = false }: { article: Article; feat
           <span className="font-semibold text-orange-deep">{article.category}</span>, le{" "}
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
-        <h3 className={`mt-2 leading-snug font-semibold ${featured ? "text-3xl" : "text-lg"}`}>
+        <h3 className={`mt-2 leading-snug font-semibold ${featured ? "text-2xl sm:text-3xl" : "text-lg"}`}>
           <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-orange-deep group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4">
             {article.title}
           </Link>

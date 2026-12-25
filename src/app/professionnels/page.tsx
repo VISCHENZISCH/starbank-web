@@ -11,7 +11,7 @@ export default function ProfessionnelsPage() {
   const [comptes, ...rest] = professionnelsSections;
   return (
     <>
-      <PageHero {...professionnelsHero} seamless />
+      <PageHero {...professionnelsHero} />
       <ProductSection section={comptes} />
       <section id={proCardsBlock.id} aria-labelledby="carte-pro-titre" className="lg:bg-tint">
         <div className="container-sb py-12 sm:py-16 lg:py-20">

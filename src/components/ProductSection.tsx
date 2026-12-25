@@ -16,16 +16,17 @@ export function ProductSection({ section, tinted = false }: { section: Section; 
         <SectionHeading id={`${section.id}-titre`} title={section.title} text={section.text} />
         <ul className="divide-y divide-line border-y border-line">
           {section.offers.map((o) => (
-            <li key={o.id} className="grid gap-4 py-7 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-10">
-              <div>
+            <li key={o.id} className="grid grid-cols-[1fr_auto] gap-x-5 py-6 sm:items-end sm:gap-x-10 sm:py-7">
+              {/* Phones: title and price share the first line, text and link take the full width under them. */}
+              <div className="contents sm:block">
                 <h3 className="text-xl font-semibold">{o.title}</h3>
-                <p className="mt-2 max-w-[52ch] text-neutral-700">{o.text}</p>
-                <Link href={o.cta.href} className="text-link mt-4 inline-block text-sm">
+                <p className="col-span-2 mt-2 max-w-[52ch] text-neutral-700">{o.text}</p>
+                <Link href={o.cta.href} className="text-link col-span-2 mt-1 inline-flex min-h-11 items-center justify-self-start text-[0.94rem] sm:mt-2 sm:text-sm">
                   {o.cta.label}
                 </Link>
               </div>
-              <p className="sm:text-right">
-                <span className="amount block text-2xl text-navy">{o.price}</span>
+              <p className="col-start-2 row-start-1 max-w-[9.5rem] text-right leading-snug sm:max-w-none sm:leading-relaxed">
+                <span className="amount block text-xl text-navy sm:text-2xl">{o.price}</span>
                 <span className="text-sm text-neutral-600">{o.priceNote}</span>
               </p>
             </li>
