@@ -6,13 +6,11 @@ import { Icon } from "./Icon";
 // Actions sit on the ring around the photo, on its right half, from -64° to +64°.
 const angles = [-64, -32, 0, 32, 64];
 
-// The ring layout shows from sm (below, see the quick-action row). btn/shift: the round button and the
-// offset that centres it on the ring (half its width). ring: how far the ring sits outside the photo,
-// half a button plus a light gap, so the buttons rest on the ring beside the photo, not over it.
-const ringParts = { ring: "-inset-10", btn: "size-14", shift: "-translate-x-7", icon: "size-7", label: "text-sm", pad: "pl-10 pr-48" };
+// The ring layout shows from sm (below, see the quick-action row). The ring takes the width of its column,
+// minus 8.5rem kept on the right for the labels, up to a maximum: nothing can spill over the next column.
 const sizes = {
-  md: { ...ringParts, box: "size-60" },
-  lg: { ...ringParts, box: "size-64 lg:size-72" },
+  md: "w-[min(100cqw-8.5rem,27rem)]",
+  lg: "w-[min(100cqw-8.5rem,32rem)]",
 };
 
 /** Internal routes go through next/link, tel:, mailto: and #anchors stay plain links. */
@@ -30,7 +28,6 @@ export function SmartLink({ href, className, children }: { href: string; classNa
 
 /** Round photo in a thin ring, with the contact actions placed on the ring (labels on the right). For dark surfaces. */
 export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: { size?: keyof typeof sizes; faqHref?: string; className?: string }) {
-  const s = sizes[size];
   return (
     <>
       {/* Mobile: the photo full width, then the actions as quick actions (one row of five, 3 + 2 when narrow). */}
@@ -52,33 +49,34 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
         </ul>
       </div>
 
-      <div className={`hidden sm:flex ${s.pad} ${className}`}>
-      <div className={`relative ${s.box}`}>
-        <div aria-hidden="true" className={`absolute rounded-full ring-1 ring-white/25 ${s.ring}`} />
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-        <img src={contactSection.image} alt="" loading="lazy" className="size-full rounded-full object-cover shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]" />
-        <ul aria-label="Nous joindre" className={`absolute ${s.ring}`}>
-          {contactSection.actions.map((a, i) => {
-            const rad = (angles[i] * Math.PI) / 180;
-            const href = a.href === "#faq" ? faqHref : a.href;
-            return (
-              <li
-                key={a.label}
-                className={`absolute -translate-y-1/2 ${s.shift}`}
-                style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
-              >
-                <SmartLink href={href} className="group flex items-center gap-3">
-                  <span className={`flex ${s.btn} shrink-0 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-orange group-hover:text-night`}>
-                    <Icon name={a.icon} className={s.icon} />
-                  </span>
-                  <span className={`${s.label} font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase group-hover:text-orange`}>{a.label}</span>
-                </SmartLink>
-              </li>
-            );
-          })}
-        </ul>
+      <div className="@container hidden sm:block">
+        <div className={`flex ${className}`}>
+          <div className={`relative mr-[8.5rem] aspect-square shrink-0 rounded-full ring-1 ring-white/25 ${sizes[size]}`}>
+            {/* The photo stops 2.75rem inside the ring: half a button (2rem) plus a light gap. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+            <img src={contactSection.image} alt="" loading="lazy" className="absolute inset-11 size-[calc(100%-5.5rem)] rounded-full object-cover shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]" />
+            <ul aria-label="Nous joindre">
+              {contactSection.actions.map((a, i) => {
+                const rad = (angles[i] * Math.PI) / 180;
+                return (
+                  <li
+                    key={a.label}
+                    className="absolute -translate-x-8 -translate-y-1/2"
+                    style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
+                  >
+                    <SmartLink href={a.href === "#faq" ? faqHref : a.href} className="group flex items-center gap-3">
+                      <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-orange group-hover:text-night">
+                        <Icon name={a.icon} className="size-8" />
+                      </span>
+                      <span className="text-[0.95rem] font-semibold tracking-[0.08em] whitespace-nowrap text-white uppercase transition-colors group-hover:text-orange">{a.label}</span>
+                    </SmartLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
     </>
   );
 }
