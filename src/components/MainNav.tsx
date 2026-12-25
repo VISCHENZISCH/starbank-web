@@ -82,39 +82,40 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                 <div
                   id={`menu-${item.href.slice(1)}`}
                   hidden={openMenu !== item.label}
-                  className="absolute inset-x-5 top-full grid max-h-[calc(100dvh-8.5rem)] grid-cols-[minmax(0,1fr)_19rem] overflow-y-auto overscroll-contain bg-white text-ink shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)] [--icon-accent:var(--color-orange-deep)] sm:inset-x-6 lg:inset-x-8"
+                  className="absolute inset-x-5 top-full grid max-h-[calc(100dvh-8.5rem)] animate-menu grid-cols-[minmax(0,1fr)_19rem] gap-6 overflow-y-auto overscroll-contain rounded-b-sm bg-white p-5 font-[family-name:var(--font-menu)] text-neutral-700 shadow-lift ring-1 ring-neutral-200 [--focus:var(--color-orange-deep)] [--font-display:var(--font-menu)] [--icon-accent:var(--color-orange)] sm:inset-x-6 lg:inset-x-8 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8 xl:p-6"
                 >
-                  <div className="bg-tint p-3 xl:p-4">
-                    <ul className="grid grid-cols-2 gap-x-1">
+                  <div className="flex flex-col">
+                    <ul className="grid grid-cols-2 gap-x-2 gap-y-1">
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
-                          <Link
-                            href={l.href}
-                            onClick={close}
-                            className="group/l flex items-center justify-between gap-3 rounded-xs px-4 py-2.5 transition-colors hover:bg-white"
-                          >
-                            <span>
-                              <span className="block text-[0.893rem] leading-snug font-semibold text-navy">{l.label}</span>
-                              {l.description ? <span className="mt-0.5 block text-[0.799rem] leading-snug text-neutral-600">{l.description}</span> : null}
+                          <Link href={l.href} onClick={close} className="group/l flex h-full items-center gap-4 rounded-sm p-3 hover:bg-tint">
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-tint text-neutral-600 transition-colors group-hover/l:bg-white group-hover/l:text-orange-deep">
+                              <Icon name={l.icon} className="size-6" />
                             </span>
-                            <Icon name="chevron" className="size-4 shrink-0 text-neutral-500 transition-transform group-hover/l:translate-x-0.5 group-hover/l:text-navy" />
+                            <span>
+                              <span className="block text-[1.05rem] leading-snug font-semibold transition-colors group-hover/l:text-orange-deep">{l.label}</span>
+                              {l.description ? <span className="mt-0.5 block text-[0.92rem] leading-snug text-neutral-600">{l.description}</span> : null}
+                            </span>
                           </Link>
                         </li>
                       ))}
                     </ul>
-                    <Link href={item.href} onClick={close} className="text-link mx-4 mt-2 mb-1 inline-block text-[0.752rem]">
-                      Tout l&apos;espace {item.label}
-                    </Link>
+                    <div className="mx-3 mt-auto border-t border-line pt-4">
+                      <Link href={item.href} onClick={close} className="inline-flex items-center gap-2 text-[0.98rem] font-semibold hover:text-orange-deep">
+                        Tout l&apos;espace {item.label}
+                        <Icon name="chevron" className="size-4 shrink-0" />
+                      </Link>
+                    </div>
                   </div>
-                  <div className="on-dark relative isolate flex min-h-[12.5rem] flex-col justify-end overflow-hidden bg-night p-6 text-white">
+                  <div className="on-dark relative isolate flex min-h-[15rem] flex-col justify-end overflow-hidden rounded-sm bg-night p-6 text-white">
                     {item.menu.promo.image ? (
                       // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
                       <img src={item.menu.promo.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
                     ) : null}
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/0" />
-                    <p className="font-display text-xl font-bold">{item.menu.promo.title}</p>
-                    <p className="mt-1.5 max-w-[38ch] text-sm leading-normal text-white/90">{item.menu.promo.text}</p>
-                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-4 min-h-10 self-start px-4 text-sm">
+                    <p className="font-display text-2xl font-semibold">{item.menu.promo.title}</p>
+                    <p className="mt-1.5 max-w-[38ch] text-base leading-normal text-white/90">{item.menu.promo.text}</p>
+                    <Link href={item.menu.promo.cta.href} onClick={close} className="btn-accent mt-4 min-h-11 self-start px-4">
                       {item.menu.promo.cta.label}
                     </Link>
                   </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Encode_Sans, Roboto } from "next/font/google";
+import { Commissioner, Encode_Sans, Roboto } from "next/font/google";
 import { ChatButton } from "@/components/ChatButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -21,6 +21,13 @@ const body = Roboto({
   display: "swap",
 });
 
+/* Desktop mega-menu panel only (MainNav): close to Encode Sans, a little rounder. */
+const menu = Commissioner({
+  variable: "--font-menu",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: { default: `${site.name}, ${site.tagline.toLowerCase()}`, template: `%s | ${site.name}` },
   description: "StarBank, banque fictive au Bénin : comptes, cartes, crédits, banque en ligne et agences. Plateforme conçue pour le laboratoire Star Lab.",
@@ -32,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${heading.variable} ${body.variable} ${menu.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint so revealed sections never flash (see components/Reveal.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />

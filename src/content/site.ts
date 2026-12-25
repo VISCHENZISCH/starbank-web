@@ -45,12 +45,12 @@ export const mainNav: MainNavItem[] = [
     href: "/particuliers",
     menu: {
       links: [
-        { label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune, Compte Essentiel" },
-        { label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, Plan Épargne Logement, Livret Étoile" },
-        { label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Étoile Premium" },
-        { label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
-        { label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
-        { label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
+        { icon: "wallet", label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune, Compte Essentiel" },
+        { icon: "savings", label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, Plan Épargne Logement, Livret Étoile" },
+        { icon: "card", label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Étoile Premium" },
+        { icon: "home", label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
+        { icon: "receipt", label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
+        { icon: "phone", label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
       ],
       promo: {
         title: "Compte Étoile",
@@ -65,10 +65,10 @@ export const mainNav: MainNavItem[] = [
     href: "/professionnels",
     menu: {
       links: [
-        { label: "Comptes pro", href: "/professionnels#comptes", description: "Commerçants, artisans, PME" },
-        { label: "Crédit de trésorerie", href: "/professionnels#tresorerie", description: "Facilité de caisse, découvert autorisé" },
-        { label: "Virements de masse", href: "/professionnels#virements", description: "Salaires et fournisseurs en un envoi" },
-        { label: "Commerce international", href: "/professionnels#international", description: "Crédit documentaire, change" },
+        { icon: "briefcase", label: "Comptes pro", href: "/professionnels#comptes", description: "Commerçants, artisans, PME" },
+        { icon: "chart", label: "Crédit de trésorerie", href: "/professionnels#tresorerie", description: "Facilité de caisse, découvert autorisé" },
+        { icon: "arrowUpRight", label: "Virements de masse", href: "/professionnels#virements", description: "Salaires et fournisseurs en un envoi" },
+        { icon: "receipt", label: "Commerce international", href: "/professionnels#international", description: "Crédit documentaire, change" },
       ],
       promo: {
         title: "Pack Pro Étoile",
@@ -84,10 +84,10 @@ export const mainNav: MainNavItem[] = [
     href: "/contact",
     menu: {
       links: [
-        { label: "Nous contacter", href: "/contact", description: "Formulaire, téléphone, FAQ" },
-        { label: "Agences", href: "/agences", description: "Adresses, horaires, distributeurs" },
-        { label: "Sécurité", href: "/securite", description: "Hameçonnage, signalement" },
-        { label: "Tarifs", href: "/tarifs", description: "Frais en FCFA et brochure PDF" },
+        { icon: "chat", label: "Nous contacter", href: "/contact", description: "Formulaire, téléphone, FAQ" },
+        { icon: "pin", label: "Agences", href: "/agences", description: "Adresses, horaires, distributeurs" },
+        { icon: "lock", label: "Sécurité", href: "/securite", description: "Hameçonnage, signalement" },
+        { icon: "receipt", label: "Tarifs", href: "/tarifs", description: "Frais en FCFA et brochure PDF" },
       ],
       promo: {
         title: "Une fraude ?",

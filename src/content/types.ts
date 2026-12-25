@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icon";
 
 export type NavLink = { label: string; href: string };
 
-export type MenuLink = NavLink & { description?: string };
+export type MenuLink = NavLink & { icon: IconName; description?: string };
 
 export type MainNavItem = NavLink & {
   /** promo.image: decorative photo of the mega-menu (public/…, portrait, ~800×900). */
