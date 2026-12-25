@@ -8,7 +8,7 @@ export function NewsCard({ article, featured = false }: { article: Article; feat
     <article className={`group relative flex h-full gap-5 ${featured ? "flex-col" : "items-center"}`}>
       <div
         className={`relative shrink-0 overflow-hidden rounded-sm ring-1 ring-line ${
-          featured ? "aspect-[16/9] w-full" : "aspect-square w-28 sm:w-36"
+          featured ? "aspect-[16/9] w-full" : "aspect-square w-[42%] sm:aspect-[4/3] sm:w-56 xl:w-64"
         }`}
       >
         <ArticleArt category={article.category} className="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03]" />
