@@ -154,9 +154,8 @@
   @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
 }
 
-/* Dark surfaces: focus ring and icon accents switch to the bright tones. */
+/* Dark surfaces: the focus ring switches to the bright tone. */
 @utility on-dark {
-  --icon-accent: var(--color-orange);
   --focus: var(--color-orange);
 }
 
@@ -188,7 +187,6 @@
 /* Main call to action: orange fill, night text (never white: 2.9:1). */
 @utility btn-accent {
   @apply btn bg-orange text-night hover:bg-orange-bright;
-  --icon-accent: var(--color-night);
 }
 
 /* Strong action inside a light page, next to the orange one of the header. */

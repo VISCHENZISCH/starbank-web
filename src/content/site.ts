@@ -50,7 +50,7 @@ export const mainNav: MainNavItem[] = [
         { icon: "card", label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Étoile Premium" },
         { icon: "home", label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
         { icon: "receipt", label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
-        { icon: "phone", label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
+        { icon: "globe", label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
       ],
       promo: {
         title: "Compte Étoile",
@@ -68,7 +68,7 @@ export const mainNav: MainNavItem[] = [
         { icon: "briefcase", label: "Comptes pro", href: "/professionnels#comptes", description: "Commerçants, artisans, PME" },
         { icon: "chart", label: "Crédit de trésorerie", href: "/professionnels#tresorerie", description: "Facilité de caisse, découvert autorisé" },
         { icon: "arrowUpRight", label: "Virements de masse", href: "/professionnels#virements", description: "Salaires et fournisseurs en un envoi" },
-        { icon: "receipt", label: "Commerce international", href: "/professionnels#international", description: "Crédit documentaire, change" },
+        { icon: "globe", label: "Commerce international", href: "/professionnels#international", description: "Crédit documentaire, change" },
       ],
       promo: {
         title: "Pack Pro Étoile",

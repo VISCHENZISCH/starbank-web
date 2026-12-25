@@ -16,7 +16,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] [--icon-accent:var(--color-orange)] sm:grid-cols-2">
+    <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] sm:grid-cols-2">
       <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-dark" />

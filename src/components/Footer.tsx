@@ -10,7 +10,7 @@ export function Footer() {
       <div className="bg-orange text-night">
         <div className="container-sb flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-3 font-semibold">
-            <Icon name="alert" className="size-5 shrink-0 [--icon-accent:var(--color-night)]" />
+            <Icon name="alert" className="size-5 shrink-0" />
             Carte perdue ou volée ? Bloquez-la dans l&apos;application, puis appelez le service client.
           </p>
           <a href={site.phoneHref} className="amount text-lg whitespace-nowrap underline decoration-night/50 decoration-dashed decoration-1 underline-offset-4 hover:decoration-night [--focus:var(--color-night)]">

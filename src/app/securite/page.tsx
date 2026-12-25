@@ -50,7 +50,7 @@ export default function SecuritePage() {
           <ul className="space-y-4 self-center">
             {reportSteps.contacts.map((c) => (
               <li key={c.label}>
-                <a href={c.href} className="group flex items-center gap-4 py-2 text-white transition-colors hover:text-orange [--focus:var(--color-orange)] [--icon-accent:var(--color-white)]">
+                <a href={c.href} className="group flex items-center gap-4 py-2 text-white transition-colors hover:text-orange [--focus:var(--color-orange)]">
                   <Icon name={c.icon} className="size-7 shrink-0" />
                   <span className="min-w-0">
                     <span className="block text-sm text-white/80 transition-colors group-hover:text-orange">{c.label}</span>

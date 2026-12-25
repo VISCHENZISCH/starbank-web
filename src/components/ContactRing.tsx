@@ -42,7 +42,7 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
             <li key={a.label} className="basis-1/3 min-[380px]:min-w-0">
               <SmartLink
                 href={a.href === "#faq" ? faqHref : a.href}
-                className="flex min-h-20 flex-col items-center justify-center gap-2 px-1 text-white transition-colors active:text-orange [--icon-accent:var(--color-orange)] hover:text-orange"
+                className="flex min-h-20 flex-col items-center justify-center gap-2 px-1 text-white transition-colors active:text-orange hover:text-orange"
               >
                 <Icon name={a.icon} className="size-7" />
                 <span className="text-[0.6875rem] font-semibold tracking-[0.02em] whitespace-nowrap uppercase">{a.label}</span>
@@ -68,7 +68,7 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
                 style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
               >
                 <SmartLink href={href} className="group flex items-center gap-3">
-                  <span className={`flex ${s.btn} shrink-0 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-orange group-hover:text-night group-hover:[--icon-accent:var(--color-night)]`}>
+                  <span className={`flex ${s.btn} shrink-0 items-center justify-center rounded-full bg-navy ring-1 ring-white/30 transition-colors group-hover:bg-orange group-hover:text-night`}>
                     <Icon name={a.icon} className={s.icon} />
                   </span>
                   <span className={`${s.label} font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase group-hover:text-orange`}>{a.label}</span>

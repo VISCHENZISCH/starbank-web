@@ -72,7 +72,7 @@ export function AlertBanner() {
           <ul className="mt-8 space-y-5">
             {fraudAlert.rules.map((r) => (
               <li key={r.title} className="flex gap-3.5">
-                <Icon name="ban" className="mt-0.5 size-7 shrink-0 text-danger [--icon-accent:var(--color-danger)]" />
+                <Icon name="ban" className="mt-0.5 size-7 shrink-0 text-danger" />
                 <span>
                   <span className="block font-display text-lg font-semibold text-navy">{r.title}</span>
                   <span className="block text-neutral-700">{r.detail}</span>

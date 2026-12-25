@@ -62,7 +62,7 @@ Le contenu vit dans `src/content/` : les composants n'en contiennent jamais.
 
 ## Identité visuelle
 
-Même logo, mêmes polices et mêmes transitions que le back-office (`starbank-core-api`, `docs/design/DESIGN.md`). Logo en Oxanium ExtraBold vectorisé (« Star » blanc ou bleu profond, anneau et « Bank » orange). Titres, menus et boutons en **Encode Sans**, texte et montants en **Roboto** (chiffres tabulaires via l'utilitaire `amount`). Le panneau du grand menu a sa propre police, **Commissioner**. Survols en fondu de 0,5 s : seules les couleurs changent. Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
+Même logo, mêmes polices et mêmes transitions que le back-office (`starbank-core-api`, `docs/design/DESIGN.md`). Logo en Oxanium ExtraBold vectorisé (« Star » blanc ou bleu profond, anneau et « Bank » orange). Titres, menus et boutons en **Encode Sans**, texte et montants en **Roboto** (chiffres tabulaires via l'utilitaire `amount`). Les panneaux du menu, sur ordinateur et mobile, ont leur propre police, **Commissioner**. Icônes pleines, d'une seule couleur, avec les détails évidés (`Icon.tsx`). Survols en fondu de 0,5 s : seules les couleurs changent. Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
 
 | Couleur | Jeton | Usage |
 |---|---|---|

@@ -11,7 +11,7 @@ export type NotSent = { title: string; text: string; action: NavLink };
  */
 export function NotSentNotice({ notice }: { notice: NotSent }) {
   return (
-    <div className="rounded-sm bg-tint p-5 text-left ring-1 ring-line [--icon-accent:var(--color-orange-deep)]">
+    <div className="rounded-sm bg-tint p-5 text-left ring-1 ring-line">
       <p className="flex items-center gap-2 font-semibold text-navy">
         <Icon name="clock" className="size-5 shrink-0" />
         {notice.title}

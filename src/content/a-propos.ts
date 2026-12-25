@@ -16,7 +16,7 @@ export const project = {
     "Ce site vitrine en est la partie publique : il présente les offres, les agences et les contacts, comme le ferait une vraie banque. Le bouton « Ma banque en ligne » mène vers les autres briques du laboratoire.",
   ],
   items: [
-    { icon: "home", title: "Un site public", text: "Offres, tarifs, agences et contacts, présentés comme sur le site d'une vraie banque." },
+    { icon: "globe", title: "Un site public", text: "Offres, tarifs, agences et contacts, présentés comme sur le site d'une vraie banque." },
     { icon: "briefcase", title: "Des briques internes", text: "La banque en ligne et les services du laboratoire, accessibles par « Ma banque en ligne »." },
     { icon: "lock", title: "Des données fictives", text: "Noms, chiffres et agences sont inventés. Aucune donnée réelle de client n'est traitée." },
   ] satisfies Feature[],

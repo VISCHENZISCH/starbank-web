@@ -21,7 +21,7 @@ const body = Roboto({
   display: "swap",
 });
 
-/* Desktop mega-menu panel only (MainNav): close to Encode Sans, a little rounder. */
+/* Menu panels only, desktop and mobile (MainNav): close to Encode Sans, a little rounder. */
 const menu = Commissioner({
   variable: "--font-menu",
   subsets: ["latin"],

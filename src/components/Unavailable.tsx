@@ -12,7 +12,7 @@ export function Unavailable({ service }: { service: UnavailableService }) {
       <SectionStar />
       <div className="container-sb flex flex-col items-center py-16 text-center sm:py-24 lg:py-28">
         <Logo size="xl" />
-        <p className="mt-12 inline-flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-sm font-semibold text-navy ring-1 ring-line [--icon-accent:var(--color-orange)]">
+        <p className="mt-12 inline-flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-sm font-semibold text-navy ring-1 ring-line">
           <Icon name="clock" className="size-5" />
           {service.title}
         </p>
