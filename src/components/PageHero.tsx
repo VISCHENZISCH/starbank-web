@@ -13,17 +13,17 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
           <img src={image} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover object-[70%_35%]" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/70 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/70 lg:via-45% lg:to-night/10" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/70 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/70 lg:via-60% lg:to-night/10" />
         </>
       ) : (
         <SectionStar tone="dark" />
       )}
       <div className={`container-sb pt-12 sm:pt-16 lg:py-20 ${image ? "pb-10 sm:pb-14 lg:py-28" : "pb-12 sm:pb-16"}`}>
         <p className="font-semibold text-orange">{eyebrow}</p>
-        <h1 id="page-titre" className="mt-3 max-w-[18ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.384rem]">
+        <h1 id="page-titre" className="mt-3 max-w-[20ch] text-4xl leading-[1.1] font-semibold text-white sm:text-5xl lg:text-[3.384rem] xl:max-w-[28ch]">
           {title}
         </h1>
-        <p className={`mt-5 max-w-[62ch] text-lg leading-relaxed ${image ? "text-white/90" : "text-mist"}`}>{text}</p>
+        <p className={`mt-5 max-w-[74ch] text-lg leading-relaxed ${image ? "text-white/90" : "text-mist"}`}>{text}</p>
         {children ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{children}</div> : null}
         {links ? (
           <nav aria-label="Sur cette page" className="mt-7 sm:mt-10">
