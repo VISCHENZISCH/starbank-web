@@ -6,11 +6,11 @@ import { openingForm as t } from "@/content/espace-client";
 import { countries } from "@/content/site";
 import { errorMessage, portal, PortalError, type OpeningResult } from "@/lib/portal";
 import { Flag } from "./Flag";
-import { Icon } from "./Icon";
 import { Field, FormError, PortalScreen } from "./PortalForm";
 import { StepProgress } from "./StepProgress";
 
-const empty = { pays: "", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
+const country = countries.find((c) => c.current) ?? countries[0];
+const empty = { pays: country.code as string, prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
 type Values = typeof empty;
 
 /** Étape où corriger chaque champ refusé par le portail. */
@@ -64,25 +64,21 @@ export function OpenAccountForm() {
     }
   }
 
-  const { error: countryError, ...countryField } = field("pays");
-  const country = countries.find((c) => c.code === values.pays);
-
   if (result) return <Done result={result} />;
 
   return (
     <PortalScreen
-      wide
       image={t.image}
       title={t.title}
       text={t.text}
     >
-      <form onSubmit={onSubmit} className="grid gap-8 text-lg">
+      <form onSubmit={onSubmit} className="grid gap-8">
         <div>
           <StepProgress value={step + 1} max={t.steps.length} />
-          <p className="mt-6 text-xl text-neutral-600">
+          <p className="mt-6 text-neutral-600">
             Étape {step + 1} sur {t.steps.length}
           </p>
-          <h2 ref={heading} tabIndex={-1} className="mt-1 text-[1.75rem] leading-tight font-semibold outline-none sm:text-[2.2rem]">
+          <h2 ref={heading} tabIndex={-1} className="h-sub mt-1 outline-none">
             {step === 0 ? t.country.legend : t.steps[step]}
           </h2>
         </div>
@@ -90,45 +86,15 @@ export function OpenAccountForm() {
         <FormError>{error}</FormError>
 
         {step === 0 ? (
-          <div className="bg-tint p-5 sm:p-8">
-            <div className="flex h-24 items-center justify-center gap-4 bg-white px-4 text-navy">
-              {country ? (
-                <>
-                  <Flag code={country.code} className="h-10 w-15" />
-                  <span className="font-display text-2xl font-semibold">{country.name}</span>
-                </>
-              ) : (
-                <span className="text-xl text-neutral-600">{t.country.none}</span>
-              )}
-            </div>
-            <div className="relative">
-              <select
-                {...countryField}
-                aria-label={t.country.legend}
-                aria-invalid={countryError ? true : undefined}
-                aria-describedby={countryError ? "pays-erreur" : undefined}
-                required
-                className="block min-h-13 w-full cursor-pointer appearance-none rounded-none border border-navy bg-white px-10 text-center text-[1.19rem] [text-align-last:center] text-ink transition-colors hover:bg-neutral-50"
-              >
-                <option value="" disabled>
-                  {t.country.choose}
-                </option>
-                {countries.map((c) => (
-                  <option key={c.code} value={c.code} disabled={!c.current}>
-                    {c.current ? c.name : `${c.name} (${t.country.soon})`}
-                  </option>
-                ))}
-              </select>
-              <Icon name="chevron" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 rotate-90 text-navy" />
-            </div>
-            <button type="submit" className="btn-accent mt-5 min-h-13 w-full rounded-none text-lg">
+          <div className="rounded-sm bg-tint p-5 sm:p-8">
+            <p className="flex h-24 items-center justify-center gap-4 rounded-sm bg-white px-4 font-display text-xl font-semibold text-navy">
+              <Flag code={country.code} className="h-10 w-15" />
+              {country.name}
+            </p>
+            <button type="submit" className="btn-accent mt-5 min-h-13 w-full">
               {t.country.submit}
             </button>
-            {countryError ? (
-              <p id="pays-erreur" className="mt-3 text-danger">
-                {countryError}
-              </p>
-            ) : null}
+            {errors.pays ? <p className="mt-3 text-danger">{errors.pays}</p> : null}
           </div>
         ) : null}
 
@@ -158,7 +124,7 @@ export function OpenAccountForm() {
                   required
                   checked={consents[c.name] ?? false}
                   onChange={(e) => setConsents((v) => ({ ...v, [c.name]: e.target.checked }))}
-                  className="mt-0.5 size-6 shrink-0 accent-navy"
+                  className="mt-0.5 size-5 shrink-0 accent-navy"
                 />
                 <span>
                   {c.text}
@@ -177,10 +143,10 @@ export function OpenAccountForm() {
 
         {step > 0 ? (
           <div className="flex flex-wrap justify-end gap-3">
-            <button type="button" onClick={() => goTo(step - 1)} disabled={sending} className="btn-secondary text-lg">
+            <button type="button" onClick={() => goTo(step - 1)} disabled={sending} className="btn-secondary">
               Retour
             </button>
-            <button type="submit" disabled={sending} className="btn-accent text-lg">
+            <button type="submit" disabled={sending} className="btn-accent">
               {step < t.steps.length - 1 ? "Continuer" : sending ? "Envoi…" : t.submit}
             </button>
           </div>
@@ -202,11 +168,11 @@ function newKey() {
 function Done({ result }: { result: OpeningResult }) {
   const demo = result.demonstration;
   return (
-    <PortalScreen wide image={t.image} title={t.done.title} text={t.done.text}>
-      <p className="text-xl text-neutral-600">Référence de la demande</p>
-      <p className="amount mt-1 text-4xl text-navy">{result.reference}</p>
-      <h2 className="mt-9 text-3xl">La suite</h2>
-      <ol className="mt-4 list-decimal space-y-3 pl-6 text-xl marker:font-semibold marker:text-orange-deep">
+    <PortalScreen image={t.image} title={t.done.title} text={t.done.text}>
+      <p className="text-neutral-600">Référence de la demande</p>
+      <p className="h-sub amount mt-1 text-navy">{result.reference}</p>
+      <h2 className="mt-8 text-2xl">La suite</h2>
+      <ol className="mt-4 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-orange">
         {t.done.next.map((n) => (
           <li key={n} className="pl-1">
             {n}
@@ -214,19 +180,19 @@ function Done({ result }: { result: OpeningResult }) {
         ))}
       </ol>
       {demo ? (
-        <div className="mt-9 rounded-sm bg-tint p-5 text-xl sm:p-7">
+        <div className="mt-8 rounded-sm bg-tint p-5 sm:p-6">
           <p>{t.done.demo}</p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-lg text-neutral-600">Numéro de client</dt>
-              <dd className="amount text-3xl text-navy">{demo.numeroClient}</dd>
+              <dt className="text-neutral-600">Numéro de client</dt>
+              <dd className="amount text-2xl text-navy">{demo.numeroClient}</dd>
             </div>
             <div>
-              <dt className="text-lg text-neutral-600">Code d&apos;activation</dt>
-              <dd className="amount text-3xl text-navy">{demo.code}</dd>
+              <dt className="text-neutral-600">Code d&apos;activation</dt>
+              <dd className="amount text-2xl text-navy">{demo.code}</dd>
             </div>
           </dl>
-          <Link href="/espace-client#activation" className="btn-accent mt-6 text-lg">
+          <Link href="/espace-client#activation" className="btn-accent mt-5">
             {t.done.activate}
           </Link>
         </div>

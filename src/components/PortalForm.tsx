@@ -23,7 +23,7 @@ export function Field({ label, hint, error, type, dashed = false, placeholder = 
           aria-describedby={note ? `${id}-note` : undefined}
           className={`peer ${
             dashed
-              ? "autofill-plain block w-full bg-transparent pt-10 pb-1 text-[1.3rem] leading-tight text-ink outline-none placeholder:text-neutral-500"
+              ? "autofill-plain block w-full bg-transparent pt-8 pb-1 text-[1rem] text-ink outline-none placeholder:text-neutral-500"
               : `field-outline ${secret ? "pr-14" : ""} ${error ? "border-danger" : ""}`
           }`}
         />
@@ -31,7 +31,7 @@ export function Field({ label, hint, error, type, dashed = false, placeholder = 
           htmlFor={id}
           className={`absolute top-0 ${
             dashed
-              ? "left-0 text-lg font-semibold text-neutral-700"
+              ? "left-0 text-base font-semibold text-neutral-700"
               : "pointer-events-none left-3 -translate-y-1/2 bg-white px-1.5 text-sm text-neutral-600 transition-all duration-200 peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-[1rem] peer-autofill:top-0 peer-autofill:text-sm peer-focus:top-0 peer-focus:text-sm peer-focus:text-navy"
           }`}
         >
@@ -56,7 +56,7 @@ export function Field({ label, hint, error, type, dashed = false, placeholder = 
         ) : null}
       </div>
       {note ? (
-        <p id={`${id}-note`} className={`mt-2 text-lg ${error ? "text-danger" : "text-neutral-600"}`}>
+        <p id={`${id}-note`} className={`mt-2 text-base ${error ? "text-danger" : "text-neutral-600"}`}>
           {note}
         </p>
       ) : null}
@@ -99,10 +99,10 @@ export function useScrollTop() {
   }, []);
 }
 
-type ScreenProps = { title: string; text: string; image: string; wide?: boolean; aside?: ReactNode; children: ReactNode };
+type ScreenProps = { title: string; text: string; image: string; aside?: ReactNode; children: ReactNode };
 
 /** Écran du portail : le propos sur une photo à gauche, la saisie à droite sur fond blanc. */
-export function PortalScreen({ title, text, image, wide = false, aside, children }: ScreenProps) {
+export function PortalScreen({ title, text, image, aside, children }: ScreenProps) {
   useScrollTop();
   return (
     <div className="grid flex-1 lg:grid-cols-2">
@@ -110,10 +110,10 @@ export function PortalScreen({ title, text, image, wide = false, aside, children
       <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
         <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[56%_0%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night from-25% via-night/85 via-60% to-night/45" />
-        <div className={`w-full px-5 pb-8 sm:px-6 lg:pt-20 ${wide ? "pt-36 lg:px-12 lg:pb-18" : "pt-28 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pb-28"}`}>
-          <h1 className={wide ? "text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl xl:text-6xl" : "h-section text-white"}>{title}</h1>
-          <p className={`text-white/90 ${wide ? "mt-4 text-lg leading-relaxed text-pretty xl:text-xl xl:leading-relaxed" : "mt-3 max-w-[42ch] text-lg"}`}>{text}</p>
-          {aside ? <div className="mt-6 max-w-[46ch] text-white/90">{aside}</div> : null}
+        <div className="w-full px-5 pt-36 pb-8 sm:px-6 lg:px-12 lg:pt-20 lg:pb-18">
+          <h1 className="h-sub text-white">{title}</h1>
+          <p className="mt-3 text-pretty text-white/90">{text}</p>
+          {aside ? <div className="mt-6 text-pretty text-white/90">{aside}</div> : null}
         </div>
       </div>
       <div className="relative isolate overflow-hidden">

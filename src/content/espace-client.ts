@@ -3,7 +3,7 @@ export const openingForm = {
   title: "Ouvrir un compte",
   text: "Quatre étapes, environ trois minutes. Un conseiller vérifie ensuite votre identité avec vous.",
   steps: ["Votre pays", "Votre identité", "Vos coordonnées", "Vos accords"],
-  country: { legend: "Où habitez-vous ?", none: "Aucun pays choisi", choose: "Choisissez votre pays", soon: "bientôt", submit: "Commencer" },
+  country: { legend: "Où habitez-vous ?", submit: "Commencer" },
   consents: [
     { name: "accepteConditions", text: "J'ai lu et j'accepte les ", link: { label: "mentions légales", href: "/mentions-legales" }, after: "." },
     {

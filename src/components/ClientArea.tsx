@@ -139,7 +139,7 @@ function Enrol({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
     <PortalScreen image={t.image} title={t.enrol.title} text={t.enrol.text}>
       <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-7">
         <FormError>{error || loadError}</FormError>
-        <ol className="list-decimal space-y-6 pl-5 marker:font-semibold marker:text-orange-deep">
+        <ol className="list-decimal space-y-6 pl-5 marker:font-semibold marker:text-orange">
           <li className="pl-1">{t.enrol.steps[0]}</li>
           <li className="pl-1">
             {t.enrol.steps[1]}

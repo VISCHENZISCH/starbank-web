@@ -34,7 +34,7 @@ export function Countdown({ to, label }: { to: string; label: string }) {
         {units.map((u, i) => (
           <div key={u} className="flex items-start gap-2 sm:gap-4">
             {i > 0 ? (
-              <span aria-hidden="true" className="amount hidden text-4xl text-orange-deep sm:block sm:pt-3">
+              <span aria-hidden="true" className="amount hidden text-4xl text-orange sm:block sm:pt-3">
                 :
               </span>
             ) : null}
