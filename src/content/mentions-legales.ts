@@ -32,6 +32,8 @@ export const legalSections: TextSection[] = [
     title: "Confidentialité",
     paragraphs: [
       "Les formulaires de contact et de candidature de ce site n'envoient aucune donnée : rien de ce que vous y saisissez n'est transmis ni conservé.",
+      "La demande d'ouverture de compte, quand ce service est disponible, transmet à StarBank votre identité, votre date de naissance et vos coordonnées. Elles servent uniquement à étudier votre demande. Ce projet étant fictif, saisissez des informations inventées.",
+      "L'espace client utilise un cookie technique, effacé à la déconnexion, pour garder votre session ouverte.",
       `Les messages que vous nous adressez par e-mail servent uniquement à traiter votre demande. Pour toute question sur vos données, écrivez à ${site.email}.`,
     ],
   },
