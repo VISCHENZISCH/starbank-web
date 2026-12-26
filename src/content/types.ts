@@ -19,6 +19,15 @@ export type Offer = {
   cta: NavLink;
 };
 
+/** `values` of each account follow the order of `rows`. The first account is the highlighted one. */
+export type AccountComparison = {
+  id: string;
+  title: string;
+  text: string;
+  rows: string[];
+  accounts: { offer: Offer; values: string[] }[];
+};
+
 export type BankCard = {
   id: string;
   name: string;

@@ -1,7 +1,7 @@
 import type { Feature } from "./types";
 
 export const aboutHero = {
-  image: "/images/unsplash/banniere-a-propos.jpg",
+  image: "/images/unsplash/banniere-a-propos.webp",
   eyebrow: "À propos",
   title: "Une banque simulée pour le laboratoire Star Lab",
   text: "StarBank n'existe pas. Cette plateforme a été conçue pour le laboratoire Star Lab afin de simuler l'architecture du système d'information d'une banque.",

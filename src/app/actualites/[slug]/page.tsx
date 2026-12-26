@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
         </div>
       </header>
       <div data-reveal className="relative isolate overflow-hidden">
-        <SectionStar />
+        <SectionStar place="side" />
         <div className="container-sb py-12 sm:py-16">
           <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-ink">
             {article.body.map((p) => (

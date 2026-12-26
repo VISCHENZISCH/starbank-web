@@ -19,13 +19,13 @@ export const hero = {
       title: "Un compte pour chaque étape de votre vie.",
       text: "Compte Jeune, Compte Étoile, épargne et crédit : trouvez l'offre qui vous ressemble.",
       cta: { label: "Découvrir nos offres", href: "/particuliers" },
-      image: "/images/unsplash/hero-particuliers.jpg",
+      image: "/images/unsplash/hero-particuliers.webp",
     },
     {
       title: "StarBank ne vous demandera jamais votre code.",
       text: "Ni par téléphone, ni par SMS, ni par e-mail. Apprenez à repérer les tentatives de fraude.",
       cta: { label: "Se protéger de la fraude", href: "/securite" },
-      image: "/images/unsplash/hero-securite.jpg",
+      image: "/images/unsplash/hero-securite.webp",
     },
   ],
 } as const;
@@ -65,7 +65,7 @@ export const homeFeatures: Feature[] = [
     text: `${compteEtoile.text} Un seul prix, sans frais cachés.`,
     figure: { value: compteEtoile.price, label: compteEtoile.priceNote },
     cta: { label: "Découvrir nos comptes", href: "/particuliers#comptes" },
-    image: "/images/unsplash/bloc-comptes.jpg",
+    image: "/images/unsplash/bloc-comptes.webp",
   },
   {
     id: "cartes",
@@ -82,7 +82,7 @@ export const homeFeatures: Feature[] = [
     text: `${epargneHorizon.text} Vous ajustez ou suspendez vos versements quand vous le souhaitez.`,
     figure: { value: epargneHorizon.price, label: epargneHorizon.priceNote },
     cta: { label: "Découvrir l'épargne", href: "/particuliers#epargne" },
-    image: "/images/unsplash/bloc-epargne.jpg",
+    image: "/images/unsplash/bloc-epargne.webp",
   },
   {
     id: "banque-en-ligne",
@@ -90,7 +90,7 @@ export const homeFeatures: Feature[] = [
     title: "Votre banque, à toute heure",
     text: "Consultez vos comptes, faites vos virements et payez vos factures d'eau et d'électricité depuis votre téléphone. Chaque opération sensible est confirmée par un code à usage unique.",
     cta: { label: "Découvrir la banque en ligne", href: "/banque-en-ligne" },
-    image: "/images/unsplash/bloc-en-ligne.jpg",
+    image: "/images/unsplash/bloc-en-ligne.webp",
   },
   {
     id: "professionnels",
@@ -99,7 +99,7 @@ export const homeFeatures: Feature[] = [
     text: `${packPro.text} Pour les commerçants, artisans et PME.`,
     figure: { value: packPro.price, label: packPro.priceNote },
     cta: { label: "Découvrir l'offre pro", href: "/professionnels" },
-    image: "/images/unsplash/bloc-pro.jpg",
+    image: "/images/unsplash/bloc-pro.webp",
   },
 ];
 

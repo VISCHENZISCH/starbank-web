@@ -1,15 +1,16 @@
 import { StarMark } from "./Logo";
 
 /**
- * Grey StarBank star behind the content of one section, cut by its right edge. It belongs to that section
- * and scrolls with it: the parent must be `relative isolate overflow-hidden`.
- * On phones it is smaller and sits at the top, beside the heading rather than under the text.
+ * Grey StarBank star of one section. It belongs to that section and scrolls with it: the parent must be
+ * `relative isolate overflow-hidden`. By default it sits in the top right corner, in the empty space beside
+ * the heading, never under the text or the prices. `place="side"` is the large one, for sections whose text
+ * leaves the right side free.
  */
-export function SectionStar({ tone = "light", className = "top-5 sm:top-1/2 sm:-translate-y-1/2" }: { tone?: "light" | "dark"; className?: string }) {
-  return (
-    <StarMark
-      tone={tone === "dark" ? "greyDark" : "grey"}
-      className={`pointer-events-none absolute -right-14 -z-10 w-40 select-none sm:-right-24 sm:w-96 lg:-right-20 lg:w-[30rem] ${className}`}
-    />
-  );
+const places = {
+  corner: "-top-3 -right-8 w-28 sm:w-40 lg:-top-6 lg:w-56",
+  side: "-top-3 -right-8 w-28 sm:w-40 lg:-top-6 lg:w-56 xl:top-1/2 xl:-right-24 xl:w-[26rem] xl:-translate-y-1/2",
+};
+
+export function SectionStar({ tone = "light", place = "corner", className = "" }: { tone?: "light" | "dark"; place?: keyof typeof places; className?: string }) {
+  return <StarMark tone={tone === "dark" ? "greyDark" : "grey"} className={`pointer-events-none absolute -z-10 select-none ${places[place]} ${className}`} />;
 }

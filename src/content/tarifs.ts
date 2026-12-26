@@ -1,7 +1,7 @@
 import type { PriceGroup } from "./types";
 
 export const tarifsHero = {
-  image: "/images/unsplash/banniere-tarifs.jpg",
+  image: "/images/unsplash/banniere-tarifs.webp",
   eyebrow: "Tarifs",
   title: "Nos tarifs, en toute transparence",
   text: "Tous les frais sont exprimés en FCFA, toutes taxes comprises. Ils s'appliquent à compter du 1er janvier 2026.",

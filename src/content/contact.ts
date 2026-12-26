@@ -13,7 +13,7 @@ export const contactHero = {
 export const contactSection = {
   title: "Contactez-nous",
   text: "Une question sur un compte, une carte ou un crédit ? Choisissez le moyen qui vous convient, un conseiller vous répond.",
-  image: "/images/unsplash/menu-aide.jpg",
+  image: "/images/unsplash/menu-aide.webp",
   actions: [
     { icon: "phone", label: "Appeler", href: site.phoneHref },
     { icon: "mail", label: "E-mail", href: site.emailHref },

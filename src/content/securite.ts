@@ -3,7 +3,7 @@ import { site } from "./site";
 import type { Feature } from "./types";
 
 export const securiteHero = {
-  image: "/images/unsplash/banniere-securite.jpg",
+  image: "/images/unsplash/banniere-securite.webp",
   eyebrow: "Sécurité",
   title: "Protégez vos comptes contre la fraude",
   text: "Les fraudeurs imitent votre banque pour obtenir vos codes. Quelques réflexes simples suffisent à déjouer la plupart des tentatives.",

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { AccountCompare } from "@/components/AccountCompare";
 import { CardPicker } from "@/components/CardPicker";
 import { PageHero } from "@/components/PageHero";
 import { ProductSection } from "@/components/ProductSection";
 import { SectionHeading } from "@/components/SectionHeading";
-import { bankCards, cardsBlock, particuliersHero, particuliersSections } from "@/content/particuliers";
+import { accountComparison, bankCards, cardsBlock, particuliersHero, particuliersSections } from "@/content/particuliers";
 
 export const metadata: Metadata = { title: "Particuliers", description: particuliersHero.text };
 
 export default function ParticuliersPage() {
-  const [comptes, epargne, ...rest] = particuliersSections;
+  const [epargne, ...rest] = particuliersSections;
   return (
     <>
       <PageHero {...particuliersHero} />
-      <ProductSection section={comptes} />
+      <AccountCompare comparison={accountComparison} />
       <ProductSection section={epargne} tinted />
       <section id={cardsBlock.id} aria-labelledby="cartes-titre" className="container-sb py-12 sm:py-16 lg:py-20">
         <SectionHeading id="cartes-titre" title={cardsBlock.title} text={cardsBlock.text} />

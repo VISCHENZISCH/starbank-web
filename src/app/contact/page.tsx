@@ -14,7 +14,7 @@ export default function ContactPage() {
       <ContactOrbit />
       <HelpSection ring={false} />
       <section id={faq.id} aria-labelledby="faq-titre" className="relative isolate overflow-hidden">
-        <SectionStar />
+        <SectionStar place="side" />
         <div className="container-sb py-16 lg:py-24">
           <SectionHeading id="faq-titre" title={faq.title} />
           <div className="mt-8 max-w-4xl">

@@ -46,7 +46,7 @@ export const agencies: Agency[] = [
 export const totalAtms = agencies.reduce((n, a) => n + a.atms, 0);
 
 export const agenciesHero = {
-  image: "/images/unsplash/banniere-agences.jpg",
+  image: "/images/unsplash/banniere-agences.webp",
   eyebrow: "Agences",
   title: "Cinq agences pour vous recevoir",
   text: `Cotonou, Porto-Novo, Abomey-Calavi, Bohicon et Parakou : nos conseillers vous accueillent avec ou sans rendez-vous. ${totalAtms} distributeurs sont accessibles 24 h/24.`,

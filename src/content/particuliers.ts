@@ -1,4 +1,4 @@
-import type { BankCard, NavLink, Offer, ProductSection } from "./types";
+import type { AccountComparison, BankCard, NavLink, Offer, ProductSection } from "./types";
 
 const open: NavLink = { label: "Ouvrir ce compte", href: "/ouvrir-un-compte" };
 const advisor: NavLink = { label: "Prendre rendez-vous", href: "/contact" };
@@ -8,7 +8,7 @@ export const compteEtoile: Offer = {
   icon: "wallet",
   title: "Compte Étoile",
   text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis dans une seule offre.",
-  price: "1 500 FCFA",
+  price: "1 500 FCFA",
   priceNote: "par mois, tout compris",
   cta: { label: "Ouvrir un Compte Étoile", href: "/ouvrir-un-compte" },
 };
@@ -34,7 +34,7 @@ export const creditHabitat: Offer = {
 };
 
 export const particuliersHero = {
-  image: "/images/unsplash/banniere-particuliers.jpg",
+  image: "/images/unsplash/banniere-particuliers.webp",
   eyebrow: "Particuliers",
   title: "Une banque simple pour chaque étape de votre vie",
   text: "Comptes, épargne, cartes et crédits. Des offres claires, des tarifs publiés en FCFA et un conseiller dans chacune de nos agences.",
@@ -46,33 +46,42 @@ export const particuliersHero = {
   ] satisfies NavLink[],
 };
 
-export const particuliersSections: ProductSection[] = [
-  {
-    id: "comptes",
-    title: "Comptes courants",
-    text: "Gérez votre argent au quotidien, en agence comme sur votre téléphone.",
-    offers: [
-      compteEtoile,
-      {
+/** Fees and options: same figures as the price list (content/tarifs.ts). */
+export const accountComparison: AccountComparison = {
+  id: "comptes",
+  title: "Comptes courants",
+  text: "Trois comptes, un prix clair pour chacun. Comparez et choisissez celui qui vous convient.",
+  rows: ["Pour qui", "Carte Étoile", "Alertes SMS"],
+  accounts: [
+    { offer: compteEtoile, values: ["Pour tout avoir dans une seule offre, application mobile incluse", "Comprise", "Comprises"] },
+    {
+      offer: {
         id: "compte-jeune",
         icon: "user",
         title: "Compte Jeune",
         text: "Pour les 18 à 25 ans : carte, application et virements sans frais de tenue de compte.",
         price: "0 FCFA",
-        priceNote: "de tenue de compte jusqu'à 25 ans",
+        priceNote: "de tenue de compte",
         cta: open,
       },
-      {
+      values: ["Pour les 18 à 25 ans", "5 000 FCFA par an", "300 FCFA par mois"],
+    },
+    {
+      offer: {
         id: "compte-essentiel",
         icon: "receipt",
         title: "Compte Essentiel",
         text: "Les services de base pour recevoir un salaire et payer vos factures.",
-        price: "750 FCFA",
+        price: "750 FCFA",
         priceNote: "par mois",
         cta: open,
       },
-    ],
-  },
+      values: ["Pour recevoir un salaire et payer vos factures", "5 000 FCFA par an", "300 FCFA par mois"],
+    },
+  ],
+};
+
+export const particuliersSections: ProductSection[] = [
   {
     id: "epargne",
     title: "Épargne",
@@ -92,7 +101,7 @@ export const particuliersSections: ProductSection[] = [
         id: "livret-etoile",
         icon: "savings",
         title: "Livret Étoile",
-        text: "Une épargne disponible à tout moment, dès 10 000 FCFA.",
+        text: "Une épargne disponible à tout moment, dès 10 000 FCFA.",
         price: "2,5 %",
         priceNote: "taux annuel brut indicatif",
         cta: { label: "Ouvrir un livret", href: "/ouvrir-un-compte" },
@@ -109,7 +118,7 @@ export const particuliersSections: ProductSection[] = [
         id: "credit-conso",
         icon: "wallet",
         title: "Crédit Projet",
-        text: "Équipement, véhicule, études : un prêt personnel de 200 000 à 10 000 000 FCFA.",
+        text: "Équipement, véhicule, études : un prêt personnel de 200 000 à 10 000 000 FCFA.",
         price: "60 mois",
         priceNote: "de durée maximale",
         cta: { label: "Demander une simulation", href: "/contact" },

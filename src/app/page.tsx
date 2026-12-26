@@ -28,7 +28,7 @@ export default function HomePage() {
       <QuickLinks />
 
       <section aria-labelledby="actus-titre" className="relative isolate overflow-hidden border-t border-line py-12 sm:py-16 lg:py-20">
-        <SectionStar />
+        <SectionStar className="max-sm:hidden sm:right-[40%]" />
         <div className="container-sb">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="actus-titre" className="h-sub">

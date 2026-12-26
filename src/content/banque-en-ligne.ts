@@ -3,7 +3,7 @@ import { bankCards } from "./particuliers";
 import type { Feature } from "./types";
 
 export const onlineHero = {
-  image: "/images/unsplash/banniere-banque-en-ligne.jpg",
+  image: "/images/unsplash/banniere-banque-en-ligne.webp",
   eyebrow: "Banque en ligne",
   title: "Votre banque sur votre téléphone et votre ordinateur",
   text: "Consultez vos comptes, faites vos virements et payez vos factures à toute heure. Chaque opération sensible est confirmée par un code à usage unique.",
@@ -47,7 +47,7 @@ export const mobileApp: FeatureBlockData = {
     "Mode hors ligne pour consulter votre dernier solde",
   ],
   note: "Application fictive : elle n'est publiée sur aucune boutique d'applications.",
-  image: "/images/unsplash/bloc-application.jpg",
+  image: "/images/unsplash/bloc-application.webp",
 };
 
 export const loginSecurity = {
