@@ -24,6 +24,7 @@ export function ClientArea({ initial }: { initial: Session }) {
   /** Après chaque étape franchie, la session complète est relue (nom du client, durée d'inactivité). */
   async function onStep(next: Session) {
     setNotice("");
+    setActivating(false); // le code est consommé : la prochaine fois, c'est une connexion
     setSession(next.etape === "Ouverte" ? await portal.session() : next);
   }
 
