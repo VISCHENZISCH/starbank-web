@@ -3,7 +3,6 @@
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import { SectionStar } from "./SectionStar";
-import { WaveLine } from "./Wave";
 
 type FieldProps = ComponentProps<"input"> & { label: string; hint?: string; error?: string; dashed?: boolean };
 
@@ -111,7 +110,6 @@ export function PortalScreen({ title, text, image, wide = false, aside, children
       <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
         <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[56%_0%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night from-25% via-night/85 via-60% to-night/45" />
-        <WaveLine className="bottom-0 h-[3.75rem] text-orange max-lg:hidden" />
         <div className={`w-full px-5 pb-8 sm:px-6 lg:pt-20 ${wide ? "pt-36 lg:px-12 lg:pb-18" : "pt-28 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pb-28"}`}>
           <h1 className={wide ? "text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl xl:text-6xl" : "h-section text-white"}>{title}</h1>
           <p className={`text-white/90 ${wide ? "mt-4 text-lg leading-relaxed text-pretty xl:text-xl xl:leading-relaxed" : "mt-3 max-w-[42ch] text-lg"}`}>{text}</p>

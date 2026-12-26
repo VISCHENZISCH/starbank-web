@@ -222,7 +222,7 @@
 }
 
 @utility field-outline {
-  @apply autofill-plain block min-h-14 w-full rounded-lg border-2 border-neutral-500 bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-transparent hover:border-navy focus:border-navy focus:outline-none focus:placeholder:text-neutral-500 user-invalid:border-danger;
+  @apply autofill-plain block min-h-14 w-full rounded-sm border-2 border-neutral-500 bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-transparent hover:border-navy focus:border-navy focus:outline-none focus:placeholder:text-neutral-500 user-invalid:border-danger;
 }
 
 @utility field-line {
