@@ -17,8 +17,8 @@ export default function CarrieresPage() {
         <SectionHeading id="offres-emploi-titre" title="Nos offres d'emploi" />
         <ul className="mt-10 divide-y divide-line border-y border-line">
           {jobOffers.map((o) => (
-            <li key={o.slug} id={o.slug} className="grid gap-4 py-7 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
-              <div>
+            <li key={o.slug} id={o.slug} className="grid gap-4 py-7 lg:grid-cols-[1fr_1.2fr] lg:gap-0 lg:py-0">
+              <div className="lg:py-7 lg:pr-10">
                 <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-neutral-600">
                   <span className="inline-flex items-center gap-1.5">
                     <Icon name="pin" className="size-4" />
@@ -35,7 +35,7 @@ export default function CarrieresPage() {
                   Postuler à cette offre
                 </a>
               </div>
-              <ul className="space-y-2 lg:pt-7">
+              <ul className="space-y-2 lg:border-l lg:border-line lg:py-14 lg:pl-10">
                 {o.missions.map((m) => (
                   <li key={m} className="flex items-start gap-2 text-ink">
                     <Icon name="check" className="mt-1 size-4 shrink-0 text-navy" />

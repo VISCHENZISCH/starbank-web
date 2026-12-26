@@ -24,7 +24,7 @@ export function AccountCompare({ comparison: c }: { comparison: AccountCompariso
           <tr className="align-top">
             <td className="border-b border-line" />
             {c.accounts.map((a, i) => (
-              <th key={a.offer.id} scope="col" className={`p-6 font-normal lg:p-8 ${i === 0 ? "rounded-t-lg border-b border-white/15 bg-night" : "border-b border-line"}`}>
+              <th key={a.offer.id} scope="col" className={`p-6 font-normal lg:p-8 ${i === 0 ? "rounded-t-lg border-b border-white/15 bg-night" : i === 1 ? "border-b border-line" : "border-b border-l border-line"}`}>
                 <span className={`block font-display text-xl font-semibold ${i === 0 ? "text-white" : "text-navy"}`}>{a.offer.title}</span>
                 <span className={`amount mt-3 block text-2xl lg:text-3xl ${i === 0 ? "text-orange" : "text-navy"}`}>{a.offer.price}</span>
                 <span className={`block text-[0.94rem] ${i === 0 ? "text-mist" : "text-neutral-600"}`}>{a.offer.priceNote}</span>
@@ -39,7 +39,7 @@ export function AccountCompare({ comparison: c }: { comparison: AccountCompariso
                 {label}
               </th>
               {c.accounts.map((a, i) => (
-                <td key={a.offer.id} className={`border-b px-6 py-5 lg:px-8 ${i === 0 ? "border-white/15 bg-night text-white" : "border-line text-neutral-700"}`}>
+                <td key={a.offer.id} className={`border-b px-6 py-5 lg:px-8 ${i === 0 ? "border-white/15 bg-night text-white" : i === 1 ? "border-line text-neutral-700" : "border-l border-line text-neutral-700"}`}>
                   <Value text={a.values[r]} dark={i === 0} />
                 </td>
               ))}

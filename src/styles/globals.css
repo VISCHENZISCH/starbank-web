@@ -204,6 +204,23 @@
   @apply btn bg-[#1a2d43] text-white hover:border-[#3a5069] hover:border-t-[#5d7590] hover:bg-[#22384f] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.06)];
 }
 
+/*
+ * Ruled grid: hairlines between the rows and between the columns, open on the left and right edges.
+ * Goes on a wrapper; its child is the grid (grid-cols-…, no gap), whose cells get the lines. The grid is
+ * wider than the wrapper by one gutter on each side, so the first column's vertical line is cut off and its
+ * text stays aligned with the page, whatever the number of columns.
+ */
+@utility ruled {
+  @apply overflow-hidden border-b border-line;
+  & > * {
+    display: grid;
+    margin-inline: calc(-1.5rem - 1px) -1.5rem;
+  }
+  & > * > * {
+    @apply border-t border-l border-line px-6;
+  }
+}
+
 @utility text-link {
   @apply font-semibold text-navy underline decoration-orange-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-orange-deep hover:decoration-orange-deep;
 }
