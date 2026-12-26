@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./Icon";
-import { Logo } from "./Logo";
 import { SectionStar } from "./SectionStar";
 
 type FieldProps = ComponentProps<"input"> & { label: string; hint?: string; error?: string };
@@ -33,7 +32,7 @@ export function Field({ label, hint, error, type, className = "", ...input }: Fi
         className={`field-line ${error ? "border-solid border-danger" : ""}`}
       />
       {note ? (
-        <p id={`${id}-note`} className={`mt-1.5 text-sm ${error ? "text-danger" : "text-neutral-600"}`}>
+        <p id={`${id}-note`} className={`mt-2 text-lg ${error ? "text-danger" : "text-neutral-600"}`}>
           {note}
         </p>
       ) : null}
@@ -65,10 +64,10 @@ export function useScrollTop() {
   }, []);
 }
 
-type ScreenProps = { title: string; text: string; image: string; logo?: boolean; aside?: ReactNode; children: ReactNode };
+type ScreenProps = { title: string; text: string; image: string; wide?: boolean; aside?: ReactNode; children: ReactNode };
 
 /** Écran du portail : le propos sur une photo à gauche, la saisie à droite sur fond blanc. */
-export function PortalScreen({ title, text, image, logo = false, aside, children }: ScreenProps) {
+export function PortalScreen({ title, text, image, wide = false, aside, children }: ScreenProps) {
   useScrollTop();
   return (
     <div className="grid flex-1 lg:grid-cols-2">
@@ -76,10 +75,9 @@ export function PortalScreen({ title, text, image, logo = false, aside, children
       <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
         <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[56%_0%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night from-25% via-night/85 via-60% to-night/45" />
-        <div className={`w-full px-5 ${logo ? "pt-44" : "pt-28"} pb-8 sm:px-6 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pt-20 lg:pb-28`}>
-          {logo ? <Logo inverted size="form" className="mb-6 lg:mb-8" /> : null}
-          <h1 className="h-section text-white">{title}</h1>
-          <p className="mt-3 max-w-[42ch] text-lg text-white/90">{text}</p>
+        <div className={`w-full px-5 pb-8 sm:px-6 lg:pt-20 ${wide ? "pt-36 lg:px-12 lg:pb-18" : "pt-28 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pb-28"}`}>
+          <h1 className={wide ? "text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl xl:text-6xl" : "h-section text-white"}>{title}</h1>
+          <p className={`text-white/90 ${wide ? "mt-4 text-lg leading-relaxed text-pretty xl:text-xl xl:leading-relaxed" : "mt-3 max-w-[42ch] text-lg"}`}>{text}</p>
           {aside ? <div className="mt-6 max-w-[46ch] text-white/90">{aside}</div> : null}
         </div>
       </div>

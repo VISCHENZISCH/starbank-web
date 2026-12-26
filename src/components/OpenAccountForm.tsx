@@ -5,10 +5,10 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { openingForm as t } from "@/content/espace-client";
 import { countries } from "@/content/site";
 import { errorMessage, portal, PortalError, type OpeningResult } from "@/lib/portal";
-import { BraidProgress } from "./BraidProgress";
 import { Flag } from "./Flag";
 import { Icon } from "./Icon";
 import { Field, FormError, PortalScreen } from "./PortalForm";
+import { StepProgress } from "./StepProgress";
 
 const empty = { pays: "", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
 type Values = typeof empty;
@@ -71,21 +71,15 @@ export function OpenAccountForm() {
 
   return (
     <PortalScreen
-      logo
+      wide
       image={t.image}
       title={t.title}
       text={t.text}
-      aside={
-        <p className="flex items-start gap-3">
-          <Icon name="alert" className="mt-0.5 size-6 shrink-0" />
-          {t.fiction}
-        </p>
-      }
     >
       <form onSubmit={onSubmit} className="grid gap-8">
         <div>
-          <BraidProgress value={step + 1} max={t.steps.length} />
-          <p className="mt-6 text-sm text-neutral-600">
+          <StepProgress value={step + 1} max={t.steps.length} />
+          <p className="mt-6 text-lg text-neutral-600">
             Étape {step + 1} sur {t.steps.length}
           </p>
           <h2 ref={heading} tabIndex={-1} className="h-sub mt-1 outline-none">
@@ -127,7 +121,7 @@ export function OpenAccountForm() {
               </select>
               <Icon name="chevron" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 rotate-90 text-navy" />
             </div>
-            <button type="submit" className="btn-accent min-h-13 w-full rounded-none">
+            <button type="submit" className="btn-accent mt-5 min-h-13 w-full rounded-none">
               {t.country.submit}
             </button>
             {countryError ? (
@@ -208,7 +202,7 @@ function newKey() {
 function Done({ result }: { result: OpeningResult }) {
   const demo = result.demonstration;
   return (
-    <PortalScreen logo image={t.image} title={t.done.title} text={t.done.text}>
+    <PortalScreen wide image={t.image} title={t.done.title} text={t.done.text}>
       <p className="text-sm text-neutral-600">Référence de la demande</p>
       <p className="amount mt-1 text-3xl text-navy">{result.reference}</p>
       <h2 className="mt-8 text-xl">La suite</h2>
