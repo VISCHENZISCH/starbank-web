@@ -35,6 +35,8 @@ export function Hero() {
 
   return (
     <>
+      {/* The negative margin is the header's height, its 1px border included, plus 1px against rounding when
+          the display is scaled: otherwise a white line shows above the photo. */}
       <section
         aria-roledescription="carrousel"
         aria-label="À la une"
@@ -42,7 +44,7 @@ export function Hero() {
         onMouseLeave={() => setHeld(false)}
         onFocus={() => setHeld(true)}
         onBlur={() => setHeld(false)}
-        className="on-dark relative isolate -mt-26 overflow-hidden bg-night text-white lg:-mt-31"
+        className="on-dark relative isolate -mt-[calc(6.5rem+2px)] overflow-hidden bg-night text-white lg:-mt-[calc(7.75rem+2px)]"
       >
         {slides.map((s, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
@@ -99,27 +101,12 @@ export function Hero() {
             })}
           </div>
 
-          <div className="flex items-center justify-center gap-4 pb-8">
-            <ul className="flex items-center">
-              {slides.map((s, i) => (
-                <li key={s.title}>
-                  <button
-                    type="button"
-                    onClick={() => setActive(i)}
-                    aria-label={`Afficher la diapositive ${i + 1}`}
-                    aria-current={i === active ? "true" : undefined}
-                    className="flex h-11 cursor-pointer items-center px-2"
-                  >
-                    <span className={`block h-1 transition-all duration-300 ${i === active ? "w-8 bg-orange" : "w-4 bg-white/55 hover:bg-white"}`} />
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="flex justify-center pb-8">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
+              className="flex size-11 motion-reduce:hidden cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
             >
               <Icon name={playing ? "pause" : "play"} className="size-4" />
             </button>
