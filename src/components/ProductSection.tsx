@@ -19,9 +19,11 @@ export function ProductSection({ section, tinted = false }: { section: Section; 
               <div className="contents sm:block">
                 <h3 className="text-xl font-semibold">{o.title}</h3>
                 <p className="col-span-2 mt-2 max-w-[52ch] text-neutral-700">{o.text}</p>
-                <Link href={o.cta.href} className="col-span-2 justify-self-start max-sm:mt-1 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-link sm:mt-5 sm:btn-secondary">
-                  {o.cta.label}
-                </Link>
+                {o.cta ? (
+                  <Link href={o.cta.href} className="col-span-2 justify-self-start max-sm:mt-1 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-link sm:mt-5 sm:btn-secondary">
+                    {o.cta.label}
+                  </Link>
+                ) : null}
               </div>
               <p className="col-start-2 row-start-1 max-w-[9.5rem] text-right leading-snug sm:max-w-none sm:leading-relaxed">
                 <span className="amount block text-xl text-navy sm:text-2xl">{o.price}</span>

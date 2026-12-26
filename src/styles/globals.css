@@ -52,7 +52,7 @@
   --shadow-lift: 0 1px 2px rgb(7 24 43 / 0.06), 0 12px 28px -16px rgb(7 24 43 / 0.28);
   --shadow-float: 0 1px 2px rgb(7 24 43 / 0.08), 0 10px 24px -14px rgb(7 24 43 / 0.3);
 
-  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-fade: fade 0.9s var(--default-transition-timing-function) backwards;
 
   --animate-menu: menu 0.35s var(--default-transition-timing-function) both;
 
@@ -62,14 +62,9 @@
       transform: translateY(-6px);
     }
   }
-  @keyframes rise {
+  @keyframes fade {
     from {
       opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
 }

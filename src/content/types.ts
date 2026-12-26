@@ -18,6 +18,8 @@ export type Offer = {
   cta: NavLink;
 };
 
+export type SimpleOffer = Omit<Offer, "cta"> & { cta?: NavLink };
+
 export type AccountComparison = {
   id: string;
   title: string;
@@ -67,7 +69,7 @@ export type PriceGroup = { id: string; title: string; rows: PriceRow[] };
 
 export type FaqItem = { question: string; answer: string };
 
-export type ProductSection = { id: string; title: string; text: string; offers: Offer[] };
+export type ProductSection = { id: string; title: string; text: string; offers: SimpleOffer[] };
 
 export type JobOffer = {
   slug: string;

@@ -30,7 +30,7 @@ export default function BanqueEnLignePage() {
         <div className="container-sb py-20 sm:py-24 lg:py-32">
           <SectionHeading id="carte-titre" title={cardManagement.title} text={cardManagement.text} />
           <div className="mt-10">
-            <CardControls card={cardManagement.card} settings={cardManagement.settings} note={cardManagement.note} />
+            <CardControls card={cardManagement.card} settings={cardManagement.settings} />
           </div>
         </div>
       </section>

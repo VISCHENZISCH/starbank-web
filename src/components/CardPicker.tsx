@@ -14,6 +14,9 @@ export function CardPicker({ cards, cta, title, text }: Props) {
   const touchX = useRef<number | null>(null);
   const current = cards[active];
 
+  const layer = (i: number) =>
+    `col-start-1 row-start-1 transition-[opacity,visibility] ease-in-out ${i === active ? "z-10 duration-900" : "invisible opacity-0 delay-900 duration-300"}`;
+
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <div
@@ -31,11 +34,19 @@ export function CardPicker({ cards, cta, title, text }: Props) {
         }}
         className="relative mx-auto w-full max-w-[36rem] touch-pan-y pt-[19%] max-sm:-mx-3 max-sm:w-auto max-sm:max-w-none"
       >
-        <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-0 right-0 w-[96%] sm:w-[92%] animate-rise">
-          <CardBack card={current} />
+        <div aria-hidden="true" className="absolute top-0 right-0 isolate grid w-[96%] sm:w-[92%]">
+          {cards.map((c, i) => (
+            <div key={c.id} className={layer(i)}>
+              <CardBack card={c} />
+            </div>
+          ))}
         </div>
-        <div key={current.id} className="relative w-[96%] sm:w-[92%] animate-rise">
-          <CardArt card={current} />
+        <div className="relative isolate grid w-[96%] sm:w-[92%]">
+          {cards.map((c, i) => (
+            <div key={c.id} aria-hidden={i !== active} className={layer(i)}>
+              <CardArt card={c} />
+            </div>
+          ))}
         </div>
       </div>
 
@@ -49,10 +60,10 @@ export function CardPicker({ cards, cta, title, text }: Props) {
               {cards.map((c, i) => (
                 <label
                   key={c.id}
-                  className="flex min-h-12 shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap max-sm:border-b-2 max-sm:border-line max-sm:text-[1.06rem] max-sm:has-checked:border-orange text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
+                  className="flex min-h-12 shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap max-sm:border-b-2 max-sm:border-line max-sm:text-[1.06rem] max-sm:has-checked:border-orange text-neutral-600 transition-colors duration-700 hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
                 >
                   <input type="radio" name="carte" aria-label={c.name} className="peer sr-only" checked={i === active} onChange={() => setActive(i)} />
-                  <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors peer-checked:border-solid peer-checked:border-orange max-sm:hidden">{c.name}</span>
+                  <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors duration-700 peer-checked:border-solid peer-checked:border-orange max-sm:hidden">{c.name}</span>
                   <span aria-hidden="true" className="sm:hidden">
                     {shortName(c.name)}
                   </span>
@@ -62,7 +73,9 @@ export function CardPicker({ cards, cta, title, text }: Props) {
           </fieldset>
         ) : null}
         <p aria-live="polite" className="mt-6 text-lg text-ink">
-          {current.pitch}
+          <span key={current.id} className="block animate-fade">
+            {current.pitch}
+          </span>
         </p>
         <dl className="mt-6 grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
@@ -74,7 +87,9 @@ export function CardPicker({ cards, cta, title, text }: Props) {
               <dt className="text-neutral-600 sm:text-sm">
                 {label}, {unit}
               </dt>
-              <dd className="amount text-lg text-navy">{value}</dd>
+              <dd key={current.id} className="amount animate-fade text-lg text-navy">
+                {value}
+              </dd>
             </div>
           ))}
         </dl>

@@ -27,7 +27,6 @@ export const cardManagement = {
   title: "Gérer votre carte",
   text: "Bloquez, débloquez et réglez votre carte depuis l'application, sans passer en agence.",
   card: bankCards[0],
-  note: "Démonstration : essayez les réglages, rien n'est enregistré.",
   settings: [
     { id: "bloquer", label: "Bloquer temporairement", detail: "Carte égarée ? Bloquez-la, puis débloquez-la si vous la retrouvez.", on: false },
     { id: "sans-contact", label: "Paiement sans contact", detail: "Payez en approchant la carte du terminal.", on: true },

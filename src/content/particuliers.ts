@@ -1,4 +1,4 @@
-import type { AccountComparison, BankCard, NavLink, Offer, ProductSection } from "./types";
+import type { AccountComparison, BankCard, NavLink, Offer, ProductSection, SimpleOffer } from "./types";
 
 const open: NavLink = { label: "Ouvrir ce compte", href: "/ouvrir-un-compte" };
 const advisor: NavLink = { label: "Prendre rendez-vous", href: "/contact" };
@@ -23,14 +23,13 @@ export const epargneHorizon: Offer = {
   cta: { label: "Ouvrir une épargne", href: "/ouvrir-un-compte" },
 };
 
-export const creditHabitat: Offer = {
+export const creditHabitat: SimpleOffer = {
   id: "credit-habitat",
   icon: "home",
   title: "Crédit Habitat",
   text: "Achat, construction ou rénovation de votre logement.",
   price: "20 ans",
   priceNote: "de durée maximale",
-  cta: { label: "Demander une simulation", href: "/contact" },
 };
 
 export const particuliersHero = {
@@ -120,7 +119,6 @@ export const particuliersSections: ProductSection[] = [
         text: "Équipement, véhicule, études : un prêt personnel de 200 000 à 10 000 000 FCFA.",
         price: "60 mois",
         priceNote: "de durée maximale",
-        cta: { label: "Demander une simulation", href: "/contact" },
       },
       {
         id: "credit-scolaire",
