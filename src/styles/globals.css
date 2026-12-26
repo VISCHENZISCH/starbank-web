@@ -280,16 +280,3 @@
     translate: none;
   }
 }
-
-/* Embossed card print: a lit upper edge and a shadowed lower edge, like raised characters. */
-@utility card-emboss-light {
-  text-shadow: 0 -0.5px 0 rgb(255 255 255 / 0.9), 0 0.8px 0.6px rgb(7 24 43 / 0.35);
-}
-@utility card-emboss-dark {
-  color: #e9edf3;
-  text-shadow: 0 -0.5px 0 rgb(255 255 255 / 0.35), 0 1px 1px rgb(0 0 0 / 0.6);
-}
-@utility card-emboss-orange {
-  color: #ffc3a3;
-  text-shadow: 0 -0.5px 0 rgb(255 232 220 / 0.55), 0 1px 1px rgb(0 0 0 / 0.65);
-}

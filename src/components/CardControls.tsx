@@ -18,8 +18,8 @@ export function CardControls({ card, settings, note }: Props) {
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div className="relative mx-auto w-full max-w-[17rem] py-[8%] sm:max-w-md">
-        <div className={`-rotate-[5deg] transition duration-500 ${blocked ? "grayscale-[85%] saturate-50" : ""}`}>
+      <div className="relative mx-auto w-full max-w-[22rem] py-[3%] sm:max-w-md sm:py-[8%]">
+        <div className={`-rotate-3 transition sm:-rotate-[5deg] duration-500 ${blocked ? "grayscale-[85%] saturate-50" : ""}`}>
           <CardArt card={card} />
         </div>
         <span
