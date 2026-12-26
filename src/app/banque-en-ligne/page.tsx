@@ -25,8 +25,9 @@ export default function BanqueEnLignePage() {
         </div>
       </section>
 
-      <section id={cardManagement.id} aria-labelledby="carte-titre" className="bg-tint">
-        <div className="container-sb py-12 sm:py-16 lg:py-20">
+      <section id={cardManagement.id} aria-labelledby="carte-titre" className="relative isolate overflow-hidden bg-tint">
+        <SectionWaves />
+        <div className="container-sb py-20 sm:py-24 lg:py-32">
           <SectionHeading id="carte-titre" title={cardManagement.title} text={cardManagement.text} />
           <div className="mt-10">
             <CardControls card={cardManagement.card} settings={cardManagement.settings} note={cardManagement.note} />

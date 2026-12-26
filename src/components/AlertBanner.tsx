@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fraudAlert } from "@/content/home";
 import { Icon } from "./Icon";
+import { SectionWaves } from "./Wave";
 
 const crisp = { vectorEffect: "non-scaling-stroke" } as const;
 
@@ -58,7 +59,8 @@ function ScamMessage() {
 
 export function AlertBanner() {
   return (
-    <section aria-labelledby="fraude-titre" className="relative isolate overflow-hidden bg-tint py-12 sm:py-16 lg:py-24">
+    <section aria-labelledby="fraude-titre" className="relative isolate overflow-hidden bg-tint py-20 sm:py-24 lg:py-32">
+      <SectionWaves />
       <div className="container-sb grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <ScamMessage />
