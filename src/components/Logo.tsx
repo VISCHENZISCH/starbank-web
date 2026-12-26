@@ -25,7 +25,7 @@ type MarkTone = keyof typeof markTones;
 const inkFill = (inverted: boolean) => (inverted ? "fill-[#f5f5f5]" : "fill-navy");
 
 /** Star and orbit, drawn in a 40 x 40 box. Masks cut the gaps, so the mark sits on any background. */
-export function MarkShapes({ tone }: { tone: MarkTone }) {
+function MarkShapes({ tone }: { tone: MarkTone }) {
   const t = markTones[tone];
   const id = useId();
   const box = { maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 40, height: 40 } as const;

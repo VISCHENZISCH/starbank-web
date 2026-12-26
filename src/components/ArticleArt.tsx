@@ -1,11 +1,10 @@
-import { useId, type ReactNode } from "react";
+import { useId } from "react";
 import type { Article } from "@/content/types";
-import { MarkShapes, NameShapes } from "./Logo";
+import { NameShapes } from "./Logo";
 
 /*
- * One drawn scene per kind of news, about what the article says. Shared language: a studio backdrop, light
- * from the top left, soft ground shadows made of gradients (no filter), the brand colours. What matters stays
- * inside x 80-320, because thumbnails crop the sides (square on phones, 4:3, 16:9).
+ * Image of a news item: a supplied visual when there is one, otherwise a drawn scene (light from the top left,
+ * soft shadows made of gradients, brand colours).
  */
 type Ids = (name: string) => string;
 type SceneProps = { id: Ids };
@@ -42,177 +41,6 @@ function Name({ x, y, width, inverted = false }: { x: number; y: number; width: 
     <g transform={`translate(${x} ${y}) scale(${width / 126}) translate(-46 -8.55)`}>
       <NameShapes inverted={inverted} />
     </g>
-  );
-}
-
-/** Pack Pro Étoile: the payment terminal of the pack, and the Pro card held over it. */
-function OfferScene({ id }: SceneProps) {
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-  return (
-    <>
-      <defs>
-        <Gradient id={id("bg")} stops={["#1d4a7d", "#0d2a4b", "#07182b"]} angle="diagonal" />
-        <Gradient id={id("body")} stops={["#4a525e", "#262c35", "#14181e"]} angle="diagonal" />
-        <Gradient id={id("screen")} stops={["#ffffff", "#e6edf5"]} />
-        <Gradient id={id("key")} stops={["#fafbfc", "#cfd6de"]} />
-        <Gradient id={id("card")} stops={["#3a76b8", "#1a4a80", "#0d2b50"]} angle="diagonal" />
-        <Gradient id={id("chip")} stops={["#ffffff", "#aeb8c4", "#e9edf2"]} angle="diagonal" />
-        <Gradient id={id("paper")} stops={["#d9dfe6", "#ffffff"]} />
-        <radialGradient id={id("light")} cx="0.42" cy="0.35" r="0.6">
-          <stop offset="0" stopColor="#7fb0e6" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#7fb0e6" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="400" height="250" fill={`url(#${id("bg")})`} />
-      <rect width="400" height="250" fill={`url(#${id("light")})`} />
-      <Shadow id={id("s1")} cx={176} cy={229} rx={104} ry={15} opacity={0.75} />
-
-      <g transform="rotate(-6 160 130)">
-        {/* Receipt */}
-        <path d="M128 40V14l5 3 5-3 5 3 5-3 5 3 5-3 5 3 5-3 5 3 5-3 4 3V40Z" fill={`url(#${id("paper")})`} />
-        <path d="M137 25h26M137 31h38" stroke="#8fa0b3" strokeWidth="2" strokeLinecap="round" />
-        {/* Terminal */}
-        <rect x="103" y="34" width="104" height="194" rx="17" fill="#0b0e12" />
-        <rect x="103" y="32" width="104" height="193" rx="17" fill={`url(#${id("body")})`} />
-        <rect x="124" y="38" width="62" height="4" rx="2" fill="#07090c" />
-        <rect x="112" y="49" width="86" height="64" rx="7" fill="#07090c" />
-        <rect x="115" y="52" width="80" height="58" rx="5" fill={`url(#${id("screen")})`} />
-        <g transform="translate(155 69)">
-          <circle r="9.5" fill="#067647" />
-          <path d="M-4.3 0.3-1.2 3.4 4.6-3" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        <text x="155" y="92" textAnchor="middle" fontSize="8.5" fontWeight="500" fill="#35455a" style={font}>
-          Paiement accepté
-        </text>
-        <text x="155" y="104" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0b2038" style={font}>
-          25 000 FCFA
-        </text>
-        {keys.map((k, i) => {
-          const x = 115 + (i % 3) * 28;
-          const y = 122 + Math.floor(i / 3) * 21;
-          return (
-            <g key={k}>
-              <rect x={x} y={y + 1.5} width="24" height="16" rx="4.5" fill="#07090c" />
-              <rect x={x} y={y} width="24" height="16" rx="4.5" fill={`url(#${id("key")})`} />
-              <text x={x + 12} y={y + 11.8} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#13253b" style={font}>
-                {k}
-              </text>
-            </g>
-          );
-        })}
-        {["#d92d20", "#f0b429", "#12a150"].map((c, i) => (
-          <g key={c}>
-            <rect x={115 + i * 28} y="186.5" width="24" height="16" rx="4.5" fill="#07090c" />
-            <rect x={115 + i * 28} y="185" width="24" height="16" rx="4.5" fill={c} />
-          </g>
-        ))}
-        <Name x={134} y={209} width={42} inverted />
-      </g>
-
-      {/* Contactless waves, coming off the card */}
-      <path d="M7.8 -7.8A11 11 0 0 1 7.8 7.8M14.1 -14.1A20 20 0 0 1 14.1 14.1M20.5 -20.5A29 29 0 0 1 20.5 20.5" transform="translate(268 82) rotate(-79)" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />
-
-      {/* Pro card */}
-      <g transform="translate(206 82) rotate(11)">
-        <rect x="5" y="11" width="136" height="86" rx="6" fill="#04101f" fillOpacity="0.22" />
-        <rect x="3" y="6" width="136" height="86" rx="6" fill="#04101f" fillOpacity="0.28" />
-        <rect width="136" height="86" rx="6" fill={`url(#${id("card")})`} />
-        <path d="M6 0H136V20C96 26 40 50 0 60V6A6 6 0 0 1 6 0Z" fill="#fff" fillOpacity="0.09" />
-        <Name x={10} y={10} width={46} inverted />
-        <text x="126" y="17" textAnchor="end" fontSize="7.5" fontWeight="600" fill="#d5e0ee" style={font}>
-          Pro
-        </text>
-        <rect x="10" y="28" width="22" height="17" rx="3" fill={`url(#${id("chip")})`} />
-        <path d="M10 33.5h7M10 39.5h7M25 33.5h7M25 39.5h7M17 28v17M25 28v17" stroke="#56616f" strokeWidth="0.8" fill="none" />
-        <text x="10" y="60" fontSize="10.6" fontWeight="600" letterSpacing="0.6" fill="#fff" style={font}>
-          4821 0000 0000 2026
-        </text>
-        <text x="10" y="76" fontSize="6.8" fontWeight="600" letterSpacing="0.4" fill="#fff" style={font}>
-          VOTRE NOM
-        </text>
-        <g transform="translate(104 60) scale(0.6)">
-          <MarkShapes tone="dark" />
-        </g>
-      </g>
-    </>
-  );
-}
-
-/** Fake SMS: a phone lock screen, the fraudulent message on it, and the warning. */
-function FraudScene({ id }: SceneProps) {
-  return (
-    <>
-      <defs>
-        <Gradient id={id("bg")} stops={["#fdf1ec", "#f6d9cd", "#eebfad"]} angle="diagonal" />
-        <Gradient id={id("frame")} stops={["#6b7480", "#1b2027", "#3b434e"]} angle="right" />
-        <Gradient id={id("wall")} stops={["#24588f", "#0f2f55", "#07182b"]} />
-        <Gradient id={id("red")} stops={["#e5483a", "#b42318"]} />
-      </defs>
-      <rect width="400" height="250" fill={`url(#${id("bg")})`} />
-      <circle cx="200" cy="140" r="118" fill="#fff" fillOpacity="0.35" />
-      <Shadow id={id("s1")} cx={206} cy={246} rx={110} ry={14} opacity={0.4} />
-
-      {/* Phone, cut by the lower edge */}
-      <rect x="137" y="17" width="126" height="262" rx="24" fill={`url(#${id("frame")})`} />
-      <rect x="140" y="20" width="120" height="256" rx="21" fill="#05070a" />
-      <rect x="144" y="24" width="112" height="248" rx="17.5" fill={`url(#${id("wall")})`} />
-      <path d="M144 150C176 118 218 176 256 132V272H144Z" fill="#fff" fillOpacity="0.05" />
-      <rect x="184" y="30" width="32" height="9" rx="4.5" fill="#05070a" />
-      <text x="200" y="66" textAnchor="middle" fontSize="25" fontWeight="500" fill="#fff" style={font}>
-        09:41
-      </text>
-      <text x="200" y="79" textAnchor="middle" fontSize="8.5" fontWeight="500" fill="#fff" fillOpacity="0.85" style={font}>
-        jeudi 5 novembre
-      </text>
-      <rect x="153" y="180" width="94" height="30" rx="8" fill="#fff" fillOpacity="0.16" />
-      <circle cx="166" cy="195" r="7" fill="#fff" fillOpacity="0.35" />
-      <path d="M179 191h48M179 199h34" stroke="#fff" strokeOpacity="0.4" strokeWidth="3.4" strokeLinecap="round" />
-      <rect x="176" y="240" width="48" height="3" rx="1.5" fill="#fff" fillOpacity="0.7" />
-
-      {/* The message, in front of the phone */}
-      <rect x="103" y="98" width="200" height="76" rx="12" fill="#04101f" fillOpacity="0.1" />
-      <rect x="101" y="95" width="200" height="76" rx="12" fill="#04101f" fillOpacity="0.14" />
-      <rect x="100" y="91" width="200" height="76" rx="12" fill="#fff" />
-      <circle cx="117" cy="108" r="9" fill="#66768a" />
-      <text x="117" y="112" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#fff" style={font}>
-        ?
-      </text>
-      <text x="132" y="112" fontSize="10.5" fontWeight="700" fill="#13253b" style={font}>
-        Numéro inconnu
-      </text>
-      <text x="110" y="133" fontSize="11" fontWeight="500" fill="#35455a" style={font}>
-        Votre compte est bloqué.
-        <tspan x="110" dy="13.5">
-          Débloquez-le ici :
-        </tspan>
-      </text>
-      <text x="110" y="160" fontSize="11" fontWeight="600" fill="#b42318" textDecoration="underline" style={font}>
-        starbank-verif.example
-      </text>
-
-      {/* Warning */}
-      <circle cx="291" cy="94" r="25" fill="#04101f" fillOpacity="0.14" />
-      <circle cx="290" cy="91" r="24" fill="#fff" />
-      <circle cx="290" cy="91" r="20.5" fill={`url(#${id("red")})`} />
-      <rect x="287.4" y="79" width="5.2" height="15" rx="2.6" fill="#fff" />
-      <circle cx="290" cy="100.5" r="3.1" fill="#fff" />
-    </>
-  );
-}
-
-/** New agency: the front of the branch, cut out, on a plain sky and pavement. */
-function AgencyScene({ id }: SceneProps) {
-  return (
-    <>
-      <defs>
-        <Gradient id={id("sky")} stops={["#86b7e0", "#c6def1", "#f6ece2"]} />
-        <Gradient id={id("ground")} stops={["#c9c3ba", "#e4dfd7"]} />
-      </defs>
-      <rect width="400" height="250" fill={`url(#${id("sky")})`} />
-      <rect y="196" width="400" height="54" fill={`url(#${id("ground")})`} />
-      <Shadow id={id("s1")} cx={200} cy={212} rx={186} ry={13} opacity={0.75} />
-      <image href="/images/agence-bohicon.webp" x="34" y="36" width="332" height="176" />
-    </>
   );
 }
 
@@ -274,19 +102,24 @@ function MaintenanceScene({ id }: SceneProps) {
   );
 }
 
-const scenes: Record<Article["category"], (props: SceneProps) => ReactNode> = {
-  "Alerte fraude": FraudScene,
-  Agence: AgencyScene,
-  Offre: OfferScene,
-  Maintenance: MaintenanceScene,
+/** Supplied visuals, 3:2 (1536 x 1024). Maintenance has none: its scene is drawn above. */
+const photos: Partial<Record<Article["category"], string>> = {
+  Offre: "/images/pack-pro-etoile.webp",
+  "Alerte fraude": "/images/alerte-faux-sms.webp",
+  Agence: "/images/agence-bohicon.webp",
 };
 
+/** Decorative image of a news item, cropped to fill its box. */
 export function ArticleArt({ category, className = "" }: { category: Article["category"]; className?: string }) {
-  const Scene = scenes[category];
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const photo = photos[category];
+  if (photo) {
+    // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+    return <img src={photo} alt="" width={1536} height={1024} loading="lazy" className={`object-cover ${className}`} />;
+  }
   return (
     <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shapeRendering="geometricPrecision" textRendering="geometricPrecision" className={className}>
-      <Scene id={(n) => `${uid}-${n}`} />
+      <MaintenanceScene id={(n) => `${uid}-${n}`} />
     </svg>
   );
 }
