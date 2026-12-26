@@ -11,8 +11,7 @@ export function Wave({ className = "" }: { className?: string }) {
 }
 
 /**
- * Wavy top and bottom edges for a grey section standing between white ones; kept for sections without any
- * picture. The section must be `relative isolate overflow-hidden`. When it is the last of the page, only the
+ * Wavy top and bottom edges for a grey section standing between white ones. The section must be `relative isolate overflow-hidden`. When it is the last of the page, only the
  * top edge shows: the footer brings its own wave.
  */
 export function SectionWaves() {
