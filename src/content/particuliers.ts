@@ -46,7 +46,6 @@ export const particuliersHero = {
   ] satisfies NavLink[],
 };
 
-/** Fees and options: same figures as the price list (content/tarifs.ts). */
 export const accountComparison: AccountComparison = {
   id: "comptes",
   title: "Comptes courants",

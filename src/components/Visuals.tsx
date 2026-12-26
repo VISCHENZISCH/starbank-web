@@ -3,19 +3,10 @@ import { site } from "@/content/site";
 import type { BankCard } from "@/content/types";
 import { STAR, StarMark, Wordmark } from "./Logo";
 
-/*
- * Bank cards drawn to ISO ID-1 proportions: 85.6 x 53.98 mm, viewBox 856 x 540, so 10 units = 1 mm.
- * Everything is vector, text included, and scales with the card. Rules that keep it readable on a phone
- * (card about 320px wide, 1 unit = 0.37px): opaque satin plastic, no glass or reflection over the text,
- * relief is one hard offset (no blur), and no useful text is smaller than 24 units.
- * Cards are always shown straight: a tilted edge turns into steps on ordinary (1x) screens.
- */
 type Tone = {
   base: [string, string, string];
-  /** Tone-on-tone print: one big star. */
   print: string;
   printOpacity: number;
-  /** Raised characters: face and shaded edge. */
   face: string;
   shade: string;
   sub: string;
@@ -67,7 +58,6 @@ const cardTone: Record<BankCard["tone"], Tone> = {
   },
 };
 
-/** Contactless mark: four arcs of the same circle family, opening to the right. */
 const CONTACTLESS = [16, 32, 48, 64]
   .map((r) => {
     const x = (r * Math.cos(Math.PI / 4)).toFixed(1);
@@ -85,11 +75,6 @@ function useIds(): Ids {
   return (n) => `${uid}-${n}`;
 }
 
-/**
- * The card itself, shared by both faces. Its outline is painted once, by the box: one rounded shape with its
- * gradient and a light shadow. Nothing else is drawn along the edge (the print stays inside it), because
- * several layers ending on the same edge add up and make it jagged.
- */
 function Plastic({ tone: t, className, children, overlay }: { tone: Tone; className: string; children: ReactNode; overlay?: ReactNode }) {
   return (
     <div
@@ -108,7 +93,6 @@ function Plastic({ tone: t, className, children, overlay }: { tone: Tone; classN
   );
 }
 
-/** Raised characters: a shaded edge below, then the face. Hard edges, so it stays sharp. */
 function Embossed({ x, y, size, spacing = 0, tone: t, children }: { x: number; y: number; size: number; spacing?: number; tone: Tone; children: string }) {
   const text = { x, fontSize: size, fontWeight: 600, letterSpacing: spacing, style: fontBody } as const;
   const d = Math.max(1.2, size / 32);
@@ -124,7 +108,6 @@ function Embossed({ x, y, size, spacing = 0, tone: t, children }: { x: number; y
   );
 }
 
-/** EMV contact plate: eight contacts around a centre pad, separated by engraved lines. */
 function Chip({ tone: t, id }: { tone: Tone; id: Ids }) {
   const grooves = "M0 34H40M0 70H40M96 34H136M96 70H136M40 0V104M96 0V104M68 0V22M68 82V104";
   return (
@@ -190,7 +173,6 @@ export function CardArt({ card, className = "" }: { card: Pick<BankCard, "name" 
   );
 }
 
-/** Back of the same card: magnetic stripe, signature panel with the security code, hologram, who to call. */
 export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name" | "tone">; className?: string }) {
   const t = cardTone[card.tone];
   const id = useIds();
@@ -214,10 +196,8 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
           <path d="M0 4h16M0 12h16" stroke="#ff6a1f" strokeOpacity="0.3" strokeWidth="2" />
         </pattern>
       </defs>
-      {/* Magnetic stripe: 12.7 mm, 5 mm from the top edge. */}
       <rect y="50" width="856" height="118" fill={`url(#${id("stripe")})`} />
 
-      {/* Signature panel, then the security code on its own white box. */}
       <rect x="64" y="204" width="500" height="80" rx="5" fill={`url(#${id("sign")})`} stroke="#0b2038" strokeOpacity="0.18" strokeWidth="1.5" />
       <rect x="576" y="204" width="116" height="80" rx="5" fill="#ffffff" stroke="#0b2038" strokeOpacity="0.3" strokeWidth="1.5" />
       <text x="634" y="260" textAnchor="middle" fontSize="44" fontWeight="600" letterSpacing="2" fill="#0b2038" style={fontBody}>
@@ -231,7 +211,6 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
         </tspan>
       </text>
 
-      {/* Hologram. */}
       <g transform="translate(676 322)">
         <rect width="116" height="88" rx="10" fill={`url(#${id("holo")})`} />
         <path d={STAR} transform="translate(18 1) scale(2)" fill="#fff" fillOpacity="0.75" />
@@ -244,10 +223,6 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
   );
 }
 
-/**
- * The three cards stacked in a cascade, front faces only: home page and Tarifs. Each card takes most of the
- * box and steps down and right, so every logo stays visible and nothing leaves the box.
- */
 export function CardFan({ cards, className = "" }: { cards: Pick<BankCard, "id" | "name" | "tone">[]; className?: string }) {
   return (
     <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.83] w-full max-w-[34rem] ${className}`}>

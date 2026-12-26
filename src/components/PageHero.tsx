@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import type { NavLink } from "@/content/types";
 import { SectionStar } from "./SectionStar";
 
-/** `image`: optional banner photo (landscape ~2400×900, subject on the right; the left side darkens for the text). */
 type Props = { eyebrow: string; title: string; text: string; image?: string; links?: NavLink[]; children?: ReactNode };
 
 export function PageHero({ eyebrow, title, text, image, links, children }: Props) {
@@ -11,7 +10,6 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
     <section aria-labelledby="page-titre" className="on-dark relative isolate overflow-hidden bg-night text-white">
       {image ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
           <img src={image} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover object-[70%_35%]" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/70 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/70 lg:via-60% lg:to-night/10" />
         </>
@@ -34,7 +32,6 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
                     href={l.href}
                     className="group inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-white transition-colors hover:text-orange"
                   >
-                    {/* Thin dashed underline, orange on hover: a link, not a button. */}
                     <span className="border-b border-dashed border-white/55 pb-0.5 transition-colors group-hover:border-orange">{l.label}</span>
                   </Link>
                 </li>

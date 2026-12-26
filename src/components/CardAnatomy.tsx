@@ -4,11 +4,6 @@ import { CardArt, CardBack } from "./Visuals";
 type Item = { title: string; text: string };
 type Props = { card: Pick<BankCard, "name" | "tone">; items: Item[] };
 
-/*
- * Marker positions in % of the card, on the CardArt / CardBack ISO grid (856 x 540):
- * after the number and the expiry date on the front, beside the security code box on the back,
- * so a marker never covers what it points at.
- */
 const front = [
   { left: "94.5%", top: "63%" },
   { left: "41%", top: "76.5%" },
@@ -26,7 +21,6 @@ function Marker({ n, at }: { n: number; at: { left: string; top: string } }) {
   );
 }
 
-/** Front and back of a card with numbered markers on the details never to share, beside their explanation. */
 export function CardAnatomy({ card, items }: Props) {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">

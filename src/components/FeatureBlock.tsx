@@ -8,32 +8,20 @@ export type Feature = {
   eyebrow: string;
   title: string;
   text: string;
-  /** One key figure, e.g. "1 500 FCFA" + "par mois, tout compris". */
   figure?: { value: string; label: string };
-  /** Short checklist under the text. */
   points?: string[];
-  /** Small print under the button. */
   note?: string;
   cta?: NavLink;
-  /** Decorative photo, landscape ~1400×1000. Not needed when the block is given a `visual`. */
   image?: string;
 };
 
-/**
- * Large photo with a white panel overlapping it (side alternates with `reverse`).
- * Below lg the blocks run edge to edge on one night background: each photo fades in from the night
- * above and back into it under the text, so the page reads as one flow of sections, not a pile of cards.
- * Every block on a page shares this one layout, so the page reads as a calm, even sequence.
- */
 export function FeatureBlock({ feature: f, reverse = false, visual }: { feature: Feature; reverse?: boolean; visual?: ReactNode }) {
   if (visual) return <VisualBlock feature={f} reverse={reverse} visual={visual} />;
   return (
     <section id={f.id} aria-labelledby={`${f.id}-titre`} className="mx-auto w-full lg:max-w-7xl lg:px-8 lg:py-6">
       <div className="grid grid-cols-[minmax(0,1fr)] items-center lg:grid-cols-12">
         <div className={`relative col-start-1 row-start-1 self-stretch overflow-hidden lg:col-span-8 lg:self-auto ${reverse ? "lg:col-start-5" : "lg:col-start-1"}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
           <img src={f.image} alt="" loading="lazy" className="size-full object-cover lg:aspect-[16/10] lg:h-auto" />
-          {/* Mobile: the photo rises out of the night above it, so one section flows into the next. */}
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-night to-transparent lg:hidden" />
         </div>
         <div
@@ -79,10 +67,6 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
   );
 }
 
-/**
- * Same block with a drawn visual (the cards) on a night stage in place of the photo. Below lg the
- * stage and the text stack instead of overlapping, so the drawing is never hidden by the text.
- */
 function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; reverse: boolean; visual: ReactNode }) {
   return (
     <section id={f.id} aria-labelledby={`${f.id}-titre`} className="mx-auto w-full lg:max-w-7xl lg:px-8 lg:py-6">

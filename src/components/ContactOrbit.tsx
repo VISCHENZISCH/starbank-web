@@ -1,8 +1,8 @@
 import { contactSection } from "@/content/contact";
 import { ContactRing, SmartLink } from "./ContactRing";
+import { EmailText } from "./EmailText";
 import { Icon } from "./Icon";
 
-/** First section of the Contact page (it carries the page h1): actions around a photo, then the details. */
 export function ContactOrbit() {
   const c = contactSection;
   return (
@@ -18,29 +18,20 @@ export function ContactOrbit() {
 
         <ContactRing className="mt-14 justify-center" />
 
-        {/* Details: small label, large value, arrow. */}
         <dl className="mx-auto mt-12 max-w-5xl border-t border-white/15 sm:mt-20">
           {c.details.map((d) => {
             const href = "href" in d ? d.href : undefined;
             const value = (
               <>
                 <span className="amount block text-2xl leading-tight text-white sm:text-4xl">
-                  {/* An e-mail wraps before the @ on narrow screens, not in the middle of a word. */}
-                  {d.value.includes("@") ? (
-                    <>
-                      {d.value.split("@")[0]}
-                      <wbr />@{d.value.split("@")[1]}
-                    </>
-                  ) : (
-                    d.value
-                  )}
+                  {d.value.includes("@") ? <EmailText email={d.value} /> : d.value}
                 </span>
                 {"note" in d ? <span className="mt-1 block text-sm text-mist">{d.note}</span> : null}
               </>
             );
             return (
               <div key={d.label} className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center sm:gap-6 sm:py-6">
-                <dt className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">{d.label}</dt>
+                <dt className="field-label text-mist">{d.label}</dt>
                 <dd className="min-w-0">
                   {href ? (
                     <SmartLink href={href} className="group flex min-h-11 items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-orange">

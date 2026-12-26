@@ -4,12 +4,10 @@ import type { FaqItem } from "./types";
 
 const head = agencies.find((a) => a.slug === "cotonou")!;
 
-/** Used for the page description (metadata): the page itself opens on contactSection. */
 export const contactHero = {
   text: `Notre service client vous répond au ${site.phone} et à ${site.email}. ${site.hours}.`,
 };
 
-/** "Contactez-nous" block: actions around a round photo, then the details in large rows. */
 export const contactSection = {
   title: "Contactez-nous",
   text: "Une question sur un compte, une carte ou un crédit ? Choisissez le moyen qui vous convient, un conseiller vous répond.",

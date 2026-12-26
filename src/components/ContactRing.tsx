@@ -3,17 +3,13 @@ import type { ReactNode } from "react";
 import { contactSection } from "@/content/contact";
 import { Icon } from "./Icon";
 
-// Actions sit on the ring around the photo, on its right half, from -64° to +64°.
 const angles = [-64, -32, 0, 32, 64];
 
-// The ring layout shows from sm (below, see the quick-action row). The ring takes the width of its column,
-// minus 8.5rem kept on the right for the labels, up to a maximum: nothing can spill over the next column.
 const sizes = {
   md: "w-[min(100cqw-8.5rem,27rem)]",
   lg: "w-[min(100cqw-8.5rem,32rem)]",
 };
 
-/** Internal routes go through next/link, tel:, mailto: and #anchors stay plain links. */
 export function SmartLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return href.startsWith("/") ? (
     <Link href={href} className={className}>
@@ -26,13 +22,10 @@ export function SmartLink({ href, className, children }: { href: string; classNa
   );
 }
 
-/** Round photo in a thin ring, with the contact actions placed on the ring (labels on the right). For dark surfaces. */
 export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: { size?: keyof typeof sizes; faqHref?: string; className?: string }) {
   return (
     <>
-      {/* Mobile: the photo full width, then the actions as quick actions (one row of five, 3 + 2 when narrow). */}
       <div className={`sm:hidden ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
         <img src={contactSection.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
         <ul aria-label="Nous joindre" className="flex flex-wrap justify-center border-b border-white/15 min-[380px]:grid min-[380px]:grid-cols-5">
           {contactSection.actions.map((a) => (
@@ -52,8 +45,6 @@ export function ContactRing({ size = "lg", faqHref = "#faq", className = "" }: {
       <div className="@container hidden sm:block">
         <div className={`flex ${className}`}>
           <div className={`relative mr-[8.5rem] aspect-square shrink-0 rounded-full ring-1 ring-white/25 ${sizes[size]}`}>
-            {/* The photo stops 2.75rem inside the ring: half a button (2rem) plus a light gap. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
             <img src={contactSection.image} alt="" loading="lazy" className="absolute inset-11 size-[calc(100%-5.5rem)] rounded-full object-cover shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]" />
             <ul aria-label="Nous joindre">
               {contactSection.actions.map((a, i) => {

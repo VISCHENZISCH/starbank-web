@@ -7,7 +7,6 @@ export const aboutHero = {
   text: "StarBank n'existe pas. Cette plateforme a été conçue pour le laboratoire Star Lab afin de simuler l'architecture du système d'information d'une banque.",
 };
 
-/** The Star Lab project: what this platform is and what it is not. */
 export const project = {
   id: "projet",
   title: "Le projet",

@@ -5,7 +5,6 @@ export type NavLink = { label: string; href: string };
 export type MenuLink = NavLink & { icon: IconName; description?: string };
 
 export type MainNavItem = NavLink & {
-  /** promo.image: decorative photo of the mega-menu (public/…, portrait, ~800×900). */
   menu?: { links: MenuLink[]; promo: { title: string; text: string; cta: NavLink; image?: string } };
 };
 
@@ -19,7 +18,6 @@ export type Offer = {
   cta: NavLink;
 };
 
-/** `values` of each account follow the order of `rows`. The first account is the highlighted one. */
 export type AccountComparison = {
   id: string;
   title: string;
@@ -40,7 +38,6 @@ export type BankCard = {
 
 export type Agency = {
   slug: string;
-  /** Department of the map (content/carte-benin.ts) that holds the agency. */
   department: string;
   city: string;
   address: string;
@@ -83,7 +80,6 @@ export type JobOffer = {
 
 export type UnavailableService = {
   title: string;
-  /** Page heading; defaults to "Service non disponible". */
   heading?: string;
   text: string;
   actions: NavLink[];

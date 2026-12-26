@@ -4,10 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
-/**
- * Floating shortcut to the contact page, bottom right on every page. Below lg it steps aside while the
- * page scrolls down, so it never sits on the text being read, and comes back as soon as it scrolls up.
- */
 export function ChatButton() {
   const [away, setAway] = useState(false);
 

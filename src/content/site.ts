@@ -16,10 +16,6 @@ export const site = {
 
 export const openAccount: NavLink = { label: "Ouvrir un compte", href: "/ouvrir-un-compte" };
 
-/**
- * Country selector (top bar). Only Bénin has a site; the other UEMOA countries are listed as upcoming.
- * Edit this list to change the countries shown.
- */
 export const countries: { code: FlagCode; name: string; current?: boolean }[] = [
   { code: "bj", name: "Bénin", current: true },
   { code: "bf", name: "Burkina Faso" },

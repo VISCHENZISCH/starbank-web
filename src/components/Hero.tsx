@@ -15,10 +15,6 @@ function subscribeReduced(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
-/**
- * Full-width photo carousel under the transparent header (home page only).
- * Slides cross-fade every 7 s; autoplay stops on pause, on hover/focus and under prefers-reduced-motion.
- */
 export function Hero() {
   const { slides } = hero;
   const [active, setActive] = useState(0);
@@ -35,8 +31,7 @@ export function Hero() {
 
   return (
     <>
-      {/* The negative margin is the header's height, its 1px border included, plus 1px against rounding when
-          the display is scaled: otherwise a white line shows above the photo. */}
+      {/* La marge négative reprend la hauteur de l'en-tête, plus 1 px pour les écrans mis à l'échelle. */}
       <section
         aria-roledescription="carrousel"
         aria-label="À la une"
@@ -47,7 +42,6 @@ export function Hero() {
         className="on-dark relative isolate -mt-[calc(6.5rem+2px)] overflow-hidden bg-night text-white lg:-mt-[calc(7.75rem+2px)]"
       >
         {slides.map((s, i) => (
-          // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
           <img
             key={s.image}
             src={s.image}
@@ -61,14 +55,8 @@ export function Hero() {
         ))}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/60 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/55 lg:via-45% lg:to-transparent lg:to-75%" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-night/85 to-transparent" />
-        {/* Mobile: the photo fades fully into the night, so the hero flows into the first offer below. */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
 
-        {/*
-          From sm the content starts at the bottom edge of the header's "Ouvrir un compte" button (in the top
-          row below lg, in the navigation row from lg), then the title and text sit between two equal flexible
-          gaps: as far from that button as from the hero's own button below them. Phones keep the centred block.
-        */}
         <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[37rem] sm:pt-[1.875rem] lg:min-h-[42rem] lg:pt-[6.625rem]">
           <div className="grid flex-1 items-center py-14 sm:items-stretch sm:py-0">
             {slides.map((s, i) => {
@@ -91,7 +79,6 @@ export function Hero() {
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
                   <Link href={s.cta.href} className="btn-accent mt-8 max-sm:w-full sm:mt-0">
-                    {/* The account-opening button carries the padlock, like everywhere else. */}
                     {s.cta.href === openAccount.href ? <Icon name="lock" className="size-5 shrink-0" /> : null}
                     {s.cta.label}
                     {s.cta.href === openAccount.href ? null : <Icon name="chevron" className="size-4" />}

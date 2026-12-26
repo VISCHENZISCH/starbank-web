@@ -22,7 +22,6 @@ export const onlineServices = {
   ] satisfies Feature[],
 };
 
-/** "Gérer votre carte": the card with its in-app switches (front-end demo, nothing is saved). */
 export const cardManagement = {
   id: "carte",
   title: "Gérer votre carte",

@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 
-// One shared 1 s tick; the snapshot is the current second, so it stays stable between ticks.
 function subscribe(onTick: () => void) {
   const id = window.setInterval(onTick, 1000);
   return () => window.clearInterval(id);
@@ -14,17 +13,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const format = (to: string, timeZone?: string) =>
   new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone }).format(new Date(to));
 
-/**
- * Countdown to a fixed date, computed in the browser only (no server, no storage).
- * The date is written in UTC (same text at build time and everywhere), then in the visitor's own time zone when it differs.
- * It never restarts: once the date is past it says the service is being switched on.
- */
 export function Countdown({ to, label }: { to: string; label: string }) {
   const now = useSyncExternalStore(subscribe, nowSecond, () => null);
   const target = Math.floor(new Date(to).getTime() / 1000);
   const left = now === null ? null : Math.max(0, target - now);
   const date = `${format(to, "UTC")} (UTC+0)`;
-  // Only known in the browser, hence after hydration.
   const localDate = now !== null && new Date(to).getTimezoneOffset() !== 0 ? format(to) : null;
 
   if (left === 0) {

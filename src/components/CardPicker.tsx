@@ -7,7 +7,6 @@ import { CardArt, CardBack } from "./Visuals";
 
 type Props = { cards: BankCard[]; cta: NavLink; title?: string; text?: string };
 
-/** "Carte Étoile Premium" -> "Premium": the three names then fit side by side on the smallest phones. */
 const shortName = (name: string) => name.split(" ").at(-1);
 
 export function CardPicker({ cards, cta, title, text }: Props) {
@@ -17,7 +16,6 @@ export function CardPicker({ cards, cta, title, text }: Props) {
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      {/* Phones: the front card takes nearly the full width, and a swipe goes to the next card. */}
       <div
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
@@ -33,7 +31,6 @@ export function CardPicker({ cards, cta, title, text }: Props) {
         }}
         className="relative mx-auto w-full max-w-[36rem] touch-pan-y pt-[19%]"
       >
-        {/* Behind the chosen card: its own back, so the pair reads like a real card seen on both faces. */}
         <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-0 right-0 w-[92%] animate-rise">
           <CardBack card={current} />
         </div>
@@ -45,7 +42,6 @@ export function CardPicker({ cards, cta, title, text }: Props) {
       <div className="min-w-0">
         {title ? <h3 className="text-2xl font-semibold sm:text-3xl">{title}</h3> : null}
         {text ? <p className="mt-3 max-w-[52ch] text-lg text-neutral-700">{text}</p> : null}
-        {/* A single card needs no picker: its limits are shown directly. */}
         {cards.length > 1 ? (
           <fieldset className={`min-w-0 ${title || text ? "mt-7" : ""}`}>
             <legend className="sr-only">Choisir une carte</legend>
@@ -56,7 +52,6 @@ export function CardPicker({ cards, cta, title, text }: Props) {
                   className="flex min-h-12 shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap max-sm:border-b-2 max-sm:border-line max-sm:text-[1.06rem] max-sm:has-checked:border-orange text-neutral-600 transition-colors hover:text-navy has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
                 >
                   <input type="radio" name="carte" aria-label={c.name} className="peer sr-only" checked={i === active} onChange={() => setActive(i)} />
-                  {/* Same thin dashed underline as the page links; the chosen card gets a solid orange one. */}
                   <span className="border-b border-dashed border-neutral-400 pb-0.5 transition-colors peer-checked:border-solid peer-checked:border-orange max-sm:hidden">{c.name}</span>
                   <span aria-hidden="true" className="sm:hidden">
                     {shortName(c.name)}

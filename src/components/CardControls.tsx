@@ -8,10 +8,6 @@ import { CardArt } from "./Visuals";
 type Setting = { id: string; label: string; detail: string; on: boolean };
 type Props = { card: Pick<BankCard, "name" | "tone">; settings: Setting[]; note: string };
 
-/**
- * Card settings as they appear in the app: the realistic card beside a few switches. It is a front-end
- * demo only (nothing is saved); blocking the card greys it and shows a "Carte bloquée" badge.
- */
 export function CardControls({ card, settings, note }: Props) {
   const [values, setValues] = useState(() => Object.fromEntries(settings.map((s) => [s.id, s.on])));
   const blocked = values.bloquer;
@@ -47,7 +43,6 @@ export function CardControls({ card, settings, note }: Props) {
                   checked={values[s.id]}
                   onChange={(e) => setValues((v) => ({ ...v, [s.id]: e.target.checked }))}
                 />
-                {/* Square switch, in line with the site's unrounded controls. */}
                 <span
                   aria-hidden="true"
                   className="relative h-7 w-12 shrink-0 bg-neutral-300 transition-colors peer-checked:bg-navy after:absolute after:top-1 after:left-1 after:size-5 after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"

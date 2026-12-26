@@ -2,10 +2,6 @@ import { fraudAlert } from "@/content/home";
 import { Icon } from "./Icon";
 import { SectionWaves } from "./Wave";
 
-/**
- * The scam as it arrives: a phone on a night stage, each message followed by the clue that gives it away,
- * and the verdict in a red bar across the phone. The phone runs out of the stage at the bottom.
- */
 function ScamMessage() {
   const { sms } = fraudAlert;
   return (
@@ -13,7 +9,6 @@ function ScamMessage() {
       <div className="mx-auto max-w-[23.5rem] rounded-t-[2.75rem] bg-linear-to-br from-[#77818e] via-[#2a313b] to-[#59636f] p-[3px] pb-0">
         <div className="rounded-t-[2.6rem] bg-[#05070a] px-2 pt-2">
           <div className="overflow-hidden rounded-t-[2.15rem] bg-white pb-36">
-            {/* Status bar */}
             <div aria-hidden="true" className="relative flex h-11 items-center justify-between px-7 text-sm font-semibold text-ink">
               {sms.time}
               <span className="absolute top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-[#05070a]" />
@@ -43,7 +38,6 @@ function ScamMessage() {
                     {m.text}
                     {"link" in m && m.link ? (
                       <span className="mt-1.5 block font-semibold text-danger underline underline-offset-3">
-                        {/* On the narrowest phones the address wraps before the slash, not in a word. */}
                         {m.link.split("/")[0]}
                         <wbr />/{m.link.split("/")[1]}
                       </span>
@@ -75,9 +69,7 @@ export function AlertBanner() {
     <section aria-labelledby="fraude-titre" className="relative isolate overflow-hidden bg-tint py-20 sm:py-24 lg:py-32">
       <SectionWaves />
       <div className="container-sb grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <ScamMessage />
-        </div>
+        <ScamMessage />
         <div>
           <h2 id="fraude-titre" className="h-section max-w-[18ch]">
             {fraudAlert.title}

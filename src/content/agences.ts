@@ -56,11 +56,10 @@ export const agencyList = {
   text: "Choisissez une ville sur la carte ou dans la liste.",
   directions: "Itinéraire",
   call: "Appeler",
-  /** One switchboard for the whole network: the agencies have no line of their own. */
   phoneNote: `Un seul numéro pour toutes les agences : ${site.phone}.`,
 };
 
-/** Opens the visitor's map app on the city: the street addresses are fictional, so they are not sent. */
+// Les adresses sont fictives : seule la ville est transmise à la carte.
 export const directionsHref = (a: Agency) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${a.city}, Bénin`)}`;
 
 export const agenciesHero = {

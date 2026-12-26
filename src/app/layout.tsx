@@ -8,7 +8,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
-/* Same pair as the back office. Encode Sans: headings, menus and buttons. Roboto: body text and amounts (tabular figures). */
 const heading = Encode_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
@@ -21,7 +20,6 @@ const body = Roboto({
   display: "swap",
 });
 
-/* Menu panels only, desktop and mobile (MainNav): close to Encode Sans, a little rounder. */
 const menu = Commissioner({
   variable: "--font-menu",
   subsets: ["latin"],
@@ -41,7 +39,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${heading.variable} ${body.variable} ${menu.variable}`} suppressHydrationWarning>
       <head>
-        {/* Runs before first paint so revealed sections never flash (see components/Reveal.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">

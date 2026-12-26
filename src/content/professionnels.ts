@@ -140,7 +140,6 @@ export const professionnelsSections: ProductSection[] = [
   },
 ];
 
-/** Carte Pro block: the same card stack as on Particuliers, with the professional card only. */
 export const proCardsBlock = {
   id: "carte-pro",
   title: "Carte Pro",

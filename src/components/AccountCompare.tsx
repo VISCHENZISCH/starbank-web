@@ -3,10 +3,6 @@ import type { AccountComparison } from "@/content/types";
 import { Icon } from "./Icon";
 import { SectionHeading } from "./SectionHeading";
 
-/**
- * Current accounts side by side, the first one highlighted on night. From lg it is a real table (one column
- * per account); below, each account is a block of its own, so nothing has to scroll sideways.
- */
 export function AccountCompare({ comparison: c }: { comparison: AccountComparison }) {
   return (
     <section id={c.id} aria-labelledby={`${c.id}-titre`} className="container-sb py-10 sm:py-16 lg:py-20">
@@ -86,7 +82,6 @@ export function AccountCompare({ comparison: c }: { comparison: AccountCompariso
   );
 }
 
-/** "Comprise(s)" gets a check mark, everything else is plain text. */
 function Value({ text, dark }: { text: string; dark: boolean }) {
   if (!text.startsWith("Comprise")) return text;
   return (

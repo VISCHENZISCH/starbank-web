@@ -1,9 +1,5 @@
 import { useId } from "react";
 
-/*
- * Same drawing as the back office (starbank-core-api, wwwroot/img/logo-starbank.svg): a regular star, a closed
- * orbit that passes behind then in front of it, and the name in Oxanium ExtraBold (OFL) converted to outlines.
- */
 export const STAR = "M20.000 6.000L24.033 15.049L33.885 16.088L26.526 22.720L28.582 32.412L20.000 27.462L11.418 32.412L13.474 22.720L6.115 16.088L15.967 15.049Z";
 const ORBIT_FRONT = "M37.290 10.907A18.4 5.8 -20 0 1 2.710 23.493";
 const STAR_TEXT =
@@ -16,7 +12,6 @@ type MarkProps = { className?: string; inverted?: boolean };
 const markTones = {
   light: { star: "fill-navy", orbit: "stroke-orange", dot: "fill-orange" },
   dark: { star: "fill-[#f5f5f5]", orbit: "stroke-orange", dot: "fill-orange" },
-  // Watermarks (SectionStar): one grey, pale enough for text to stay above 4.5:1 on top of it.
   grey: { star: "fill-[#d0d5db]", orbit: "stroke-[#d0d5db]", dot: "fill-[#d0d5db]" },
   greyDark: { star: "fill-[#2a394b]", orbit: "stroke-[#2a394b]", dot: "fill-[#2a394b]" },
 };
@@ -24,7 +19,6 @@ type MarkTone = keyof typeof markTones;
 
 const inkFill = (inverted: boolean) => (inverted ? "fill-[#f5f5f5]" : "fill-navy");
 
-/** Star and orbit, drawn in a 40 x 40 box. Masks cut the gaps, so the mark sits on any background. */
 function MarkShapes({ tone }: { tone: MarkTone }) {
   const t = markTones[tone];
   const id = useId();
@@ -60,7 +54,6 @@ export function NameShapes({ inverted }: { inverted: boolean }) {
   );
 }
 
-/** Star and orbit alone. `inverted` is for dark surfaces. */
 export function StarMark({ className, inverted = false, tone = inverted ? "dark" : "light" }: MarkProps & { tone?: MarkTone }) {
   return (
     <svg viewBox="0 -0.8 40 40" aria-hidden="true" className={className}>
@@ -69,7 +62,6 @@ export function StarMark({ className, inverted = false, tone = inverted ? "dark"
   );
 }
 
-/** The name alone. Its height follows the font size, so it is sized with a text-* class. */
 export function Wordmark({ inverted = false, className = "" }: MarkProps) {
   return (
     <svg viewBox="46 8.55 126 21.45" role="img" aria-label="StarBank" className={`h-[0.9em] w-auto shrink-0 ${className}`}>
@@ -80,7 +72,6 @@ export function Wordmark({ inverted = false, className = "" }: MarkProps) {
 
 const sizes = {
   md: "w-44 xl:w-52",
-  // Header: compact on mobile, from lg it spans the two rows of the header (top bar + navigation).
   header: "w-40 lg:w-48 xl:w-64",
   xl: "w-72 sm:w-[26rem] lg:w-[34rem]",
 };

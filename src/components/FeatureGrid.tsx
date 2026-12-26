@@ -1,7 +1,6 @@
 import type { Feature } from "@/content/types";
 import { Icon } from "./Icon";
 
-/** Icon + title + text, laid out flat: hairlines between rows and columns, no boxes. */
 export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?: 2 | 3 | 4 }) {
   const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[columns];
   return (

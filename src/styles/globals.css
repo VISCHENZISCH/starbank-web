@@ -1,31 +1,21 @@
 @import "tailwindcss";
 
-/*
- * StarBank design system. One accent: the orange of the logo.
- * Contrast rules (WCAG):
- *  - orange #FF6A1F : text, rules and buttons on dark surfaces. On light surfaces it is decoration only
- *    (2.9:1 on white). Orange buttons carry night text, never white.
- *  - orange-deep #A63307 : orange text, links and focus ring on light, watermark stars included.
- *  - mist #AAB6C5 : secondary text on dark only (8.7:1 on night).
- */
+/* Contraste : orange (2,9:1 sur blanc) reste décoratif sur fond clair, où le texte utilise orange-deep. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
 
-  /* Brand */
-  --color-night: #07182b; /* bleu nuit : header, hero, footer */
-  --color-navy: #0b2038; /* bleu profond : titres, boutons, surfaces sombres */
-  --color-orange: #ff6a1f; /* orange du logo : accent unique */
-  --color-orange-bright: #ff8443; /* survol des boutons orange */
-  --color-orange-deep: #a63307; /* orange lisible sur fond clair : texte, liens, focus */
-  --color-mist: #aab6c5; /* texte secondaire sur fond sombre */
+  --color-night: #07182b;
+  --color-navy: #0b2038;
+  --color-orange: #ff6a1f;
+  --color-orange-bright: #ff8443;
+  --color-orange-deep: #a63307;
+  --color-mist: #aab6c5;
 
-  /* Surfaces and lines on light */
   --color-tint: #f2f4f7;
   --color-line: #d3dae3;
   --color-ink: #13253b;
 
-  /* Neutrals (cool, tuned to the navy) */
   --color-neutral-50: #f8f9fb;
   --color-neutral-100: #eef1f5;
   --color-neutral-200: #e3e8ee;
@@ -34,21 +24,15 @@
   --color-neutral-600: #4a5a6d;
   --color-neutral-700: #35455a;
 
-  /* States */
   --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
   --color-success: #067647;
-  --color-success-soft: #e7f6ee;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
-  /* Motion, same values as the back office: quick start, soft landing. Every transition-* utility
-     without its own duration uses them. */
   --default-transition-duration: 0.5s;
   --default-transition-timing-function: cubic-bezier(0.22, 0.7, 0.25, 1);
 
-  /* Type scale: Tailwind's steps, about 6 % smaller (xs stays put for legibility). */
   --text-sm: 0.825rem;
   --text-base: 0.94rem;
   --text-lg: 1.06rem;
@@ -59,14 +43,12 @@
   --text-5xl: 2.82rem;
   --text-6xl: 3.525rem;
   --text-7xl: 4.23rem;
-  --text-8xl: 5.64rem;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
 
-  --shadow-card: 0 1px 2px rgb(7 24 43 / 0.06);
   --shadow-lift: 0 1px 2px rgb(7 24 43 / 0.06), 0 12px 28px -16px rgb(7 24 43 / 0.28);
   --shadow-float: 0 1px 2px rgb(7 24 43 / 0.08), 0 10px 24px -14px rgb(7 24 43 / 0.3);
 
@@ -96,12 +78,6 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
-  /*
-   * Desktop with display scaling (Windows at 125 % or 150 %): the browser sees a 1280-1536 px wide,
-   * 600-750 px tall viewport, so a layout sized for 1920x1080 looks oversized. Everything is in rem,
-   * so the root size scales the whole page down a notch there. A percentage keeps the user's own
-   * font-size setting; phones and tablets (below lg) are untouched.
-   */
   @media (min-width: 64rem) and (max-width: 99.98rem), (min-width: 64rem) and (max-height: 56rem) {
     html {
       font-size: 93.75%;
@@ -154,15 +130,10 @@
   @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
 }
 
-/* Dark surfaces: the focus ring switches to the bright tone. */
 @utility on-dark {
   --focus: var(--color-orange);
 }
 
-/* Type scale: hero > section > sub-section. */
-@utility h-hero {
-  @apply text-[2.444rem] leading-[1.05] font-semibold sm:text-6xl lg:text-[3.995rem];
-}
 @utility h-section {
   @apply text-[1.88rem] leading-[1.12] font-semibold sm:text-[2.444rem];
 }
@@ -170,46 +141,31 @@
   @apply text-[1.504rem] leading-tight font-semibold sm:text-[1.88rem];
 }
 
-/* Amounts and figures: sans, tabular, easy to compare. */
 @utility amount {
   @apply font-sans font-semibold tracking-normal tabular-nums;
 }
 
-/*
- * Buttons: the back office set (flat fill, sentence case, 4px corners) adapted to light pages.
- * At rest there is no outline; on hover the fill fades, a 1px edge appears and the inside lights up.
- * A press moves the button down by 1px.
- */
 @utility btn {
   @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-transparent px-5 font-display text-base font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,translate] active:translate-y-px disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60;
 }
 
-/* Main call to action: orange fill, night text (never white: 2.9:1). */
 @utility btn-accent {
   @apply btn bg-orange text-night hover:bg-orange-bright;
 }
 
-/* Strong action inside a light page, next to the orange one of the header. */
 @utility btn-primary {
   @apply btn bg-navy text-white hover:border-[#2f4c6d] hover:border-t-[#4c6b8e] hover:bg-[#15304f] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.08)];
 }
 
-/* Secondary on light: one tone below its support, the edge darkens at the bottom instead of lighting up. */
 @utility btn-secondary {
   @apply btn bg-neutral-200 text-navy hover:border-neutral-300 hover:border-b-[#9fadbd] hover:bg-[#d9e0e8] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.6)];
 }
 
-/* Secondary on night: one tone above its support, as in the back office. */
 @utility btn-on-dark {
   @apply btn bg-[#1a2d43] text-white hover:border-[#3a5069] hover:border-t-[#5d7590] hover:bg-[#22384f] hover:shadow-[inset_0_0_12px_rgb(255_255_255/0.06)];
 }
 
-/*
- * Ruled grid: hairlines between the rows and between the columns, open on the left and right edges.
- * Goes on a wrapper; its child is the grid (grid-cols-…, no gap), whose cells get the lines. The grid is
- * wider than the wrapper by one gutter on each side, so the first column's vertical line is cut off and its
- * text stays aligned with the page, whatever the number of columns.
- */
+/* Grille à filets : le parent coupe le premier trait vertical, les bords gauche et droit restent ouverts. */
 @utility ruled {
   @apply overflow-hidden border-b border-line;
   & > * {
@@ -225,28 +181,27 @@
   @apply font-semibold text-navy underline decoration-orange-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-orange-deep hover:decoration-orange-deep;
 }
 
-/* Form controls: hover, focus, invalid (after interaction) and disabled states. */
 @utility field {
   @apply mt-1.5 min-h-12 w-full rounded-sm bg-white px-4 font-normal text-ink ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 hover:ring-neutral-500 focus:ring-2 focus:ring-navy focus:outline-none disabled:cursor-not-allowed disabled:bg-tint disabled:text-neutral-500 user-invalid:ring-2 user-invalid:ring-danger;
 }
 
-/* The field utilities stay at 1rem: iOS zooms the page when a focused field is smaller than 16px. */
-/* Same controls on a dark band: underlined, transparent, white text. */
+@utility field-label {
+  @apply text-[0.82rem] font-semibold tracking-[0.08em] uppercase;
+}
+
+/* Champs à 1rem minimum : sous 16 px, iOS zoome la page. */
 @utility field-dark {
   @apply mt-1 min-h-12 w-full rounded-none border-b border-white/40 bg-transparent px-0 text-[1rem] font-normal tracking-normal text-white normal-case [color-scheme:dark] transition-colors placeholder:text-white/45 hover:border-white/70 focus:border-orange focus:outline-none user-invalid:border-[#ff9b8f];
-  /* The open list of a select: dark too, so the options stay readable. */
   & option {
     background-color: var(--color-night);
     color: var(--color-white);
   }
 }
 
-/* Light surfaces, underlined version: thin dashed line, solid navy on focus. */
 @utility field-line {
   @apply mt-1 min-h-12 w-full rounded-none border-b border-dashed border-neutral-500 bg-transparent px-0 text-[1rem] font-normal tracking-normal text-ink normal-case transition-colors placeholder:text-neutral-500 hover:border-navy focus:border-solid focus:border-navy focus:outline-none user-invalid:border-solid user-invalid:border-danger;
 }
 
-/* Room for the wave of the footer, which overlaps the end of the page (components/Footer.tsx). */
 @layer base {
   main > :last-child::after {
     content: "";
@@ -256,8 +211,6 @@
   }
 }
 
-/* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,
- * which is never set under prefers-reduced-motion. The first section (hero, banner) only fades. */
 @layer base {
   .js-reveal main :is(section, [data-reveal]) {
     opacity: 0;

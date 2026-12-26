@@ -2,19 +2,12 @@ import { useId } from "react";
 
 const dot = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
 
-/**
- * One solid shape in one colour (currentColor), details cut out of it, on a 24 x 24 grid.
- *  - fill: solid shape, holes included (even-odd)
- *  - line: thick strokes, for what cannot be a solid shape (globe, clock, arrows)
- *  - cut / cutFill: strokes / shape erased from everything above, whatever the background
- *  - top: strokes drawn last, over the cut
- */
+// cut et cutFill évident le dessin, top se trace par-dessus.
 type Drawing = { fill?: string; line?: string; lineWidth?: number; cap?: "butt" | "round"; cut?: string; cutWidth?: number; cutFill?: string; top?: string };
 
 const CURSOR = "M15.04 14.03 21.47 17.12 20.16 18.23 21.42 19.68 19.34 21.42 18.09 19.87 16.83 20.98Z";
 
 const drawings = {
-  // Supplied drawings: padlock, globe with a pointer, clock with an arrow, envelope.
   lock: {
     fill: "M6.63 10.17V7.38a5.37 5.37 0 0 1 10.74 0v2.79h1.88a1.17 1.17 0 0 1 1.17 1.17v9.49A1.17 1.17 0 0 1 19.25 22H4.75a1.17 1.17 0 0 1-1.17-1.17v-9.49a1.17 1.17 0 0 1 1.17-1.17ZM8.3 10.17h7.4V7.6a3.7 3.7 0 0 0-7.4 0ZM11.33 16.96v2.75h1.34v-2.75a1.61 1.61 0 1 0-1.34 0Z",
   },
@@ -36,7 +29,6 @@ const drawings = {
     cutWidth: 0.95,
   },
 
-  // Supplied drawings too: accepted (open ring and tick), refused (rounded square and cross). From size-6 up.
   check: {
     fill: "M15.84 2.23A10.5 10.5 0 1 0 22.5 12H20.4A8.4 8.4 0 1 1 14.46 3.97ZM6.36 11.46 7.74 10.08 11.04 13.14 20.04 4.32 21.48 5.7 11.04 16.08Z",
   },
@@ -47,7 +39,6 @@ const drawings = {
     cap: "butt",
   },
 
-  // Supplied drawing: a hand holding a checked shield. Help and protection. From size-7 up.
   protect: {
     fill: "M14.99 1.54C13.83 2.61 12.31 3.33 10.61 3.42V6.73C10.61 9.41 12.49 11.11 14.99 12.09C17.59 11.11 19.42 9.41 19.42 6.73V3.42C17.68 3.33 16.16 2.61 14.99 1.54ZM1.63 16.56L4 14.77C4.18 14.64 4.36 14.68 4.49 14.86L8.6 20.18C8.74 20.36 8.74 20.49 8.56 20.63L6.32 22.37C6.14 22.5 5.97 22.46 5.83 22.28L1.54 16.96C1.41 16.78 1.45 16.69 1.63 16.56ZM5.52 15.53L8.47 13.07C8.83 12.8 9.09 12.72 9.54 12.76L14.37 13.12C14.99 13.16 15.26 13.61 15.31 14.15L15.71 14.19L20.72 11.2C21.7 10.7 22.15 11.11 22.5 11.69L15.89 18.21C15.53 18.57 15.26 18.68 14.82 18.69L9.81 18.75C9.27 18.75 8.83 18.93 8.42 19.2Z",
     cut: "M10.61 15.17H14.19C14.99 15.17 15.49 14.68 15.44 13.79",
@@ -80,7 +71,6 @@ const drawings = {
   card: { fill: "M4 4.3h16a2 2 0 0 1 2 2v1.6H2V6.3a2 2 0 0 1 2-2ZM2 10.6h20v7.1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z", cut: "M5.4 15.8h4.6", cutWidth: 1.6 },
   ban: { line: `${dot(12, 12, 8.9)}M5.8 5.8l12.4 12.4`, lineWidth: 2.3 },
 
-  // Interface glyphs: same weight, no detail.
   arrowUpRight: { line: "M6 18 17.5 6.5M8.5 6h9.5v9.5", lineWidth: 2.4 },
   menu: { line: "M3.5 6.5h17M3.5 12h17M3.5 17.5h11", lineWidth: 2.2 },
   close: { line: "M6 6l12 12M18 6 6 18", lineWidth: 2.2 },

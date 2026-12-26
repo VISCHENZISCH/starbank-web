@@ -1,4 +1,3 @@
-/** Key figures in one row, separated by hairlines: large tabular number, short label under it. */
 export function KeyFigures({ figures }: { figures: { value: string; label: string }[] }) {
   return (
     <div className="ruled">

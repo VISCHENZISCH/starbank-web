@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { quickLinks } from "@/content/home";
 
-/** Short list of shortcuts: one plain row per destination, hairlines in between. */
 export function QuickLinks() {
   return (
     <section aria-labelledby="acces-titre" className="container-sb pb-12 sm:pb-16 lg:pb-20">

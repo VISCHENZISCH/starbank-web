@@ -1,4 +1,3 @@
-/** Small 3:2 flags of the UEMOA countries. Decorative: always label them next to the flag. */
 const star = (cx: number, cy: number, r: number) => {
   const pts = Array.from({ length: 10 }, (_, i) => {
     const a = -Math.PI / 2 + (i * Math.PI) / 5;

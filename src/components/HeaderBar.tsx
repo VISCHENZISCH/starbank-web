@@ -10,11 +10,6 @@ function subscribeScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-/**
- * On the home page the header floats over the hero photo and turns solid once the page scrolls,
- * or as soon as a menu opens. Everywhere else it stays solid.
- * Below lg only the main row stays on screen: the thin first row (2.5rem) scrolls away, and comes back with the menu.
- */
 export function HeaderBar({ children }: { children: ReactNode }) {
   const overlay = usePathname() === "/";
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > THRESHOLD, () => false);

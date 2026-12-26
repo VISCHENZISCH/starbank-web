@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  // /contact -> contact/index.html : servi tel quel par un nginx sans configuration
-  // (server-web de StarLab utilise la configuration nginx par défaut).
+  // Une page = un dossier avec index.html, servi par Nginx sans réglage particulier.
   trailingSlash: true,
   reactCompiler: true,
   turbopack: {

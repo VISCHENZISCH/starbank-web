@@ -6,7 +6,6 @@ import { countries } from "@/content/site";
 import { Flag } from "./Flag";
 import { Icon } from "./Icon";
 
-/** Country switcher of the top bar: the current site, then the other countries (not online yet). */
 export function CountrySelect({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

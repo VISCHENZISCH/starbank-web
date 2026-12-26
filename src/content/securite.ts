@@ -22,7 +22,6 @@ export const phishingTips = {
   ] satisfies Feature[],
 };
 
-/** "Votre carte": the card details never to share, marked on its front and back. */
 export const cardSecrets = {
   id: "carte",
   title: "Ce qui ne se communique jamais",

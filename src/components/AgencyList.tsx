@@ -5,7 +5,6 @@ import { Icon } from "./Icon";
 
 type Props = { agencies: Agency[]; active: string | null; onActive: (slug: string) => void };
 
-/** Agencies as hairline rows: city, address, hours and ATMs, then the two actions. */
 export function AgencyList({ agencies, active, onActive }: Props) {
   return (
     <ul className="border-t border-line">

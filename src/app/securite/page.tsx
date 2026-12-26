@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AlertBanner } from "@/components/AlertBanner";
 import { CardAnatomy } from "@/components/CardAnatomy";
+import { EmailText } from "@/components/EmailText";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
@@ -55,15 +56,7 @@ export default function SecuritePage() {
                   <span className="min-w-0">
                     <span className="block text-sm text-white/80 transition-colors group-hover:text-orange">{c.label}</span>
                     <span className={`amount block text-lg sm:text-xl ${c.icon === "mail" ? "[overflow-wrap:anywhere]" : "whitespace-nowrap"}`}>
-                      {/* On narrow screens the address wraps before the @, not in the middle of a word. */}
-                      {c.icon === "mail" ? (
-                        <>
-                          {c.value.split("@")[0]}
-                          <wbr />@{c.value.split("@")[1]}
-                        </>
-                      ) : (
-                        c.value
-                      )}
+                      {c.icon === "mail" ? <EmailText email={c.value} /> : c.value}
                     </span>
                   </span>
                 </a>

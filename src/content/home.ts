@@ -3,10 +3,6 @@ import { compteEtoile, epargneHorizon } from "./particuliers";
 import { packPro } from "./professionnels";
 import { site } from "./site";
 
-/**
- * Home hero: full-width photo carousel. Images are placeholders from Unsplash (public/images/unsplash/),
- * landscape ~2400×1200, subject on the right: the left side darkens for the text.
- */
 export const hero = {
   slides: [
     {
@@ -57,10 +53,6 @@ export const fraudAlert = {
   },
 };
 
-/**
- * Home page body: one block per offer, all in the same image + panel layout (side alternates).
- * Photos are Unsplash placeholders in public/images/unsplash/ (landscape ~1400×1000).
- */
 export const homeFeatures: Feature[] = [
   {
     id: "comptes",

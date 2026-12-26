@@ -1,7 +1,3 @@
-/**
- * One long, low wave, filled below its curve with the current colour (text-…). The box stretches to the
- * full width; its height comes from `className`.
- */
 export function Wave({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 w-full ${className}`}>
@@ -10,10 +6,6 @@ export function Wave({ className = "" }: { className?: string }) {
   );
 }
 
-/**
- * Wavy top and bottom edges for a grey section standing between white ones. The section must be `relative isolate overflow-hidden`. When it is the last of the page, only the
- * top edge shows: the footer brings its own wave.
- */
 export function SectionWaves() {
   const edge = "-z-10 h-8 text-white sm:h-10 lg:h-14";
   return (

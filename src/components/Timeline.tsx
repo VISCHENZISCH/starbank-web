@@ -1,4 +1,3 @@
-/** Milestones in one row, hairlines between them: year, then a short sentence. */
 export function Timeline({ items }: { items: { year: string; text: string }[] }) {
   return (
     <div className="ruled">

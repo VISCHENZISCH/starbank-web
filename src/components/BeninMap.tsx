@@ -5,7 +5,6 @@ const crisp = { vectorEffect: "non-scaling-stroke" } as const;
 
 type PinProps = { agency: Agency; active: boolean; onActive: (slug: string) => void };
 
-/** One agency: a marker, its name, and a link to its row in the list. The invisible shapes widen the tap area. */
 function Pin({ agency: a, active, onActive }: PinProps) {
   const { x, y, label } = a.map;
   const toLeft = Boolean(label.from) && label.x < x;
@@ -53,7 +52,6 @@ function Pin({ agency: a, active, onActive }: PinProps) {
 
 type Props = { agencies: Agency[]; active: string | null; onActive: (slug: string) => void };
 
-/** Political map of Benin: one tint per department, the neighbours and the ocean around, a scale and the agencies. */
 export function BeninMap({ agencies, active, onActive }: Props) {
   const activeDepartment = agencies.find((a) => a.slug === active)?.department;
   const { neighbours, sea, coast, scale } = mapSurroundings;
@@ -67,7 +65,6 @@ export function BeninMap({ agencies, active, onActive }: Props) {
           </linearGradient>
         </defs>
 
-        {/* Surroundings */}
         <path d={coast} fill="url(#carte-mer)" />
         <path d={coast} fill="none" stroke="#fff" strokeWidth="2" {...crisp} />
         <g aria-hidden="true" textAnchor="middle" className="fill-neutral-600 font-sans text-[11px] tracking-[0.06em] sm:text-[9.5px]">
@@ -81,7 +78,6 @@ export function BeninMap({ agencies, active, onActive }: Props) {
           </text>
         </g>
 
-        {/* The country: a soft shadow, one outline, then the departments separated by white lines */}
         <g strokeLinejoin="round">
           {[[7, 0.05], [4.5, 0.07], [2, 0.09]].map(([offset, opacity]) => (
             <g key={offset} transform={`translate(${offset * 0.5} ${offset})`} fill="#07182b" stroke="#07182b" strokeWidth={offset * 0.6} opacity={opacity}>
@@ -115,7 +111,6 @@ export function BeninMap({ agencies, active, onActive }: Props) {
           ))}
         </g>
 
-        {/* Scale and north */}
         <g aria-hidden="true" className="fill-neutral-700 font-sans text-[10px] sm:text-[8.5px]">
           <path d={`M${scale.x} ${scale.y - 4}v4h${scale.length}v-4M${scale.x + scale.length / 2} ${scale.y - 3}v3`} fill="none" className="stroke-neutral-700" strokeWidth="1.5" {...crisp} />
           <text x={scale.x + scale.length / 2} y={scale.y + 12} textAnchor="middle">

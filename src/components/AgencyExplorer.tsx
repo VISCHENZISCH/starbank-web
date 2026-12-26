@@ -7,7 +7,6 @@ import { AgencyList } from "./AgencyList";
 import { BeninMap } from "./BeninMap";
 import { SectionHeading } from "./SectionHeading";
 
-/** Map and list of the agencies, linked both ways: the agency pointed at in one is highlighted in the other. */
 export function AgencyExplorer({ agencies }: { agencies: Agency[] }) {
   const [active, setActive] = useState<string | null>(null);
   return (

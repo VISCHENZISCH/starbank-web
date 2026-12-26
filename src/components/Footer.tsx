@@ -8,7 +8,6 @@ import { Wave } from "./Wave";
 export function Footer() {
   return (
     <footer className="on-dark relative bg-night text-white">
-      {/* The curve overlaps the end of the page above, whatever its background (room for it: globals.css). */}
       <Wave className="bottom-[calc(100%-1px)] h-8 text-night sm:h-12 lg:h-[3.75rem]" />
       <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.4fr] lg:py-16">
         {footerColumns.map((col) => (

@@ -4,11 +4,6 @@ import { Icon } from "./Icon";
 
 export type NotSent = { title: string; text: string; action: NavLink };
 
-/**
- * Shown after a form is submitted: online sending is not available on this static site,
- * so we say plainly that nothing was sent and where to go instead.
- * Render it inside an always-present role="status" container so screen readers announce it.
- */
 export function NotSentNotice({ notice }: { notice: NotSent }) {
   return (
     <div className="rounded-sm bg-tint p-5 text-left ring-1 ring-line">

@@ -31,7 +31,6 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
     setNotSent(false);
   }
 
-  // Online sending is not available yet (static site): say so instead of posting into the void.
   function onSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setNotSent(true);
@@ -45,15 +44,15 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
       onSubmit={onSubmit}
       className="grid gap-x-8 gap-y-7 sm:grid-cols-2"
     >
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-neutral-600 uppercase">
+      <label className="field-label text-neutral-600">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-line" />
       </label>
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-neutral-600 uppercase">
+      <label className="field-label text-neutral-600">
         E-mail
         <input name="email" type="email" required autoComplete="email" className="field-line" />
       </label>
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-neutral-600 uppercase sm:col-span-2">
+      <label className="field-label text-neutral-600 sm:col-span-2">
         Offre
         <select name="offre" required defaultValue="" className="field-line">
           <option value="" disabled>
@@ -68,7 +67,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
         </select>
       </label>
       <div className="sm:col-span-2">
-        <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-neutral-600 uppercase">
+        <label className="field-label text-neutral-600">
           {f.file.label}
           <input
             name="cv"

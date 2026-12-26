@@ -20,7 +20,6 @@ type Props = {
 const itemClass =
   "relative flex h-20 cursor-pointer items-center px-2 font-display text-[0.752rem] whitespace-nowrap font-semibold tracking-[0.04em] uppercase text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-expanded:text-white after:absolute after:inset-x-2 after:bottom-5 after:h-[2px] after:scale-x-0 after:bg-orange after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100 xl:px-4 xl:text-[0.823rem] xl:tracking-[0.05em] xl:after:inset-x-4";
 
-// Mobile menu rows: full width, hairline separated, plain text (the active page is orange-marked).
 const mobileRow =
   "flex min-h-14 items-center justify-between gap-4 px-5 py-3.5 text-[1.06rem] font-medium text-neutral-700 transition-colors hover:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-orange-deep sm:px-6";
 
@@ -107,7 +106,6 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                   </div>
                   <div className="on-dark relative isolate flex min-h-[15rem] flex-col justify-end overflow-hidden rounded-sm bg-night p-6 text-white">
                     {item.menu.promo.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
                       <img src={item.menu.promo.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
                     ) : null}
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/0" />

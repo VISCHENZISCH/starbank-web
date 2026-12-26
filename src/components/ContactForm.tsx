@@ -9,7 +9,6 @@ export function ContactForm() {
   const { form } = helpSection;
   const [notSent, setNotSent] = useState(false);
 
-  // Online sending is not available yet (static site): say so instead of posting into the void.
   function onSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setNotSent(true);
@@ -17,15 +16,15 @@ export function ContactForm() {
 
   return (
     <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] sm:grid-cols-2">
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">
+      <label className="field-label text-mist">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-dark" />
       </label>
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">
+      <label className="field-label text-mist">
         E-mail
         <input name="email" type="email" required autoComplete="email" className="field-dark" />
       </label>
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase sm:col-span-2">
+      <label className="field-label text-mist sm:col-span-2">
         Sujet
         <select name="sujet" required defaultValue="" className="field-dark">
           <option value="" disabled>
@@ -38,7 +37,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase sm:col-span-2">
+      <label className="field-label text-mist sm:col-span-2">
         Message
         <textarea name="message" required rows={4} className="field-dark resize-y py-3" />
       </label>

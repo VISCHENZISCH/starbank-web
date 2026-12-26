@@ -3,11 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/**
- * Sections fade and rise into place as they enter the viewport (the first one, hero or banner, only fades).
- * The `js-reveal` class is set on <html> before first paint by `revealBootScript` (see layout), so nothing
- * flashes; this component then reveals sections as they scroll in. Re-runs on each client navigation.
- */
 export function Reveal() {
   const pathname = usePathname();
 
@@ -36,8 +31,5 @@ export function Reveal() {
   return null;
 }
 
-/**
- * Inline, before first paint: opt in to reveal animations unless motion is reduced.
- * Safety net: if the app has not hydrated after 2.5 s, drop the class so content never stays hidden.
- */
+// Sans hydratation au bout de 2,5 s, la classe est retirée : le contenu ne reste jamais masqué.
 export const revealBootScript = `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js-reveal");setTimeout(function(){if(!("revealReady" in d.dataset))d.classList.remove("js-reveal")},2500)})();`;
