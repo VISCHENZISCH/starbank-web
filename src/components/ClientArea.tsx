@@ -5,7 +5,7 @@ import { clientArea as t } from "@/content/espace-client";
 import { errorMessage, portal, type Enrolment, type Session } from "@/lib/portal";
 import { ClientAccounts } from "./ClientAccounts";
 import { Icon } from "./Icon";
-import { CodeField, Field, FormError, PortalScreen } from "./PortalForm";
+import { CodeField, Field, FormError, OtherWay, PortalScreen } from "./PortalForm";
 
 const signedOut: Session = { etape: null, prenom: null, nom: null, inactiviteSecondes: null };
 
@@ -95,9 +95,7 @@ function SignIn({ notice, onStep, onOther }: StepProps & { notice: string; onOth
         <button type="submit" disabled={busy} className="btn-accent">
           {busy ? "Vérification…" : t.signIn.submit}
         </button>
-        <button type="button" onClick={onOther} className="text-link cursor-pointer justify-self-start text-left">
-          {t.signIn.other}
-        </button>
+        <OtherWay label={t.signIn.other} onClick={onOther} />
       </form>
     </PortalScreen>
   );
@@ -115,9 +113,7 @@ function Activate({ onStep, onOther }: StepProps & { onOther: () => void }) {
         <button type="submit" disabled={busy} className="btn-accent">
           {busy ? "Activation…" : t.activate.submit}
         </button>
-        <button type="button" onClick={onOther} className="text-link cursor-pointer justify-self-start text-left">
-          {t.activate.other}
-        </button>
+        <OtherWay label={t.activate.other} onClick={onOther} />
       </form>
     </PortalScreen>
   );

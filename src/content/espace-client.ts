@@ -34,7 +34,7 @@ export const clientArea = {
     title: "Espace client",
     text: "Consultez vos comptes et vos opérations.",
     submit: "Continuer",
-    other: "Première connexion ou mot de passe oublié ? Activer mon accès",
+    other: "Première connexion ou mot de passe oublié ?",
   },
   activate: {
     title: "Activer mon accès",

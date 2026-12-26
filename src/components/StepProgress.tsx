@@ -1,12 +1,12 @@
-const stripes = "repeating-linear-gradient(120deg, transparent 0 9px, rgb(255 255 255 / 0.45) 9px 15px)";
-
 export function StepProgress({ value, max }: { value: number; max: number }) {
   return (
     <div aria-hidden="true" className="h-3.5 overflow-hidden rounded-xs bg-neutral-200">
       <div
-        className="h-full rounded-xs bg-orange ring-1 ring-orange-deep transition-[width] duration-1000 ring-inset"
-        style={{ width: `${(value / max) * 100}%`, backgroundImage: stripes }}
-      />
+        className="relative h-full overflow-hidden rounded-xs border border-orange-deep bg-orange transition-[width] duration-1000"
+        style={{ width: `${(value / max) * 100}%` }}
+      >
+        <div className="stripes absolute inset-y-0 right-0 -left-5 animate-stripes motion-reduce:animate-none" />
+      </div>
     </div>
   );
 }

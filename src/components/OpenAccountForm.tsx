@@ -76,13 +76,13 @@ export function OpenAccountForm() {
       title={t.title}
       text={t.text}
     >
-      <form onSubmit={onSubmit} className="grid gap-8">
+      <form onSubmit={onSubmit} className="grid gap-8 text-lg">
         <div>
           <StepProgress value={step + 1} max={t.steps.length} />
-          <p className="mt-6 text-lg text-neutral-600">
+          <p className="mt-6 text-xl text-neutral-600">
             Étape {step + 1} sur {t.steps.length}
           </p>
-          <h2 ref={heading} tabIndex={-1} className="h-sub mt-1 outline-none">
+          <h2 ref={heading} tabIndex={-1} className="mt-1 text-[1.75rem] leading-tight font-semibold outline-none sm:text-[2.2rem]">
             {step === 0 ? t.country.legend : t.steps[step]}
           </h2>
         </div>
@@ -98,7 +98,7 @@ export function OpenAccountForm() {
                   <span className="font-display text-2xl font-semibold">{country.name}</span>
                 </>
               ) : (
-                <span className="text-neutral-600">{t.country.none}</span>
+                <span className="text-xl text-neutral-600">{t.country.none}</span>
               )}
             </div>
             <div className="relative">
@@ -108,7 +108,7 @@ export function OpenAccountForm() {
                 aria-invalid={countryError ? true : undefined}
                 aria-describedby={countryError ? "pays-erreur" : undefined}
                 required
-                className="block min-h-13 w-full cursor-pointer appearance-none rounded-none border border-navy bg-white px-10 text-center text-[1rem] [text-align-last:center] text-ink transition-colors hover:bg-neutral-50"
+                className="block min-h-13 w-full cursor-pointer appearance-none rounded-none border border-navy bg-white px-10 text-center text-[1.19rem] [text-align-last:center] text-ink transition-colors hover:bg-neutral-50"
               >
                 <option value="" disabled>
                   {t.country.choose}
@@ -121,11 +121,11 @@ export function OpenAccountForm() {
               </select>
               <Icon name="chevron" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 rotate-90 text-navy" />
             </div>
-            <button type="submit" className="btn-accent mt-5 min-h-13 w-full rounded-none">
+            <button type="submit" className="btn-accent mt-5 min-h-13 w-full rounded-none text-lg">
               {t.country.submit}
             </button>
             {countryError ? (
-              <p id="pays-erreur" className="mt-3 text-sm text-danger">
+              <p id="pays-erreur" className="mt-3 text-danger">
                 {countryError}
               </p>
             ) : null}
@@ -133,18 +133,18 @@ export function OpenAccountForm() {
         ) : null}
 
         {step === 1 ? (
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            <Field label="Prénom" {...field("prenom")} required maxLength={100} autoComplete="given-name" />
-            <Field label="Nom" {...field("nom")} required maxLength={100} autoComplete="family-name" />
-            <Field label="Date de naissance" type="date" {...field("dateNaissance")} required min="1910-01-01" autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
+          <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+            <Field label="Prénom" dashed {...field("prenom")} required maxLength={100} autoComplete="given-name" />
+            <Field label="Nom" dashed {...field("nom")} required maxLength={100} autoComplete="family-name" />
+            <Field label="Date de naissance" dashed type="date" {...field("dateNaissance")} required min="1910-01-01" autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
           </div>
         ) : null}
 
         {step === 2 ? (
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            <Field label="E-mail" type="email" {...field("courriel")} required maxLength={254} autoComplete="email" hint="Votre code d'activation y sera envoyé." className="sm:col-span-2" />
-            <Field label="Téléphone" type="tel" {...field("telephone")} required maxLength={25} autoComplete="tel" placeholder="01 97 00 00 00" />
-            <Field label="Ville" {...field("ville")} required maxLength={100} autoComplete="address-level2" />
+          <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+            <Field label="E-mail" dashed type="email" {...field("courriel")} required maxLength={254} autoComplete="email" hint="Votre code d'activation y sera envoyé." className="sm:col-span-2" />
+            <Field label="Téléphone" dashed type="tel" {...field("telephone")} required maxLength={25} autoComplete="tel" placeholder="01 97 00 00 00" />
+            <Field label="Ville" dashed {...field("ville")} required maxLength={100} autoComplete="address-level2" />
           </div>
         ) : null}
 
@@ -158,7 +158,7 @@ export function OpenAccountForm() {
                   required
                   checked={consents[c.name] ?? false}
                   onChange={(e) => setConsents((v) => ({ ...v, [c.name]: e.target.checked }))}
-                  className="mt-0.5 size-5 shrink-0 accent-navy"
+                  className="mt-0.5 size-6 shrink-0 accent-navy"
                 />
                 <span>
                   {c.text}
@@ -171,16 +171,16 @@ export function OpenAccountForm() {
                 </span>
               </label>
             ))}
-            {errors.accords ? <p className="text-sm text-danger">{errors.accords}</p> : null}
+            {errors.accords ? <p className="text-danger">{errors.accords}</p> : null}
           </fieldset>
         ) : null}
 
         {step > 0 ? (
           <div className="flex flex-wrap justify-end gap-3">
-            <button type="button" onClick={() => goTo(step - 1)} disabled={sending} className="btn-secondary">
+            <button type="button" onClick={() => goTo(step - 1)} disabled={sending} className="btn-secondary text-lg">
               Retour
             </button>
-            <button type="submit" disabled={sending} className="btn-accent">
+            <button type="submit" disabled={sending} className="btn-accent text-lg">
               {step < t.steps.length - 1 ? "Continuer" : sending ? "Envoi…" : t.submit}
             </button>
           </div>
@@ -203,10 +203,10 @@ function Done({ result }: { result: OpeningResult }) {
   const demo = result.demonstration;
   return (
     <PortalScreen wide image={t.image} title={t.done.title} text={t.done.text}>
-      <p className="text-sm text-neutral-600">Référence de la demande</p>
-      <p className="amount mt-1 text-3xl text-navy">{result.reference}</p>
-      <h2 className="mt-8 text-xl">La suite</h2>
-      <ol className="mt-3 list-decimal space-y-2 pl-5 marker:font-semibold marker:text-orange-deep">
+      <p className="text-xl text-neutral-600">Référence de la demande</p>
+      <p className="amount mt-1 text-4xl text-navy">{result.reference}</p>
+      <h2 className="mt-9 text-3xl">La suite</h2>
+      <ol className="mt-4 list-decimal space-y-3 pl-6 text-xl marker:font-semibold marker:text-orange-deep">
         {t.done.next.map((n) => (
           <li key={n} className="pl-1">
             {n}
@@ -214,19 +214,19 @@ function Done({ result }: { result: OpeningResult }) {
         ))}
       </ol>
       {demo ? (
-        <div className="mt-8 rounded-sm bg-tint p-5">
+        <div className="mt-9 rounded-sm bg-tint p-5 text-xl sm:p-7">
           <p>{t.done.demo}</p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-sm text-neutral-600">Numéro de client</dt>
-              <dd className="amount text-xl text-navy">{demo.numeroClient}</dd>
+              <dt className="text-lg text-neutral-600">Numéro de client</dt>
+              <dd className="amount text-3xl text-navy">{demo.numeroClient}</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-600">Code d&apos;activation</dt>
-              <dd className="amount text-xl text-navy">{demo.code}</dd>
+              <dt className="text-lg text-neutral-600">Code d&apos;activation</dt>
+              <dd className="amount text-3xl text-navy">{demo.code}</dd>
             </div>
           </dl>
-          <Link href="/espace-client#activation" className="btn-accent mt-5">
+          <Link href="/espace-client#activation" className="btn-accent mt-6 text-lg">
             {t.done.activate}
           </Link>
         </div>

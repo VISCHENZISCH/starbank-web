@@ -55,12 +55,19 @@
 
   --animate-fade: fade 0.9s var(--default-transition-timing-function) backwards;
 
+  --animate-stripes: stripes 2s linear infinite;
+
   --animate-menu: menu 0.35s var(--default-transition-timing-function) both;
 
   @keyframes menu {
     from {
       opacity: 0;
       transform: translateY(-6px);
+    }
+  }
+  @keyframes stripes {
+    to {
+      transform: translateX(1.25rem);
     }
   }
   @keyframes fade {
@@ -198,6 +205,24 @@
     background-color: var(--color-night);
     color: var(--color-white);
   }
+}
+
+/* Rayures répétées tous les 1,25rem à l'horizontale : le défilement boucle sans raccord. */
+@utility stripes {
+  background: repeating-linear-gradient(120deg, transparent 0 0.65rem, rgb(255 255 255 / 0.45) 0.65rem 1.0825rem);
+}
+
+/* Couvre le fond jaune du remplissage automatique. */
+@utility autofill-plain {
+  &:autofill {
+    filter: none;
+    box-shadow: inset 0 0 0 5rem var(--color-white);
+    -webkit-text-fill-color: var(--color-ink);
+  }
+}
+
+@utility field-outline {
+  @apply autofill-plain block min-h-14 w-full rounded-lg border-2 border-neutral-500 bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-transparent hover:border-navy focus:border-navy focus:outline-none focus:placeholder:text-neutral-500 user-invalid:border-danger;
 }
 
 @utility field-line {
