@@ -89,9 +89,7 @@ export function MainNav({ items, utility, openAccount, onlineBankingUrl, phone, 
                       {item.menu.links.map((l) => (
                         <li key={l.label}>
                           <Link href={l.href} onClick={close} className="group/l flex h-full items-center gap-4 rounded-sm p-3 hover:bg-tint">
-                            <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-tint text-neutral-600 transition-colors group-hover/l:bg-white group-hover/l:text-orange-deep">
-                              <Icon name={l.icon} className="size-6" />
-                            </span>
+                            <Icon name={l.icon} className="size-7 shrink-0 text-neutral-600 transition-colors group-hover/l:text-orange-deep" />
                             <span>
                               <span className="block text-[1.05rem] leading-snug font-semibold transition-colors group-hover/l:text-orange-deep">{l.label}</span>
                               {l.description ? <span className="mt-0.5 block text-[0.92rem] leading-snug text-neutral-600">{l.description}</span> : null}
