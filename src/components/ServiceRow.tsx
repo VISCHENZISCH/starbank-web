@@ -25,9 +25,10 @@ export function ServiceRow({ service: s, visual }: { service: Service; visual?: 
         <p className="max-w-[30ch] font-display text-[1.41rem] leading-snug font-semibold text-balance sm:text-[1.7rem]">{s.lead}</p>
         <Link
           href={s.leadLink.href}
-          className="mt-4 flex min-h-11 items-center border-b border-white/50 text-sm font-semibold tracking-[0.06em] uppercase hover:border-orange hover:text-orange"
+          className="group mt-4 block text-sm font-semibold tracking-[0.06em] uppercase hover:text-orange"
         >
-          {s.leadLink.label}
+          <span className="flex min-h-11 items-center">{s.leadLink.label}</span>
+          <span aria-hidden="true" className="long-dashes block text-white/70 transition-colors group-hover:text-orange" />
         </Link>
       </div>
       <div className="flex flex-col items-start justify-center bg-white p-6 sm:p-8 lg:px-9">
@@ -35,6 +36,7 @@ export function ServiceRow({ service: s, visual }: { service: Service; visual?: 
           {s.title}
         </h2>
         <p className="mt-3 text-neutral-700">{s.text}</p>
+        <span aria-hidden="true" className="long-dashes mt-5 block w-full text-neutral-500" />
         {s.figure ? (
           <p className="mt-4">
             <span className="amount block text-2xl text-navy">{s.figure.value}</span>

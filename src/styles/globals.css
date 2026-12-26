@@ -173,6 +173,12 @@
   }
 }
 
+/* Trait à longs pointillés : « border-dashed » ne permet pas de régler leur longueur. */
+@utility long-dashes {
+  height: 1px;
+  background: linear-gradient(to right, currentColor 64%, transparent 64%) 0 0 / 22px 1px round;
+}
+
 @utility text-link {
   @apply font-semibold text-navy underline decoration-orange-deep/70 decoration-dashed decoration-1 underline-offset-4 transition-colors hover:text-orange-deep hover:decoration-orange-deep;
 }
