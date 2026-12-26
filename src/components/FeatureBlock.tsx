@@ -92,7 +92,7 @@ function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; revers
             reverse ? "lg:col-start-5 lg:pl-[22%] lg:pr-10" : "lg:col-start-1 lg:pr-[22%] lg:pl-10"
           }`}
         >
-          <div className="w-full max-w-md">{visual}</div>
+          <div className="w-full max-w-[34rem]">{visual}</div>
         </div>
         <div
           className={`relative z-10 px-6 pt-8 pb-12 text-white sm:px-10 sm:pb-14 lg:row-start-1 lg:p-10 lg:bg-white lg:text-ink lg:shadow-lift lg:col-span-5 ${reverse ? "lg:col-start-1" : "lg:col-start-8"}`}

@@ -6,24 +6,21 @@ import { STAR, StarMark, Wordmark } from "./Logo";
 /*
  * Bank cards drawn to ISO ID-1 proportions: 85.6 x 53.98 mm, viewBox 856 x 540, so 10 units = 1 mm.
  * Everything is vector, text included, and scales with the card. Rules that keep it readable on a phone
- * (card about 320px wide, 1 unit = 0.37px): nothing runs behind the number except faint tone-on-tone
- * print, relief is made of hard offsets (no blur), and no useful text is smaller than 24 units.
+ * (card about 320px wide, 1 unit = 0.37px): opaque satin plastic, no glass or reflection over the text,
+ * relief is one hard offset (no blur), and no useful text is smaller than 24 units.
+ * Cards are always shown straight: a tilted edge turns into steps on ordinary (1x) screens.
  */
 type Tone = {
   base: [string, string, string];
-  /** Tone-on-tone print: big star and fine waves. */
+  /** Tone-on-tone print: one big star. */
   print: string;
   printOpacity: number;
-  /** Light caught by the glass edge, from top left to bottom right. No line around the card. */
-  rim: [string, string];
-  /** Raised characters: face, lit edge, shaded edge. */
+  /** Raised characters: face and shaded edge. */
   face: string;
-  light: string;
   shade: string;
   sub: string;
   chip: [string, string, string, string];
   chipLine: string;
-  sheen: number;
   inverted: boolean;
   label: string;
 };
@@ -33,63 +30,42 @@ const silver: Tone["chip"] = ["#ffffff", "#b9c2cd", "#eef1f5", "#929dab"];
 
 const cardTone: Record<BankCard["tone"], Tone> = {
   white: {
-    base: ["#ffffff", "#f7f4ee", "#e9e4da"],
+    base: ["#ffffff", "#f8f6f2", "#ece8e0"],
     print: "#0b2038",
     printOpacity: 0.05,
-    rim: ["#ffffff", "#8c8068"],
     face: "#0b2038",
-    light: "#ffffff",
     shade: "#b7ae9e",
     sub: "#35455a",
     chip: gold,
     chipLine: "#7d5819",
-    sheen: 0.55,
     inverted: false,
     label: "Débit",
   },
   blue: {
-    base: ["#1f528c", "#123a68", "#0a2342"],
+    base: ["#2a66a8", "#1c4d86", "#133a69"],
     print: "#ffffff",
     printOpacity: 0.055,
-    rim: ["#d6e8ff", "#6fa3dc"],
     face: "#ffffff",
-    light: "#5d86b6",
     shade: "#04101f",
     sub: "#d5e0ee",
     chip: silver,
     chipLine: "#56616f",
-    sheen: 0.2,
     inverted: true,
     label: "Pro",
   },
   deep: {
-    base: ["#2b2f36", "#15181d", "#08090c"],
+    base: ["#3b4049", "#262a31", "#181b20"],
     print: "#ffffff",
     printOpacity: 0.045,
-    rim: ["#ffd9c2", "#ff8443"],
     face: "#ffdcc6",
-    light: "#8a5a3f",
     shade: "#000000",
     sub: "#ffc3a3",
     chip: gold,
     chipLine: "#7d5819",
-    sheen: 0.17,
     inverted: true,
     label: "Premium",
   },
 };
-
-/** Fine interlaced waves, the security print found on real cards. Right part only, away from the text. */
-const GUILLOCHE = Array.from({ length: 15 }, (_, i) => {
-  const base = 20 + i * 34;
-  const phase = i * 0.5;
-  let d = "";
-  for (let x = 400; x <= 868; x += 12) {
-    const y = base + 30 * Math.sin(x / 88 + phase) + 8 * Math.sin(x / 30 - phase * 2);
-    d += `${x === 400 ? "M" : "L"}${x} ${y.toFixed(1)}`;
-  }
-  return d;
-}).join("");
 
 /** Contactless mark: four arcs of the same circle family, opening to the right. */
 const CONTACTLESS = [16, 32, 48, 64]
@@ -109,76 +85,35 @@ function useIds(): Ids {
   return (n) => `${uid}-${n}`;
 }
 
-/** Widths of the strokes that add up to the soft light inside the edge (half of each is clipped away). */
-const GLASS_EDGE = [3, 6, 9, 12, 15, 18, 21, 24];
-
 /**
- * The card itself, shared by both faces: glossy material, print, glass edge and shadow. The outline is the
- * shape alone, drawn by the SVG (overflow visible, so its own viewport never cuts the antialiasing), with no
- * border, stroke or hard shadow: that is what keeps a tilted card free of jagged edges.
+ * The card itself, shared by both faces. Its outline is painted once, by the box: one rounded shape with its
+ * gradient and a light shadow. Nothing else is drawn along the edge (the print stays inside it), because
+ * several layers ending on the same edge add up and make it jagged.
  */
-function Plastic({ tone: t, id, className, mirrored = false, children, overlay }: { tone: Tone; id: Ids; className: string; mirrored?: boolean; children: ReactNode; overlay?: ReactNode }) {
+function Plastic({ tone: t, className, children, overlay }: { tone: Tone; className: string; children: ReactNode; overlay?: ReactNode }) {
   return (
-    <div aria-hidden="true" className={`@container relative aspect-[856/540] w-full ${className}`}>
-      {/* The shadow comes from a slightly smaller shape under the card: no gap can show along the edge. */}
-      <div
-        className="absolute inset-[2px] rounded-[3.74%/5.93%]"
-        style={{ backgroundColor: t.base[2], boxShadow: "0 2px 5px 1px rgb(7 24 43 / 0.28), 0 8px 14px -3px rgb(7 24 43 / 0.2), 0 22px 34px -10px rgb(7 24 43 / 0.42)" }}
-      />
-      <svg viewBox="0 0 856 540" className="absolute inset-0 size-full overflow-visible" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
-        <defs>
-          <clipPath id={id("clip")}>
-            <rect width="856" height="540" rx="32" />
-          </clipPath>
-          <linearGradient id={id("base")} x1={mirrored ? 1 : 0} y1="0" x2={mirrored ? 0 : 1} y2="1">
-            <stop offset="0" stopColor={t.base[0]} />
-            <stop offset="0.5" stopColor={t.base[1]} />
-            <stop offset="1" stopColor={t.base[2]} />
-          </linearGradient>
-          <linearGradient id={id("rim")} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor={t.rim[0]} />
-            <stop offset="0.5" stopColor={t.rim[0]} stopOpacity="0.25" />
-            <stop offset="1" stopColor={t.rim[1]} />
-          </linearGradient>
-          <linearGradient id={id("print")} gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="720" y2="0">
-            <stop offset="0" stopColor={t.print} stopOpacity="0" />
-            <stop offset="1" stopColor={t.print} stopOpacity={t.printOpacity * 1.8} />
-          </linearGradient>
-          <linearGradient id={id("sheen")} x1="0" y1="0" x2="0.75" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity={t.sheen} />
-            <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id={id("glow")} cx="1" cy="1" r="0.7">
-            <stop offset="0" stopColor="#fff" stopOpacity={t.inverted ? 0.12 : 0.4} />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="856" height="540" rx="32" fill={`url(#${id("base")})`} />
-        <g clipPath={`url(#${id("clip")})`}>
-          {/* Glossy surface: light falling from the top left, and a soft reflection in the opposite corner. */}
-          <rect width="856" height="540" fill={`url(#${id("sheen")})`} />
-          <rect width="856" height="540" fill={`url(#${id("glow")})`} />
-          <path d={GUILLOCHE} fill="none" stroke={`url(#${id("print")})`} strokeWidth="1.2" />
-          {children}
-          {GLASS_EDGE.map((w) => (
-            <rect key={w} width="856" height="540" rx="32" fill="none" stroke={`url(#${id("rim")})`} strokeOpacity={t.inverted ? 0.085 : 0.065} strokeWidth={w} />
-          ))}
-        </g>
+    <div
+      aria-hidden="true"
+      className={`@container relative aspect-[856/540] w-full rounded-[3.74%/5.93%] ${className}`}
+      style={{
+        backgroundImage: `linear-gradient(135deg, ${t.base.join(", ")})`,
+        boxShadow: "0 1px 2px rgb(7 24 43 / 0.18), 0 10px 22px -8px rgb(7 24 43 / 0.34)",
+      }}
+    >
+      <svg viewBox="0 0 856 540" className="absolute inset-0 size-full" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
+        {children}
       </svg>
       {overlay}
     </div>
   );
 }
 
-/** Raised characters: a lit edge above, a shaded edge below, then the face. Hard edges, so it stays sharp. */
+/** Raised characters: a shaded edge below, then the face. Hard edges, so it stays sharp. */
 function Embossed({ x, y, size, spacing = 0, tone: t, children }: { x: number; y: number; size: number; spacing?: number; tone: Tone; children: string }) {
   const text = { x, fontSize: size, fontWeight: 600, letterSpacing: spacing, style: fontBody } as const;
-  const d = Math.max(1.4, size / 30);
+  const d = Math.max(1.2, size / 32);
   return (
     <>
-      <text {...text} y={y - d} fill={t.light}>
-        {children}
-      </text>
       <text {...text} y={y + d} fill={t.shade}>
         {children}
       </text>
@@ -223,7 +158,6 @@ export function CardArt({ card, className = "" }: { card: Pick<BankCard, "name" 
   return (
     <Plastic
       tone={t}
-      id={id}
       className={className}
       overlay={
         <>
@@ -232,7 +166,7 @@ export function CardArt({ card, className = "" }: { card: Pick<BankCard, "name" 
         </>
       }
     >
-      <path d={STAR} transform="translate(462 -52) scale(10.6)" fill={t.print} fillOpacity={t.printOpacity} />
+      <path d={STAR} transform="translate(470 34) scale(9)" fill={t.print} fillOpacity={t.printOpacity} />
       <text x="790" y="92" textAnchor="end" fontSize="30" fontWeight="600" letterSpacing="3" fill={t.sub} style={fontBody}>
         {t.label}
       </text>
@@ -261,7 +195,7 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
   const t = cardTone[card.tone];
   const id = useIds();
   return (
-    <Plastic tone={t} id={id} className={className} mirrored overlay={<Wordmark inverted={t.inverted} className="absolute bottom-[6.4cqw] left-[7.5cqw] text-[5.4cqw]" />}>
+    <Plastic tone={t} className={className} overlay={<Wordmark inverted={t.inverted} className="absolute bottom-[6.4cqw] left-[7.5cqw] text-[5.4cqw]" />}>
       <defs>
         <linearGradient id={id("stripe")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0d0f12" />
@@ -311,19 +245,14 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
 }
 
 /**
- * The three cards fanned out, front faces only: home page and Tarifs. Each card takes most of the box and
- * steps down and right, so every logo stays visible and nothing leaves the box.
+ * The three cards stacked in a cascade, front faces only: home page and Tarifs. Each card takes most of the
+ * box and steps down and right, so every logo stays visible and nothing leaves the box.
  */
 export function CardFan({ cards, className = "" }: { cards: Pick<BankCard, "id" | "name" | "tone">[]; className?: string }) {
-  const place = [
-    { left: "2%", top: "4%", rotate: "-5deg" },
-    { left: "8%", top: "21%", rotate: "-1deg" },
-    { left: "13%", top: "38%", rotate: "3deg" },
-  ];
   return (
-    <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.93] w-full max-w-md lg:max-w-[25rem] ${className}`}>
+    <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.83] w-full max-w-[34rem] ${className}`}>
       {cards.slice(0, 3).map((c, i) => (
-        <div key={c.id} className="absolute w-[84%]" style={{ left: place[i].left, top: place[i].top, rotate: place[i].rotate }}>
+        <div key={c.id} className="absolute w-[86%]" style={{ left: `${i * 7}%`, top: `${i * 17.2}%` }}>
           <CardArt card={c} />
         </div>
       ))}

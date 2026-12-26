@@ -30,14 +30,14 @@ function Marker({ n, at }: { n: number; at: { left: string; top: string } }) {
 export function CardAnatomy({ card, items }: Props) {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div aria-hidden="true" className="mx-auto grid w-full max-w-md gap-7 sm:gap-10">
-        <div className="relative -rotate-2">
+      <div aria-hidden="true" className="mx-auto grid w-full max-w-[32rem] gap-7 sm:gap-9">
+        <div className="relative">
           <CardArt card={card} />
           {front.map((at, i) => (
             <Marker key={i} n={i + 1} at={at} />
           ))}
         </div>
-        <div className="relative rotate-2 sm:ml-[8%]">
+        <div className="relative">
           <CardBack card={card} />
           <Marker n={3} at={back} />
         </div>
