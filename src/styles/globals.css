@@ -146,7 +146,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-transparent px-5 font-display text-base font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,translate] active:translate-y-px disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-transparent px-4 font-display text-base font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,translate] active:translate-y-px disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60;
 }
 
 @utility btn-accent {

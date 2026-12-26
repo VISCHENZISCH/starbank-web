@@ -58,7 +58,7 @@ export function Hero() {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
 
         <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[37rem] sm:pt-[1.875rem] lg:min-h-[42rem] lg:pt-[6.625rem]">
-          <div className="grid flex-1 items-center py-14 sm:items-stretch sm:py-0">
+          <div className="grid flex-1 items-end pt-14 pb-20 sm:items-stretch sm:pt-0 sm:pb-24">
             {slides.map((s, i) => {
               const current = i === active;
               const Title = i === 0 ? "h1" : "h2";
@@ -70,7 +70,7 @@ export function Hero() {
                   aria-label={`${i + 1} sur ${slides.length}`}
                   aria-hidden={!current}
                   inert={!current}
-                  className={`col-start-1 row-start-1 flex max-w-2xl flex-col items-start sm:pb-10 transition-[opacity,translate] duration-700 ease-out ${
+                  className={`col-start-1 row-start-1 flex max-w-2xl flex-col items-start transition-[opacity,translate] duration-700 ease-out ${
                     current ? "translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
                   }`}
                 >
@@ -78,7 +78,7 @@ export function Hero() {
                   <Title className="text-[2.256rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.384rem]">{s.title}</Title>
                   <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
-                  <Link href={s.cta.href} className="btn-accent mt-8 max-sm:w-full sm:mt-0">
+                  <Link href={s.cta.href} className="btn-accent mt-8 sm:mt-0">
                     {s.cta.href === openAccount.href ? <Icon name="lock" className="size-5 shrink-0" /> : null}
                     {s.cta.label}
                     {s.cta.href === openAccount.href ? null : <Icon name="chevron" className="size-4" />}
@@ -86,21 +86,17 @@ export function Hero() {
                 </div>
               );
             })}
-          </div>
-
-          <div className="-mr-2.5 flex justify-end pb-4 sm:pb-6">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
-              className="flex size-11 motion-reduce:hidden cursor-pointer items-center justify-center rounded-sm text-white transition-colors hover:text-orange"
+              className="col-start-1 row-start-1 flex size-12 cursor-pointer items-center justify-center self-end justify-self-end rounded-sm bg-night/60 text-white backdrop-blur-sm transition-colors hover:bg-night/80 hover:text-orange motion-reduce:hidden"
             >
-              <Icon name={playing ? "pause" : "play"} className="size-6 drop-shadow-[0_1px_3px_rgb(7_24_43/0.8)]" />
+              <Icon name={playing ? "pause" : "play"} className="size-5" />
             </button>
           </div>
         </div>
       </section>
-
     </>
   );
 }

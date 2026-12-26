@@ -78,7 +78,7 @@ export function CardPicker({ cards, cta, title, text }: Props) {
             </div>
           ))}
         </dl>
-        <Link href={cta.href} className="btn-primary mt-8 max-sm:w-full">
+        <Link href={cta.href} className="btn-primary mt-8">
           {cta.label}
         </Link>
       </div>

@@ -45,7 +45,7 @@ export function AccountCompare({ comparison: c }: { comparison: AccountCompariso
             <td />
             {c.accounts.map((a, i) => (
               <td key={a.offer.id} className={`px-6 py-7 lg:px-8 ${i === 0 ? "on-dark rounded-b-lg bg-night" : ""}`}>
-                <Link href={a.offer.cta.href} aria-label={`${a.offer.cta.label} : ${a.offer.title}`} className={`w-full px-3 text-center whitespace-normal ${i === 0 ? "btn-accent" : "btn-secondary"}`}>
+                <Link href={a.offer.cta.href} aria-label={`${a.offer.cta.label} : ${a.offer.title}`} className={`text-center whitespace-normal ${i === 0 ? "btn-accent" : "btn-secondary"}`}>
                   {a.offer.cta.label}
                 </Link>
               </td>
@@ -72,7 +72,7 @@ export function AccountCompare({ comparison: c }: { comparison: AccountCompariso
                 </div>
               ))}
             </dl>
-            <Link href={a.offer.cta.href} aria-label={`${a.offer.cta.label} : ${a.offer.title}`} className={`mt-5 w-full ${i === 0 ? "btn-accent" : "btn-secondary"}`}>
+            <Link href={a.offer.cta.href} aria-label={`${a.offer.cta.label} : ${a.offer.title}`} className={`mt-5 ${i === 0 ? "btn-accent" : "btn-secondary"}`}>
               {a.offer.cta.label}
             </Link>
           </li>

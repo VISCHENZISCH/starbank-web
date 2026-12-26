@@ -46,7 +46,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-          <OnlineBankingButton tone="accent" className="mt-6 max-md:w-full md:mt-0 lg:mt-6 lg:px-5 xl:px-6" />
+          <OnlineBankingButton tone="accent" className="mt-6 md:mt-0 lg:mt-6" />
         </div>
       </div>
       <div className="container-sb">

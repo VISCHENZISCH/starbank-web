@@ -21,7 +21,7 @@ export function Unavailable({ service }: { service: UnavailableService }) {
         </h1>
         <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-neutral-700">{service.text}</p>
         <Countdown to={servicesOpenAt} label="Disponible dans" />
-        <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
           {service.actions.map((a, i) => (
             <Link key={a.href} href={a.href} className={i === 0 ? "btn-accent" : "btn-secondary"}>
               {a.label}

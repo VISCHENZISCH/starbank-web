@@ -27,7 +27,7 @@ export function AgencyList({ agencies, active, onActive }: Props) {
               <span className="text-sm font-semibold text-neutral-600">DAB</span>
             </p>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex">
+          <div className="mt-4 flex flex-wrap gap-3">
             <a href={directionsHref(a)} target="_blank" rel="noopener noreferrer" aria-label={`${agencyList.directions} vers ${a.city} (nouvel onglet)`} className="btn-primary px-4">
               <Icon name="pin" className="size-4 shrink-0" />
               {agencyList.directions}

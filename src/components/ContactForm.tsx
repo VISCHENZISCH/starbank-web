@@ -53,7 +53,7 @@ export function ContactForm() {
           </Link>
         </span>
       </label>
-      <button type="submit" className="btn-accent sm:col-span-2 sm:justify-self-start sm:px-10">
+      <button type="submit" className="btn-accent justify-self-start sm:col-span-2">
         {form.submit}
       </button>
       <div role="status" className="sm:col-span-2 empty:hidden">

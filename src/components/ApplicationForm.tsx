@@ -105,7 +105,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
           </Link>
         </span>
       </label>
-      <button type="submit" className="btn-primary sm:col-span-2 sm:justify-self-start sm:px-10">
+      <button type="submit" className="btn-primary justify-self-start sm:col-span-2">
         {f.submit}
       </button>
       <div role="status" className="sm:col-span-2 empty:hidden">

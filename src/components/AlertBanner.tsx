@@ -86,7 +86,7 @@ export function AlertBanner() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
             <a href={fraudAlert.cta.href} className="btn-primary">
               {fraudAlert.cta.label}
             </a>

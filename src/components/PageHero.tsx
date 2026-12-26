@@ -22,7 +22,7 @@ export function PageHero({ eyebrow, title, text, image, links, children }: Props
           {title}
         </h1>
         <p className={`mt-5 max-w-[74ch] text-lg leading-relaxed ${image ? "text-white/90" : "text-mist"}`}>{text}</p>
-        {children ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">{children}</div> : null}
+        {children ? <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div> : null}
         {links ? (
           <nav aria-label="Sur cette page" className="mt-7 sm:mt-10">
             <ul className="-mx-5 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:overflow-visible sm:px-0">
