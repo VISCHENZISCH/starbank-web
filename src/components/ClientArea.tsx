@@ -70,10 +70,10 @@ const text = (data: FormData, name: string) => String(data.get(name) ?? "");
 
 function Safety() {
   return (
-    <ul className="max-w-[46ch] space-y-3 text-neutral-700">
+    <ul className="space-y-3">
       {t.safety.map((s) => (
         <li key={s} className="flex items-start gap-3">
-          <Icon name="lock" className="mt-0.5 size-5 shrink-0 text-orange-deep" />
+          <Icon name="lock" className="mt-0.5 size-5 shrink-0 text-orange" />
           {s}
         </li>
       ))}
@@ -84,8 +84,8 @@ function Safety() {
 function SignIn({ notice, onStep, onOther }: StepProps & { notice: string; onOther: () => void }) {
   const { error, busy, send } = useSend(onStep);
   return (
-    <PortalScreen title={t.signIn.title} text={t.signIn.text} aside={<Safety />}>
-      <form onSubmit={send((d) => portal.signIn(text(d, "numero"), text(d, "motDePasse")))} className="grid gap-5">
+    <PortalScreen image={t.image} title={t.signIn.title} text={t.signIn.text} aside={<Safety />}>
+      <form onSubmit={send((d) => portal.signIn(text(d, "numero"), text(d, "motDePasse")))} className="grid gap-7">
         <p role="status" className="rounded-sm bg-tint p-4 empty:hidden">
           {error ? "" : notice}
         </p>
@@ -106,8 +106,8 @@ function SignIn({ notice, onStep, onOther }: StepProps & { notice: string; onOth
 function Activate({ onStep, onOther }: StepProps & { onOther: () => void }) {
   const { error, busy, send } = useSend(onStep);
   return (
-    <PortalScreen title={t.activate.title} text={t.activate.text} aside={<p className="max-w-[46ch] text-neutral-700">{t.activate.forgotten}</p>}>
-      <form onSubmit={send((d) => portal.activate(text(d, "numero"), text(d, "code"), text(d, "motDePasse")))} className="grid gap-5">
+    <PortalScreen image={t.image} title={t.activate.title} text={t.activate.text} aside={<p>{t.activate.forgotten}</p>}>
+      <form onSubmit={send((d) => portal.activate(text(d, "numero"), text(d, "code"), text(d, "motDePasse")))} className="grid gap-7">
         <FormError>{error}</FormError>
         <Field label="Numéro de client" name="numero" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} placeholder="CLI-" />
         <CodeField label="Code d'activation" name="code" />
@@ -140,8 +140,8 @@ function Enrol({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
   }, []);
 
   return (
-    <PortalScreen title={t.enrol.title} text={t.enrol.text}>
-      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-6">
+    <PortalScreen image={t.image} title={t.enrol.title} text={t.enrol.text}>
+      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-7">
         <FormError>{error || loadError}</FormError>
         <ol className="list-decimal space-y-6 pl-5 marker:font-semibold marker:text-orange-deep">
           <li className="pl-1">{t.enrol.steps[0]}</li>
@@ -172,8 +172,8 @@ function Enrol({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
 function Verify({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
   const { error, busy, send } = useSend(onStep);
   return (
-    <PortalScreen title={t.verify.title} text={t.verify.text} aside={<Safety />}>
-      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-6">
+    <PortalScreen image={t.image} title={t.verify.title} text={t.verify.text} aside={<Safety />}>
+      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-7">
         <FormError>{error}</FormError>
         <CodeField label="Code à 6 chiffres" name="code" />
         <Actions busy={busy} submit={t.verify.submit} onCancel={onCancel} />

@@ -23,7 +23,7 @@ export function PortalGate({ screen, children }: { screen: "client-area" | "open
 
   // Section unique et stable : l'apparition au défilement (Reveal) n'observe que celles présentes au chargement.
   return (
-    <section className="flex flex-1 flex-col bg-tint" aria-busy={state.status === "checking"}>
+    <section className={`flex flex-1 flex-col ${state.status === "up" ? "bg-white" : "bg-tint"}`} aria-busy={state.status === "checking"}>
       <noscript>{children}</noscript>
       {state.status === "checking" ? (
         <p role="status" className="container-sb py-32 text-center text-neutral-600">

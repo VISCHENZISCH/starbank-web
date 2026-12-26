@@ -1,9 +1,10 @@
 export const openingForm = {
+  image: "/images/unsplash/bloc-comptes.webp",
   title: "Ouvrir un compte",
   text: "Quatre étapes, environ trois minutes. Un conseiller vérifie ensuite votre identité avec vous.",
   fiction: "StarBank est une banque fictive : utilisez des informations inventées.",
   steps: ["Votre pays", "Votre identité", "Vos coordonnées", "Vos accords"],
-  country: { legend: "Où habitez-vous ?", soon: "Bientôt" },
+  country: { legend: "Où habitez-vous ?", open: "Disponible", soon: "Bientôt" },
   consents: [
     { name: "accepteConditions", text: "J'ai lu et j'accepte les ", link: { label: "mentions légales", href: "/mentions-legales" }, after: "." },
     {
@@ -29,6 +30,7 @@ export const openingForm = {
 };
 
 export const clientArea = {
+  image: "/images/unsplash/menu-particuliers.webp",
   signIn: {
     title: "Espace client",
     text: "Consultez vos comptes et vos opérations.",
@@ -64,6 +66,7 @@ export const clientArea = {
   expired: "Votre session s'est fermée. Reconnectez-vous pour continuer.",
   accounts: {
     legend: "Choisissez un compte",
+    total: "Total de vos comptes",
     empty: "Aucune opération sur ce compte pour le moment.",
     readOnly: "Cet espace sert à consulter vos comptes. Pour un virement, adressez-vous à votre conseiller.",
     types: { Courant: "Compte courant", Epargne: "Compte d'épargne", Professionnel: "Compte professionnel" },

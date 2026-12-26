@@ -2,16 +2,30 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { clientArea } from "@/content/espace-client";
-import { errorMessage, portal, PortalError, type Account, type OperationPage, type Session } from "@/lib/portal";
+import { errorMessage, portal, PortalError, type Account, type Operation, type OperationPage, type Session } from "@/lib/portal";
+import { Icon } from "./Icon";
 import { FormError, useScrollTop } from "./PortalForm";
+import { SectionStar } from "./SectionStar";
 
 const t = clientArea.accounts;
 const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
-const day = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const day = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long" });
+const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
 const moment = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
 const money = (amount: number, currency: string) => `${number.format(amount)} ${currency === "XOF" ? "FCFA" : currency}`;
 const signed = (amount: number, currency: string) => `${amount > 0 ? "+" : "−"} ${money(Math.abs(amount), currency)}`;
+
+/** Les opérations arrivent de la plus récente à la plus ancienne : on les coupe à chaque changement de mois. */
+function byMonth(operations: Operation[]) {
+  const groups: { label: string; operations: Operation[] }[] = [];
+  for (const o of operations) {
+    const label = month.format(new Date(o.date));
+    if (groups.at(-1)?.label !== label) groups.push({ label, operations: [] });
+    groups.at(-1)?.operations.push(o);
+  }
+  return groups;
+}
 
 type Props = { session: Session; onSignOut: () => Promise<void>; onExpired: () => void };
 
@@ -61,85 +75,101 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.taille)) : 1;
 
+  // Un total n'a de sens que dans une seule monnaie.
+  const total = accounts && accounts.length > 1 && accounts.every((a) => a.devise === accounts[0].devise) ? accounts.reduce((sum, a) => sum + a.solde, 0) : null;
+
   return (
-    <div className="container-sb py-10 lg:py-16">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="h-section">Bonjour {session.prenom}</h1>
-        <button type="button" onClick={() => onSignOut().catch(onFailure)} className="btn-secondary">
-          Se déconnecter
-        </button>
-      </div>
-      <p className="mt-3 max-w-[60ch] text-neutral-700">{t.readOnly}</p>
-
-      <div className="mt-6">
-        <FormError>{error}</FormError>
-      </div>
-
-      {accounts ? (
-        <fieldset className="mt-8">
-          <legend className="sr-only">{t.legend}</legend>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,13.5rem)] sm:gap-4">
-            {accounts.map((a) => (
-              <label
-                key={a.id}
-                className="flex aspect-square cursor-pointer flex-col justify-between rounded-sm bg-white p-4 ring-1 ring-neutral-300 transition-shadow hover:ring-neutral-500 has-checked:ring-2 has-checked:ring-orange has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
-              >
-                <span className="flex items-start justify-between gap-2">
-                  <span>
-                    <span className="block leading-tight font-semibold text-navy">{a.intitule || t.types[a.type]}</span>
-                    <span className="amount mt-1 block text-sm font-normal text-neutral-600">{a.numero}</span>
-                  </span>
-                  <input type="radio" name="compte" checked={view?.id === a.id} onChange={() => setView({ id: a.id, page: 1 })} className="mt-0.5 size-4 shrink-0 accent-orange-deep" />
-                </span>
-                <span>
-                  {a.bloque ? <span className="mb-1 block text-sm font-semibold text-danger">{t.blocked}</span> : null}
-                  <span className="amount block text-xl leading-tight text-navy sm:text-2xl">{money(a.solde, a.devise)}</span>
-                </span>
-              </label>
-            ))}
+    <>
+      <div className="on-dark relative isolate overflow-hidden bg-night text-white">
+        <SectionStar tone="dark" />
+        <div className="container-sb py-10 lg:py-14">
+          <div className="flex items-start justify-between gap-x-6">
+            <div>
+              <h1 className="h-section text-white">Bonjour {session.prenom}</h1>
+              {total !== null && accounts ? (
+                <p className="mt-3 text-mist">
+                  {t.total} : <span className="amount text-white">{money(total, accounts[0].devise)}</span>
+                </p>
+              ) : null}
+            </div>
+            <button type="button" onClick={() => onSignOut().catch(onFailure)} className="btn-on-dark shrink-0">
+              Se déconnecter
+            </button>
           </div>
-        </fieldset>
-      ) : null}
 
-      {data ? (
-        <div className="mt-10 rounded-sm bg-white p-5 ring-1 ring-line sm:p-8" aria-live="polite">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h2 className="text-2xl">Opérations</h2>
-            <p className="text-sm text-neutral-600">Solde relevé le {moment.format(new Date(data.compte.arreteLe))}</p>
-          </div>
-          {data.operations.length === 0 ? (
-            <p className="mt-6 text-neutral-700">{t.empty}</p>
-          ) : (
-            <ul className="mt-4 divide-y divide-line">
-              {data.operations.map((o) => (
-                <li key={o.reference} className="flex items-baseline justify-between gap-4 py-3.5">
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-navy">{o.libelle}</span>
-                    <span className="block text-sm text-neutral-600">
-                      {day.format(new Date(o.date))}
-                      <span className="hidden sm:inline">, référence {o.reference}</span>
+          {accounts ? (
+            <fieldset className="mt-8 lg:mt-10">
+              <legend className="sr-only">{t.legend}</legend>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,14rem)] sm:gap-4">
+                {accounts.map((a) => (
+                  <label
+                    key={a.id}
+                    className="group flex aspect-square cursor-pointer flex-col justify-between rounded-sm bg-[#1a2d43] p-4 transition-colors hover:bg-[#22384f] has-checked:bg-white has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange sm:p-5"
+                  >
+                    <input type="radio" name="compte" checked={view?.id === a.id} onChange={() => setView({ id: a.id, page: 1 })} className="sr-only" />
+                    <span className="flex items-start justify-between">
+                      <Icon name={a.type === "Epargne" ? "savings" : a.type === "Professionnel" ? "briefcase" : "wallet"} className="size-8 text-orange group-has-checked:text-orange-deep" />
+                      {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-xs font-semibold text-white">{t.blocked}</span> : null}
                     </span>
-                  </span>
-                  <span className={`amount shrink-0 whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{signed(o.montant, data.compte.devise)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {pages > 1 ? (
-            <nav aria-label="Pages des opérations" className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <button type="button" disabled={data.page <= 1} onClick={() => setView({ id: data.compte.id, page: data.page - 1 })} className="btn-secondary">
-                Plus récentes
-              </button>
-              <p className="order-first w-full text-center text-sm text-neutral-600 sm:order-none sm:w-auto">
-                Page {data.page} sur {pages}
-              </p>
-              <button type="button" disabled={data.page >= pages} onClick={() => setView({ id: data.compte.id, page: data.page + 1 })} className="btn-secondary">
-                Plus anciennes
-              </button>
-            </nav>
+                    <span>
+                      <span className="block leading-tight font-semibold">{a.intitule || t.types[a.type]}</span>
+                      <span className="block text-sm text-mist group-has-checked:text-neutral-600">{a.numero}</span>
+                      <span className="amount mt-2 block text-xl leading-tight sm:text-2xl">{money(a.solde, a.devise)}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           ) : null}
         </div>
-      ) : null}
-    </div>
+      </div>
+
+      <div className="container-sb py-10 lg:py-14">
+        <FormError>{error}</FormError>
+        {data ? (
+          <div aria-live="polite">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className="h-sub">Opérations</h2>
+              <p className="text-sm text-neutral-600">Solde relevé le {moment.format(new Date(data.compte.arreteLe))}</p>
+            </div>
+            {data.operations.length === 0 ? <p className="mt-6 text-lg text-neutral-700">{t.empty}</p> : null}
+            {byMonth(data.operations).map((g) => (
+              <div key={g.label} className="mt-8 grid gap-x-10 gap-y-2 lg:grid-cols-[11rem_minmax(0,1fr)]">
+                <h3 className="text-lg first-letter:uppercase lg:pt-4">{g.label}</h3>
+                <ul className="divide-y divide-line">
+                  {g.operations.map((o) => (
+                    <li key={o.reference} className="flex items-center gap-4 py-4">
+                      <Icon name="arrowUpRight" className={`size-5 shrink-0 ${o.montant > 0 ? "rotate-180 text-success" : "text-neutral-500"}`} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block leading-snug font-semibold text-navy">{o.libelle}</span>
+                        <span className="block text-sm text-neutral-600">
+                          {day.format(new Date(o.date))}
+                          <span className="hidden sm:inline">, référence {o.reference}</span>
+                        </span>
+                      </span>
+                      <span className={`amount shrink-0 text-lg whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{signed(o.montant, data.compte.devise)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {pages > 1 ? (
+              <nav aria-label="Pages des opérations" className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" disabled={data.page <= 1} onClick={() => setView({ id: data.compte.id, page: data.page - 1 })} className="btn-secondary">
+                  Plus récentes
+                </button>
+                <p className="order-first w-full text-center text-sm text-neutral-600 sm:order-none sm:w-auto">
+                  Page {data.page} sur {pages}
+                </p>
+                <button type="button" disabled={data.page >= pages} onClick={() => setView({ id: data.compte.id, page: data.page + 1 })} className="btn-secondary">
+                  Plus anciennes
+                </button>
+              </nav>
+            ) : null}
+          </div>
+        ) : null}
+        <p className="mt-10 max-w-[60ch] text-sm text-neutral-600">{t.readOnly}</p>
+      </div>
+    </>
   );
 }

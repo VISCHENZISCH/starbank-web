@@ -67,7 +67,7 @@ const drawings = {
     fill: "M6.2 10.6c1.6 3.1 4.1 5.6 7.2 7.2l2.4-2.4c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.9.6.6 0 1.1.5 1.1 1.1v3.8c0 .6-.5 1.1-1.1 1.1C10.6 21.7 2.3 13.4 2.3 3.2c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1 0 1.4.2 2.7.6 3.9.1.4 0 .8-.3 1.1Z",
   },
   chat: { fill: `M4.8 2.8h14.4a2.6 2.6 0 0 1 2.6 2.6v8.9a2.6 2.6 0 0 1-2.6 2.6h-7.4L6.4 21.7v-4.8H4.8a2.6 2.6 0 0 1-2.6-2.6V5.4a2.6 2.6 0 0 1 2.6-2.6Z${dot(7.6, 9.9, 1.3)}${dot(12, 9.9, 1.3)}${dot(16.4, 9.9, 1.3)}` },
-  alert: { fill: `M10.1 3.1a2.2 2.2 0 0 1 3.8 0l8.3 14.5a2.2 2.2 0 0 1-1.9 3.3H3.7a2.2 2.2 0 0 1-1.9-3.3Z${dot(12, 17.3, 1.25)}`, cut: "M12 8.6v5", cutWidth: 2 },
+  alert: {}, // en deux couleurs : AlertSign
   card: { fill: "M4 4.3h16a2 2 0 0 1 2 2v1.6H2V6.3a2 2 0 0 1 2-2ZM2 10.6h20v7.1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z", cut: "M5.4 15.8h4.6", cutWidth: 1.6 },
   ban: { line: `${dot(12, 12, 8.9)}M5.8 5.8l12.4 12.4`, lineWidth: 2.3 },
 
@@ -81,8 +81,24 @@ export type IconName = keyof typeof drawings;
 
 type Props = { name: IconName; className?: string };
 
+const ALERT_TRIANGLE = "M12 3.3 3 20.7h18Z";
+
+/** Panneau d'attention : toujours rouge et blanc, quelle que soit la couleur du texte voisin. */
+function AlertSign({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" strokeLinejoin="round" className={className}>
+      <path d={ALERT_TRIANGLE} className="fill-alert stroke-alert" strokeWidth="4.5" />
+      <path d={ALERT_TRIANGLE} className="stroke-white" fill="none" strokeWidth="2.3" />
+      <path d={ALERT_TRIANGLE} className="fill-alert stroke-alert" strokeWidth="0.9" />
+      <path d="M10.5 8.8c0-1 .6-1.5 1.5-1.5s1.5.5 1.5 1.5l-.95 7.1h-1.1Z" className="fill-white" />
+      <circle cx="12" cy="18.2" r="1.45" className="fill-white" />
+    </svg>
+  );
+}
+
 export function Icon({ name, className = "size-5" }: Props) {
   const id = useId();
+  if (name === "alert") return <AlertSign className={className} />;
   const d: Drawing = drawings[name];
   const cut = Boolean(d.cut || d.cutFill);
   const cap = d.cap ?? "round";

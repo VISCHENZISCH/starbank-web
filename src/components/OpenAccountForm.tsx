@@ -68,56 +68,57 @@ export function OpenAccountForm() {
   return (
     <PortalScreen
       logo
+      image={t.image}
       title={t.title}
       text={t.text}
       aside={
-        <p className="flex max-w-[46ch] items-start gap-3 text-neutral-700">
-          <Icon name="alert" className="mt-0.5 size-5 shrink-0 text-orange-deep" />
+        <p className="flex items-start gap-3">
+          <Icon name="alert" className="mt-0.5 size-6 shrink-0" />
           {t.fiction}
         </p>
       }
     >
-      <form onSubmit={onSubmit} className="grid gap-6">
+      <form onSubmit={onSubmit} className="grid gap-8">
         <div>
-          <p className="text-sm text-neutral-600">
+          <div aria-hidden="true" className="grid grid-cols-4 gap-1.5">
+            {t.steps.map((s, i) => (
+              <span key={s} className={`h-1 rounded-xs transition-colors ${i <= step ? "bg-orange" : "bg-neutral-200"}`} />
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-neutral-600">
             Étape {step + 1} sur {t.steps.length}
           </p>
-          <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl outline-none">
-            {t.steps[step]}
+          <h2 ref={heading} tabIndex={-1} className="h-sub mt-1 outline-none">
+            {step === 0 ? t.country.legend : t.steps[step]}
           </h2>
-          <div aria-hidden="true" className="mt-4 h-1 bg-neutral-200">
-            <div className="h-full bg-orange transition-[width]" style={{ width: `${((step + 1) / t.steps.length) * 100}%` }} />
-          </div>
         </div>
 
         <FormError>{error}</FormError>
 
         {step === 0 ? (
           <fieldset>
-            <legend className="font-semibold text-navy">{t.country.legend}</legend>
-            <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+            <legend className="sr-only">{t.country.legend}</legend>
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {countries.map((c) => (
                 <label
                   key={c.code}
-                  className={`flex aspect-square flex-col justify-between rounded-sm p-3 ring-1 transition-shadow has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep ${
-                    c.current ? "cursor-pointer ring-neutral-300 hover:ring-neutral-500 has-checked:ring-2 has-checked:ring-orange" : "cursor-not-allowed bg-neutral-50 text-neutral-600 ring-line"
+                  className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-sm bg-tint p-2 text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep ${
+                    c.current ? "cursor-pointer text-navy hover:bg-neutral-200 has-checked:bg-navy has-checked:text-white" : "cursor-not-allowed text-neutral-600"
                   }`}
                 >
-                  <span className="flex items-start justify-between">
-                    <Flag code={c.code} className={`h-5 w-7.5 ${c.current ? "" : "opacity-60"}`} />
-                    <input
-                      type="radio"
-                      name="pays"
-                      value={c.code}
-                      disabled={!c.current}
-                      checked={values.pays === c.code}
-                      onChange={() => setValues((v) => ({ ...v, pays: c.code }))}
-                      className={c.current ? "size-4 accent-orange-deep" : "sr-only"}
-                    />
-                  </span>
-                  <span className="text-sm leading-tight font-semibold">
+                  <input
+                    type="radio"
+                    name="pays"
+                    value={c.code}
+                    disabled={!c.current}
+                    checked={values.pays === c.code}
+                    onChange={() => setValues((v) => ({ ...v, pays: c.code }))}
+                    className="sr-only"
+                  />
+                  <Flag code={c.code} className={`h-8 w-12 sm:h-10 sm:w-15 ${c.current ? "" : "opacity-45"}`} />
+                  <span className="grid min-h-9 content-start text-sm leading-tight font-semibold">
                     {c.name}
-                    {c.current ? null : <span className="block text-xs font-normal">{t.country.soon}</span>}
+                    <span className="mt-0.5 text-xs font-normal">{c.current ? t.country.open : t.country.soon}</span>
                   </span>
                 </label>
               ))}
@@ -126,7 +127,7 @@ export function OpenAccountForm() {
         ) : null}
 
         {step === 1 ? (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             <Field label="Prénom" {...field("prenom")} required maxLength={100} autoComplete="given-name" />
             <Field label="Nom" {...field("nom")} required maxLength={100} autoComplete="family-name" />
             <Field label="Date de naissance" type="date" {...field("dateNaissance")} required min="1910-01-01" autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
@@ -134,7 +135,7 @@ export function OpenAccountForm() {
         ) : null}
 
         {step === 2 ? (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
             <Field label="E-mail" type="email" {...field("courriel")} required maxLength={254} autoComplete="email" hint="Votre code d'activation y sera envoyé." className="sm:col-span-2" />
             <Field label="Téléphone" type="tel" {...field("telephone")} required maxLength={25} autoComplete="tel" placeholder="01 97 00 00 00" />
             <Field label="Ville" {...field("ville")} required maxLength={100} autoComplete="address-level2" />
@@ -142,7 +143,7 @@ export function OpenAccountForm() {
         ) : null}
 
         {step === 3 ? (
-          <fieldset className="grid gap-4">
+          <fieldset className="grid gap-5">
             <legend className="sr-only">{t.steps[3]}</legend>
             {t.consents.map((c) => (
               <label key={c.name} className="flex cursor-pointer items-start gap-3">
@@ -195,7 +196,7 @@ function newKey() {
 function Done({ result }: { result: OpeningResult }) {
   const demo = result.demonstration;
   return (
-    <PortalScreen logo title={t.done.title} text={t.done.text}>
+    <PortalScreen logo image={t.image} title={t.done.title} text={t.done.text}>
       <p className="text-sm text-neutral-600">Référence de la demande</p>
       <p className="amount mt-1 text-3xl text-navy">{result.reference}</p>
       <h2 className="mt-8 text-xl">La suite</h2>

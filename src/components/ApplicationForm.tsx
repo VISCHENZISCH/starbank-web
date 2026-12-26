@@ -88,7 +88,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
         </label>
         {error ? (
           <p id="cv-erreur" className="mt-2 flex items-start gap-2 text-sm text-danger">
-            <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
+            <Icon name="alert" className="size-5 shrink-0" />
             {error}
           </p>
         ) : null}

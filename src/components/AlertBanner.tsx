@@ -44,7 +44,7 @@ function ScamMessage() {
                     ) : null}
                   </p>
                   <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-danger">
-                    <Icon name="alert" className="size-4 shrink-0" />
+                    <Icon name="alert" className="size-5 shrink-0" />
                     {m.clue}
                   </p>
                 </li>

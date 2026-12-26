@@ -15,7 +15,7 @@ export function Field({ label, hint, error, type, className = "", ...input }: Fi
   return (
     <div className={className}>
       <div className="flex items-end justify-between gap-4">
-        <label htmlFor={id} className="font-semibold text-navy">
+        <label htmlFor={id} className="field-label text-neutral-600">
           {label}
         </label>
         {secret ? (
@@ -30,7 +30,7 @@ export function Field({ label, hint, error, type, className = "", ...input }: Fi
         type={secret && visible ? "text" : type}
         aria-invalid={error ? true : undefined}
         aria-describedby={note ? `${id}-note` : undefined}
-        className={`field text-[1rem] ${error ? "ring-2 ring-danger" : ""}`}
+        className={`field-line ${error ? "border-solid border-danger" : ""}`}
       />
       {note ? (
         <p id={`${id}-note`} className={`mt-1.5 text-sm ${error ? "text-danger" : "text-neutral-600"}`}>
@@ -50,7 +50,7 @@ export function FormError({ children }: { children: ReactNode }) {
     <div role="alert" className="empty:hidden">
       {children ? (
         <p className="flex items-start gap-3 rounded-sm bg-[#fdeeec] p-4 text-danger">
-          <Icon name="alert" className="mt-0.5 size-5 shrink-0" />
+          <Icon name="alert" className="size-6 shrink-0" />
           <span>{children}</span>
         </p>
       ) : null}
@@ -65,23 +65,27 @@ export function useScrollTop() {
   }, []);
 }
 
-type ScreenProps = { title: string; text: string; logo?: boolean; aside?: ReactNode; children: ReactNode };
+type ScreenProps = { title: string; text: string; image: string; logo?: boolean; aside?: ReactNode; children: ReactNode };
 
-/** Écran du portail : le propos à gauche, la saisie à droite sur fond blanc. */
-export function PortalScreen({ title, text, logo = false, aside, children }: ScreenProps) {
+/** Écran du portail : le propos sur une photo à gauche, la saisie à droite sur fond blanc. */
+export function PortalScreen({ title, text, image, logo = false, aside, children }: ScreenProps) {
   useScrollTop();
   return (
-    <div className="relative isolate flex-1 overflow-hidden">
-      <SectionStar />
-      <div className="container-sb grid gap-x-16 gap-y-8 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-20">
-        <div>
-          {logo ? <Logo size="form" className="mb-8 lg:mb-10" /> : null}
-          <h1 className="h-section">{title}</h1>
-          <p className="mt-4 max-w-[46ch] text-lg text-neutral-700">{text}</p>
-          {aside ? <div className="mt-8 hidden lg:block">{aside}</div> : null}
+    <div className="grid flex-1 lg:grid-cols-2">
+      {/* La photo descend jusque sous la vague du pied de page (espace réservé : globals.css). */}
+      <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
+        <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[50%_0%] lg:object-[50%_25%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/75 to-night/25" />
+        <div className={`w-full px-5 ${logo ? "pt-44" : "pt-28"} pb-8 sm:px-6 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pt-20 lg:pb-28`}>
+          {logo ? <Logo inverted size="form" className="mb-6 lg:mb-8" /> : null}
+          <h1 className="h-section text-white">{title}</h1>
+          <p className="mt-3 max-w-[42ch] text-lg text-white/90">{text}</p>
+          {aside ? <div className="mt-6 max-w-[46ch] text-white/90">{aside}</div> : null}
         </div>
-        <div className="rounded-sm bg-white p-5 ring-1 ring-line sm:p-8">{children}</div>
-        {aside ? <div className="lg:hidden">{aside}</div> : null}
+      </div>
+      <div className="relative isolate overflow-hidden">
+        <SectionStar className="max-sm:w-20" />
+        <div className="w-full max-w-[40rem] px-5 pt-16 pb-10 sm:px-6 lg:min-h-[42rem] lg:px-16 lg:py-20">{children}</div>
       </div>
     </div>
   );

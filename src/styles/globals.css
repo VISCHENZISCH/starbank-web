@@ -25,6 +25,7 @@
   --color-neutral-700: #35455a;
 
   --color-danger: #b42318;
+  --color-alert: #cd3131;
   --color-success: #067647;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
