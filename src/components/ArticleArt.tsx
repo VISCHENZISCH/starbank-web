@@ -200,100 +200,18 @@ function FraudScene({ id }: SceneProps) {
   );
 }
 
-/** New agency: the front of the Bohicon branch, with its two cash machines. */
+/** New agency: the front of the branch, cut out, on a plain sky and pavement. */
 function AgencyScene({ id }: SceneProps) {
-  const palm = (x: number, y: number, s: number) => (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-2.5 0C-1 -30 -4 -55 1 -84L5 -84C2 -55 4 -30 4 0Z" fill="#8a6a4b" />
-      {[-172, -146, -112, -68, -34, -8].map((a, i) => (
-        <path key={a} d="M0 0C16 -10 36 -8 50 6C34 2 16 4 0 0Z" transform={`translate(3 -84) rotate(${a})`} fill={i % 2 ? "#3f7f5a" : "#2f6b49"} />
-      ))}
-    </g>
-  );
-  const atm = (x: number) => (
-    <g key={x}>
-      <rect x={x} y="146" width="27" height="54" rx="2.5" fill="#0b2038" />
-      <rect x={x} y="146" width="27" height="10" rx="2.5" fill="#ff6a1f" />
-      <text x={x + 13.5} y="153.8" textAnchor="middle" fontSize="7" fontWeight="700" fill="#07182b" style={font}>
-        DAB
-      </text>
-      <rect x={x + 4.5} y="160" width="18" height="12" rx="1.2" fill="#bfe0f5" />
-      <path d={`M${x + 4.5} 172l9-12h5l-9 12Z`} fill="#fff" fillOpacity="0.55" />
-      <rect x={x + 6.5} y="176" width="14" height="6.5" rx="1" fill="#8fa0b3" />
-      <rect x={x + 5.5} y="187" width="16" height="2.4" rx="1.2" fill="#04101f" />
-    </g>
-  );
   return (
     <>
       <defs>
-        <Gradient id={id("sky")} stops={["#8fc0e8", "#cfe4f4", "#fbeee2"]} />
-        <Gradient id={id("wall")} stops={["#ffffff", "#e9e6e0"]} />
-        <Gradient id={id("side")} stops={["#d5d0c7", "#beb8ad"]} />
-        <Gradient id={id("sign")} stops={["#17375c", "#0b2038"]} />
-        <Gradient id={id("glass")} stops={["#8db7d6", "#4d7fa8", "#2c5478"]} angle="diagonal" />
-        <Gradient id={id("ground")} stops={["#d7cfc4", "#bfb6a9"]} />
-        <clipPath id={id("panes")}>
-          <path d="M170 112h52v88h-52ZM228 112h72v70h-72Z" />
-        </clipPath>
+        <Gradient id={id("sky")} stops={["#86b7e0", "#c6def1", "#f6ece2"]} />
+        <Gradient id={id("ground")} stops={["#c9c3ba", "#e4dfd7"]} />
       </defs>
       <rect width="400" height="250" fill={`url(#${id("sky")})`} />
-      <circle cx="330" cy="46" r="17" fill="#fff" fillOpacity="0.85" />
-      <path d="M30 58a11 11 0 0 1 20-6 14 14 0 0 1 26 5 8 8 0 0 1 2 16H34a8 8 0 0 1-4-15ZM250 36a7 7 0 0 1 13-4 9 9 0 0 1 17 4 5 5 0 0 1 1 10h-29a5 5 0 0 1-2-10Z" fill="#fff" fillOpacity="0.75" />
-      <path d="M0 170C40 150 70 162 96 152V205H0ZM400 160C366 146 340 160 312 150V205H400Z" fill="#9dbfa5" />
-      <rect y="200" width="400" height="50" fill={`url(#${id("ground")})`} />
-      <rect y="226" width="400" height="24" fill="#66707c" />
-      <path d="M0 226H400" stroke="#f5f2ec" strokeWidth="2.5" />
-      <path d="M16 239h40M96 239h40M176 239h40M256 239h40M336 239h40" stroke="#fff" strokeOpacity="0.8" strokeWidth="2.5" />
-      <Shadow id={id("s1")} cx={204} cy={203} rx={150} ry={10} opacity={0.5} />
-      {palm(64, 204, 1.15)}
-
-      {/* Building */}
-      <path d="M314 72 334 80V200H314Z" fill={`url(#${id("side")})`} />
-      <rect x="86" y="72" width="228" height="128" fill={`url(#${id("wall")})`} />
-      <path d="M80 66H320L338 74V80H314V72H80Z" fill="#c9c3b8" />
-      <rect x="80" y="62" width="240" height="10" fill="#fff" />
-      <rect x="86" y="74" width="228" height="30" fill={`url(#${id("sign")})`} />
-      <g transform="translate(142 75.5) scale(0.7)">
-        <MarkShapes tone="dark" />
-      </g>
-      <Name x={174} y={82} width={84} inverted />
-      <rect x="86" y="104" width="228" height="3" fill="#ff6a1f" />
-      <rect x="86" y="107" width="228" height="5" fill="#04101f" fillOpacity="0.14" />
-
-      {/* Two cash machines under their canopy */}
-      <path d="M92 138h70l5 6H88Z" fill="#ff6a1f" />
-      <path d="M88 144h79v3H88Z" fill="#c94a0c" />
-      {atm(96)}
-      {atm(131)}
-
-      {/* Glass doors and window, with one reflection across all the panes */}
-      <rect x="167" y="110" width="58" height="90" fill="#0b2038" />
-      <rect x="226" y="110" width="77" height="75" fill="#0b2038" />
-      <path d="M170 112h52v88h-52ZM228 112h72v70h-72Z" fill={`url(#${id("glass")})`} />
-      <g clipPath={`url(#${id("panes")})`}>
-        <path d="M150 204 212 104h18l-62 100ZM232 204l62-100h10l-62 100Z" fill="#fff" fillOpacity="0.22" />
-        <path d="M228 168h72v14h-72Z" fill="#0b2038" fillOpacity="0.45" />
-        <circle cx="246" cy="156" r="5" fill="#0b2038" fillOpacity="0.5" />
-        <path d="M236 176c0-9 4-13 10-13s10 4 10 13Z" fill="#0b2038" fillOpacity="0.5" />
-        <circle cx="282" cy="156" r="5" fill="#0b2038" fillOpacity="0.5" />
-        <path d="M272 176c0-9 4-13 10-13s10 4 10 13Z" fill="#0b2038" fillOpacity="0.5" />
-      </g>
-      <path d="M196 112v88M264 112v70" stroke="#0b2038" strokeWidth="2.5" />
-      <path d="M191.5 148v18M200.5 148v18" stroke="#f5f5f5" strokeWidth="2" strokeLinecap="round" />
-      <rect x="182" y="124" width="28" height="11" rx="2" fill="#fff" />
-      <text x="196" y="132" textAnchor="middle" fontSize="7" fontWeight="700" fill="#067647" style={font}>
-        Ouvert
-      </text>
-      <path d="M162 200h68l5 5h-78Z" fill="#f5f2ec" />
-
-      {/* Planters */}
-      {[240, 278].map((x) => (
-        <g key={x}>
-          <path d={`M${x - 2} 194c-3-10 5-9 6-14 3 4 5 2 7-1 1 5 9 3 7 15Z`} fill="#2f6b49" />
-          <path d={`M${x - 4} 192h26l-2.5 12h-21Z`} fill="#8b8478" />
-        </g>
-      ))}
-      {palm(348, 214, 1.3)}
+      <rect y="196" width="400" height="54" fill={`url(#${id("ground")})`} />
+      <Shadow id={id("s1")} cx={200} cy={212} rx={186} ry={13} opacity={0.75} />
+      <image href="/images/agence-bohicon.webp" x="34" y="36" width="332" height="176" />
     </>
   );
 }
