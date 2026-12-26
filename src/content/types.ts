@@ -40,6 +40,8 @@ export type BankCard = {
 
 export type Agency = {
   slug: string;
+  /** Department of the map (content/carte-benin.ts) that holds the agency. */
+  department: string;
   city: string;
   address: string;
   hours: string;
