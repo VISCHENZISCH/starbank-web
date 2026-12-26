@@ -1,57 +1,70 @@
-import Link from "next/link";
 import { fraudAlert } from "@/content/home";
 import { Icon } from "./Icon";
 import { SectionWaves } from "./Wave";
 
-const crisp = { vectorEffect: "non-scaling-stroke" } as const;
-
-function ScamScene({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" aria-hidden="true" className={className}>
-      <circle cx="200" cy="250" r="230" className="fill-white" fillOpacity="0.04" />
-      <circle cx="200" cy="250" r="160" className="fill-white" fillOpacity="0.04" />
-      <rect x="62" y="22" width="276" height="560" rx="42" className="fill-white stroke-white" fillOpacity="0.05" strokeOpacity="0.25" strokeWidth="1.5" {...crisp} />
-      <rect x="165" y="40" width="70" height="14" rx="7" className="fill-white" fillOpacity="0.18" />
-      {[430, 462, 494].map((y) => (
-        <g key={y}>
-          <circle cx="100" cy={y} r="10" className="fill-white" fillOpacity="0.15" />
-          <rect x="120" y={y - 6} width="70" height="5" rx="2.5" className="fill-white" fillOpacity="0.18" />
-          <rect x="120" y={y + 3} width="110" height="4" rx="2" className="fill-white" fillOpacity="0.1" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
+/**
+ * The scam as it arrives: a phone on a night stage, each message followed by the clue that gives it away,
+ * and the verdict in a red bar across the phone. The phone runs out of the stage at the bottom.
+ */
 function ScamMessage() {
   const { sms } = fraudAlert;
   return (
-    <figure className="relative -mx-5 sm:mx-auto sm:w-full sm:max-w-xl">
-      <div className="relative overflow-hidden bg-night px-5 pt-12 pb-32 sm:rounded-lg sm:px-12 sm:pt-20 sm:pb-36">
-        <ScamScene className="absolute inset-0 size-full" />
-        <div className="relative rounded-md bg-white p-5 shadow-lift sm:p-7">
-          <div className="flex items-center gap-4 border-b border-neutral-200 pb-4">
-            <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-neutral-200 font-display text-lg font-semibold text-neutral-600">
-              ?
-            </span>
-            <div className="flex-1">
-              <p className="text-lg font-semibold text-ink">{sms.sender}</p>
-              <p className="text-sm text-neutral-600">SMS, {sms.time}</p>
+    <figure className="on-dark relative -mx-5 overflow-hidden bg-night bg-[radial-gradient(70%_55%_at_50%_40%,#1d4a7d,transparent)] px-5 pt-10 sm:mx-auto sm:w-full sm:max-w-xl sm:rounded-lg sm:px-12 sm:pt-14">
+      <div className="mx-auto max-w-[23.5rem] rounded-t-[2.75rem] bg-linear-to-br from-[#77818e] via-[#2a313b] to-[#59636f] p-[3px] pb-0">
+        <div className="rounded-t-[2.6rem] bg-[#05070a] px-2 pt-2">
+          <div className="overflow-hidden rounded-t-[2.15rem] bg-white pb-36">
+            {/* Status bar */}
+            <div aria-hidden="true" className="relative flex h-11 items-center justify-between px-7 text-sm font-semibold text-ink">
+              {sms.time}
+              <span className="absolute top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-[#05070a]" />
+              <svg viewBox="0 0 26 13" className="h-3 w-auto">
+                <rect x="0.75" y="0.75" width="21.5" height="11.5" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <rect x="3" y="3" width="14" height="7" rx="1.3" fill="currentColor" />
+                <path d="M24.5 4.5v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
             </div>
-          </div>
-          <div className="mt-5 space-y-3">
-            <p className="rounded-md rounded-tl-md bg-neutral-100 px-4 py-3.5 leading-snug text-ink sm:text-lg">
-              {sms.messages[0]}
-              <span className="mt-1.5 block font-semibold break-all text-ink underline decoration-neutral-500 underline-offset-2">{sms.link}</span>
-            </p>
-            <p className="rounded-md rounded-tl-md bg-neutral-100 px-4 py-3.5 leading-snug text-ink sm:text-lg">{sms.messages[1]}</p>
+
+            <div className="flex items-center gap-3.5 border-b border-line px-4 pt-2 pb-4">
+              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-navy text-white">
+                <Icon name="protect" className="size-10" />
+              </span>
+              <div>
+                <p className="font-display text-lg leading-tight font-semibold text-navy">{sms.title}</p>
+                <p className="mt-0.5 text-sm text-neutral-600">
+                  {sms.sender}, {sms.time}
+                </p>
+              </div>
+            </div>
+
+            <ul className="space-y-4 px-4 pt-5">
+              {sms.messages.map((m) => (
+                <li key={m.text}>
+                  <p className="rounded-2xl rounded-bl-sm bg-neutral-100 px-4 py-3 leading-snug text-ink">
+                    {m.text}
+                    {"link" in m && m.link ? (
+                      <span className="mt-1.5 block font-semibold text-danger underline underline-offset-3">
+                        {/* On the narrowest phones the address wraps before the slash, not in a word. */}
+                        {m.link.split("/")[0]}
+                        <wbr />/{m.link.split("/")[1]}
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-danger">
+                    <Icon name="alert" className="size-4 shrink-0" />
+                    {m.clue}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-      <figcaption className="absolute right-5 bottom-6 flex size-32 flex-col items-center justify-center rounded-full bg-white text-center ring-[3px] ring-danger outline-2 outline-offset-[5px] outline-danger/40 text-danger sm:right-10 sm:bottom-8 sm:size-40">
-        <Icon name="ban" className="size-7 sm:size-8" />
-        <span className="mt-1 font-display text-2xl leading-none font-bold sm:text-3xl">{sms.stamp}</span>
-        <span className="mt-1 text-xs font-semibold sm:text-sm">{sms.stampNote}</span>
+      <figcaption className="absolute inset-x-5 bottom-6 mx-auto flex max-w-[26rem] items-center gap-4 rounded-lg bg-danger px-5 py-4 text-white shadow-[0_14px_28px_-12px_rgb(7_24_43/0.7)] sm:inset-x-8 sm:bottom-9">
+        <Icon name="ban" className="size-9 shrink-0" />
+        <span>
+          <span className="block font-display text-2xl leading-none font-bold">{sms.stamp}</span>
+          <span className="mt-1 block font-medium">{sms.stampNote}</span>
+        </span>
       </figcaption>
     </figure>
   );
@@ -64,7 +77,6 @@ export function AlertBanner() {
       <div className="container-sb grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <ScamMessage />
-
         </div>
         <div>
           <h2 id="fraude-titre" className="h-section max-w-[18ch]">
@@ -83,9 +95,9 @@ export function AlertBanner() {
             ))}
           </ul>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <Link href={fraudAlert.cta.href} className="btn-primary">
+            <a href={fraudAlert.cta.href} className="btn-primary">
               {fraudAlert.cta.label}
-            </Link>
+            </a>
             <a href={fraudAlert.hotline.href} className="group flex items-center gap-3">
               <span className="flex size-11 items-center justify-center rounded-full bg-white text-navy ring-1 ring-line">
                 <Icon name="phone" className="size-5" />
