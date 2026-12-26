@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FeatureBlock } from "@/components/FeatureBlock";
 import { HelpSection } from "@/components/HelpSection";
 import { Hero } from "@/components/Hero";
-import { NewsGrid } from "@/components/NewsCard";
+import { NewsList } from "@/components/NewsList";
 import { QuickLinks } from "@/components/QuickLinks";
 import { CardFan } from "@/components/Visuals";
 import { SectionStar } from "@/components/SectionStar";
@@ -15,7 +15,6 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Mobile: one night background, sections edge to edge. From lg: light grey band, white panels. */}
       <div className="bg-night lg:bg-tint lg:pt-2 lg:pb-12">
         {homeFeatures.map((f, i) => (
           <FeatureBlock key={f.id} feature={f} reverse={i % 2 === 1} visual={f.id === "cartes" ? <CardFan cards={bankCards} /> : undefined} />
@@ -38,7 +37,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-8 lg:mt-10">
-            <NewsGrid articles={latestArticles(4)} />
+            <NewsList articles={latestArticles(4)} />
           </div>
         </div>
       </section>
