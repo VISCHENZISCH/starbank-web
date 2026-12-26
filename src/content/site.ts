@@ -47,7 +47,7 @@ export const mainNav: MainNavItem[] = [
       links: [
         { icon: "wallet", label: "Comptes courants", href: "/particuliers#comptes", description: "Compte Étoile, Compte Jeune, Compte Essentiel" },
         { icon: "savings", label: "Épargne", href: "/particuliers#epargne", description: "Épargne Horizon, Plan Épargne Logement, Livret Étoile" },
-        { icon: "card", label: "Cartes", href: "/particuliers#cartes", description: "Carte Étoile, Carte Étoile Premium" },
+        { icon: "card", label: "Cartes", href: "/particuliers#cartes", description: "Étoile, Premium et Pro" },
         { icon: "home", label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
         { icon: "receipt", label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
         { icon: "globe", label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
@@ -87,7 +87,7 @@ export const mainNav: MainNavItem[] = [
         { icon: "chat", label: "Nous contacter", href: "/contact", description: "Formulaire, téléphone, FAQ" },
         { icon: "pin", label: "Agences", href: "/agences", description: "Adresses, horaires, distributeurs" },
         { icon: "lock", label: "Sécurité", href: "/securite", description: "Hameçonnage, signalement" },
-        { icon: "receipt", label: "Tarifs", href: "/tarifs", description: "Frais en FCFA et brochure PDF" },
+        { icon: "receipt", label: "Tarifs", href: "/tarifs", description: "Tous les frais, en FCFA" },
       ],
       promo: {
         title: "Une fraude ?",

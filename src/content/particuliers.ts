@@ -59,7 +59,7 @@ export const accountComparison: AccountComparison = {
         id: "compte-jeune",
         icon: "user",
         title: "Compte Jeune",
-        text: "Pour les 18 à 25 ans : carte, application et virements sans frais de tenue de compte.",
+        text: "Pour les 18 à 25 ans : application et virements en ligne, sans frais de tenue de compte.",
         price: "0 FCFA",
         priceNote: "de tenue de compte",
         cta: open,
@@ -151,7 +151,7 @@ export const bankCards: BankCard[] = [
     annualFee: "5 000 FCFA",
     withdrawal: "300 000 FCFA",
     payment: "500 000 FCFA",
-    pitch: "Pour les retraits et paiements du quotidien au Bénin.",
+    pitch: "Pour les retraits et paiements du quotidien.",
   },
   {
     id: "premium",
@@ -160,7 +160,7 @@ export const bankCards: BankCard[] = [
     annualFee: "25 000 FCFA",
     withdrawal: "1 000 000 FCFA",
     payment: "2 500 000 FCFA",
-    pitch: "Plafonds relevés et paiements à l'étranger.",
+    pitch: "Plafonds relevés, pour voyager et régler de gros achats.",
   },
   {
     id: "pro",

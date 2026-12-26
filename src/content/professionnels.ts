@@ -133,7 +133,7 @@ export const professionnelsSections: ProductSection[] = [
         title: "Virements et change",
         text: "Envoyez et recevez des fonds en euros ou en dollars au cours du jour.",
         price: "0,3 %",
-        priceNote: "de commission de change",
+        priceNote: "minimum 10 000 FCFA",
         cta: advisor,
       },
     ],

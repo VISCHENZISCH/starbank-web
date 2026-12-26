@@ -17,15 +17,15 @@ export function ContactForm() {
 
   return (
     <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] sm:grid-cols-2">
-      <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">
+      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-dark" />
       </label>
-      <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">
+      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">
         E-mail
         <input name="email" type="email" required autoComplete="email" className="field-dark" />
       </label>
-      <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase sm:col-span-2">
+      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase sm:col-span-2">
         Sujet
         <select name="sujet" required defaultValue="" className="field-dark">
           <option value="" disabled>
@@ -38,7 +38,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="text-xs font-semibold tracking-[0.1em] text-mist uppercase sm:col-span-2">
+      <label className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase sm:col-span-2">
         Message
         <textarea name="message" required rows={4} className="field-dark resize-y py-3" />
       </label>

@@ -38,16 +38,20 @@ export const fraudAlert = {
     { title: "Jamais les codes reçus par SMS", detail: "Ils servent à valider vos opérations : gardez-les pour vous." },
     { title: "Jamais de lien pour « débloquer » un compte", detail: "Tapez toujours vous-même l'adresse de la banque." },
   ],
-  cta: { label: "Reconnaître une fraude", href: "/securite" },
+  cta: { label: "Que faire en cas de fraude", href: "#signalement" },
   hotline: { label: "Service client et opposition", value: site.phone, href: site.phoneHref },
   sms: {
+    title: "Message suspect",
     sender: "Numéro masqué",
     time: "09:41",
     messages: [
-      "StarBank : votre compte sera suspendu aujourd'hui. Confirmez votre code secret ici :",
-      "Répondez avec le code reçu par SMS pour éviter le blocage.",
+      {
+        text: "StarBank : votre compte sera suspendu aujourd'hui. Confirmez votre code secret ici :",
+        link: "starbank-verif.example/code",
+        clue: "Ton urgent et lien à suivre",
+      },
+      { text: "Répondez avec le code reçu par SMS pour éviter le blocage.", clue: "Demande de code" },
     ],
-    link: "starbank-verif.example/code",
     stamp: "Arnaque",
     stampNote: "Ne répondez pas",
   },
@@ -105,7 +109,7 @@ export const homeFeatures: Feature[] = [
 
 export const helpSection = {
   title: "Comment pouvons-nous vous aider ?",
-  text: `Écrivez-nous ou appelez le service client : un conseiller vous répond sous 48 heures ouvrées.`,
+  text: "Appelez le service client, ou écrivez-nous : nous répondons à chaque message sous 48 heures ouvrées.",
   hours: site.hours,
   form: {
     subjects: ["Ouvrir un compte", "Choisir une carte", "Épargne", "Crédit", "Solutions professionnelles", "Autre demande"],

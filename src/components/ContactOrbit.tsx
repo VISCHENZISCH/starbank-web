@@ -40,10 +40,10 @@ export function ContactOrbit() {
             );
             return (
               <div key={d.label} className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center sm:gap-6 sm:py-6">
-                <dt className="text-xs font-semibold tracking-[0.1em] text-mist uppercase">{d.label}</dt>
+                <dt className="text-[0.82rem] font-semibold tracking-[0.08em] text-mist uppercase">{d.label}</dt>
                 <dd className="min-w-0">
                   {href ? (
-                    <SmartLink href={href} className="group flex items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-orange">
+                    <SmartLink href={href} className="group flex min-h-11 items-center justify-between gap-4 [overflow-wrap:anywhere] hover:text-orange">
                       <span className="min-w-0">{value}</span>
                       <Icon name="arrowUpRight" className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange" />
                     </SmartLink>

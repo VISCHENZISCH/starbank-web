@@ -42,7 +42,8 @@ export const priceGroups: PriceGroup[] = [
       { label: "Virement vers une autre banque au Bénin, en agence", value: "1 500 FCFA" },
       { label: "Virement dans la zone UEMOA", value: "2 500 FCFA" },
       { label: "Virement international", value: "0,3 %", note: "minimum 10 000 FCFA" },
-      { label: "Virement de masse", value: "150 FCFA", note: "par bénéficiaire" },
+      { label: "Virement de masse, salaires", value: "150 FCFA", note: "par bénéficiaire" },
+      { label: "Virement de masse, fournisseurs", value: "250 FCFA", note: "par virement" },
     ],
   },
   {
