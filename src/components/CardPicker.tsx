@@ -33,12 +33,13 @@ export function CardPicker({ cards, cta, title, text }: Props) {
         }}
         className="relative mx-auto w-full max-w-[23rem] touch-pan-y pt-[16%] pb-[4%] sm:max-w-md sm:py-[14%]"
       >
+        {/* The tilt is on the card, the entrance on its wrapper: animating a tilted box makes its edges jagged. */}
         {/* Behind the chosen card: its own back, so the pair reads like a real card seen on both faces. */}
-        <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-[4%] right-0 w-[92%] rotate-[5deg] animate-rise sm:inset-x-0 sm:top-[6%] sm:w-full sm:translate-x-[18%] sm:rotate-[9deg]">
-          <CardBack card={current} />
+        <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-[4%] right-0 w-[92%] animate-rise sm:inset-x-0 sm:top-[6%] sm:w-full">
+          <CardBack card={current} className="rotate-[5deg] sm:translate-x-[18%] sm:rotate-[9deg]" />
         </div>
-        <div key={current.id} className="relative w-[95%] -rotate-3 animate-rise sm:w-full sm:-translate-x-[6%] sm:-rotate-[7deg]">
-          <CardArt card={current} />
+        <div key={current.id} className="relative w-[95%] animate-rise sm:w-full">
+          <CardArt card={current} className="-rotate-3 sm:-translate-x-[6%] sm:-rotate-[7deg]" />
         </div>
       </div>
 

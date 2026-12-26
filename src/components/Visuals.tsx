@@ -14,10 +14,8 @@ type Tone = {
   /** Tone-on-tone print: big star and fine waves. */
   print: string;
   printOpacity: number;
-  /** Rim of the plastic: lit edge at the top, darker one at the bottom, and the thickness under it. */
+  /** Light caught by the glass edge, from top left to bottom right. No line around the card. */
   rim: [string, string];
-  outline: string;
-  side: string;
   /** Raised characters: face, lit edge, shaded edge. */
   face: string;
   light: string;
@@ -38,9 +36,7 @@ const cardTone: Record<BankCard["tone"], Tone> = {
     base: ["#ffffff", "#f7f4ee", "#e9e4da"],
     print: "#0b2038",
     printOpacity: 0.05,
-    rim: ["#ffffff", "#b9b2a4"],
-    outline: "rgb(11 32 56 / 0.22)",
-    side: "#c9c2b4",
+    rim: ["#ffffff", "#8c8068"],
     face: "#0b2038",
     light: "#ffffff",
     shade: "#b7ae9e",
@@ -55,16 +51,14 @@ const cardTone: Record<BankCard["tone"], Tone> = {
     base: ["#1f528c", "#123a68", "#0a2342"],
     print: "#ffffff",
     printOpacity: 0.055,
-    rim: ["#7fa6d3", "#06162a"],
-    outline: "rgb(4 14 28 / 0.6)",
-    side: "#06172c",
+    rim: ["#d6e8ff", "#6fa3dc"],
     face: "#ffffff",
     light: "#5d86b6",
     shade: "#04101f",
     sub: "#d5e0ee",
     chip: silver,
     chipLine: "#56616f",
-    sheen: 0.1,
+    sheen: 0.2,
     inverted: true,
     label: "Pro",
   },
@@ -72,16 +66,14 @@ const cardTone: Record<BankCard["tone"], Tone> = {
     base: ["#2b2f36", "#15181d", "#08090c"],
     print: "#ffffff",
     printOpacity: 0.045,
-    rim: ["#ff9a63", "#5a2a12"],
-    outline: "rgb(0 0 0 / 0.7)",
-    side: "#050608",
+    rim: ["#ffd9c2", "#ff8443"],
     face: "#ffdcc6",
     light: "#8a5a3f",
     shade: "#000000",
     sub: "#ffc3a3",
     chip: gold,
     chipLine: "#7d5819",
-    sheen: 0.09,
+    sheen: 0.17,
     inverted: true,
     label: "Premium",
   },
@@ -117,15 +109,23 @@ function useIds(): Ids {
   return (n) => `${uid}-${n}`;
 }
 
-/** The plastic itself, shared by both faces: material, print, rim and shadow. */
+/** Widths of the strokes that add up to the soft light inside the edge (half of each is clipped away). */
+const GLASS_EDGE = [3, 6, 9, 12, 15, 18, 21, 24];
+
+/**
+ * The card itself, shared by both faces: glossy material, print, glass edge and shadow. The outline is the
+ * shape alone, drawn by the SVG (overflow visible, so its own viewport never cuts the antialiasing), with no
+ * border, stroke or hard shadow: that is what keeps a tilted card free of jagged edges.
+ */
 function Plastic({ tone: t, id, className, mirrored = false, children, overlay }: { tone: Tone; id: Ids; className: string; mirrored?: boolean; children: ReactNode; overlay?: ReactNode }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`@container relative aspect-[856/540] w-full rounded-[3.74%/5.93%] ${className}`}
-      style={{ boxShadow: `0 0 0 0.5px ${t.outline}, 0 1.5px 0 0 ${t.side}, 0 3px 5px rgb(7 24 43 / 0.22), 0 16px 26px -12px rgb(7 24 43 / 0.42)` }}
-    >
-      <svg viewBox="0 0 856 540" className="absolute inset-0 size-full" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
+    <div aria-hidden="true" className={`@container relative aspect-[856/540] w-full ${className}`}>
+      {/* The shadow comes from a slightly smaller shape under the card: no gap can show along the edge. */}
+      <div
+        className="absolute inset-[2px] rounded-[3.74%/5.93%]"
+        style={{ backgroundColor: t.base[2], boxShadow: "0 2px 5px 1px rgb(7 24 43 / 0.28), 0 8px 14px -3px rgb(7 24 43 / 0.2), 0 22px 34px -10px rgb(7 24 43 / 0.42)" }}
+      />
+      <svg viewBox="0 0 856 540" className="absolute inset-0 size-full overflow-visible" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <defs>
           <clipPath id={id("clip")}>
             <rect width="856" height="540" rx="32" />
@@ -135,8 +135,9 @@ function Plastic({ tone: t, id, className, mirrored = false, children, overlay }
             <stop offset="0.5" stopColor={t.base[1]} />
             <stop offset="1" stopColor={t.base[2]} />
           </linearGradient>
-          <linearGradient id={id("rim")} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={id("rim")} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor={t.rim[0]} />
+            <stop offset="0.5" stopColor={t.rim[0]} stopOpacity="0.25" />
             <stop offset="1" stopColor={t.rim[1]} />
           </linearGradient>
           <linearGradient id={id("print")} gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="720" y2="0">
@@ -147,14 +148,22 @@ function Plastic({ tone: t, id, className, mirrored = false, children, overlay }
             <stop offset="0" stopColor="#fff" stopOpacity={t.sheen} />
             <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
+          <radialGradient id={id("glow")} cx="1" cy="1" r="0.7">
+            <stop offset="0" stopColor="#fff" stopOpacity={t.inverted ? 0.12 : 0.4} />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
         </defs>
+        <rect width="856" height="540" rx="32" fill={`url(#${id("base")})`} />
         <g clipPath={`url(#${id("clip")})`}>
-          <rect width="856" height="540" fill={`url(#${id("base")})`} />
+          {/* Glossy surface: light falling from the top left, and a soft reflection in the opposite corner. */}
           <rect width="856" height="540" fill={`url(#${id("sheen")})`} />
+          <rect width="856" height="540" fill={`url(#${id("glow")})`} />
           <path d={GUILLOCHE} fill="none" stroke={`url(#${id("print")})`} strokeWidth="1.2" />
           {children}
+          {GLASS_EDGE.map((w) => (
+            <rect key={w} width="856" height="540" rx="32" fill="none" stroke={`url(#${id("rim")})`} strokeOpacity={t.inverted ? 0.085 : 0.065} strokeWidth={w} />
+          ))}
         </g>
-        <rect x="1.5" y="1.5" width="853" height="537" rx="30.5" fill="none" stroke={`url(#${id("rim")})`} strokeWidth="3" />
       </svg>
       {overlay}
     </div>
