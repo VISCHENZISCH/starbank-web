@@ -74,8 +74,6 @@ const drawings = {
   arrowUpRight: { line: "M6 18 17.5 6.5M8.5 6h9.5v9.5", lineWidth: 2.4 },
   menu: { line: "M3.5 6.5h17M3.5 12h17M3.5 17.5h11", lineWidth: 2.2 },
   close: { line: "M6 6l12 12M18 6 6 18", lineWidth: 2.2 },
-  play: { fill: "M7 4.2v15.6L19.5 12Z" },
-  pause: { fill: "M6.5 5h3.8v14H6.5ZM13.7 5h3.8v14h-3.8Z" },
   chevron: { line: "M9 5.5 15.5 12 9 18.5", lineWidth: 2.2 },
 } satisfies Record<string, Drawing>;
 

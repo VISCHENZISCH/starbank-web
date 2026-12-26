@@ -18,10 +18,9 @@ function subscribeReduced(onChange: () => void) {
 export function Hero() {
   const { slides } = hero;
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
   const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
-  const running = playing && !held && !reduced;
+  const running = !held && !reduced;
 
   useEffect(() => {
     if (!running) return;
@@ -58,7 +57,7 @@ export function Hero() {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
 
         <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[37rem] sm:pt-[1.875rem] lg:min-h-[42rem] lg:pt-[6.625rem]">
-          <div className="grid flex-1 items-end pt-14 pb-20 sm:items-stretch sm:pt-0 sm:pb-24">
+          <div className="grid flex-1 pt-12 pb-22 sm:pt-0 sm:pb-24">
             {slides.map((s, i) => {
               const current = i === active;
               const Title = i === 0 ? "h1" : "h2";
@@ -76,9 +75,9 @@ export function Hero() {
                 >
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
                   <Title className="text-[2.256rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.384rem]">{s.title}</Title>
-                  <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 lg:text-xl">{s.text}</p>
+                  <p className="mt-9 max-w-[46ch] sm:mt-5 text-lg leading-relaxed text-white/90 max-sm:mb-8 lg:text-xl">{s.text}</p>
                   <span aria-hidden="true" className="hidden min-h-[5.5rem] flex-1 sm:block lg:min-h-10" />
-                  <Link href={s.cta.href} className="btn-accent mt-8 sm:mt-0">
+                  <Link href={s.cta.href} className="btn-accent max-sm:mt-auto max-sm:self-center">
                     {s.cta.href === openAccount.href ? <Icon name="lock" className="size-5 shrink-0" /> : null}
                     {s.cta.label}
                     {s.cta.href === openAccount.href ? null : <Icon name="chevron" className="size-4" />}
@@ -86,14 +85,6 @@ export function Hero() {
                 </div>
               );
             })}
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
-              className="col-start-1 row-start-1 flex size-12 cursor-pointer items-center justify-center self-end justify-self-end rounded-sm bg-night/60 text-white backdrop-blur-sm transition-colors hover:bg-night/80 hover:text-orange motion-reduce:hidden"
-            >
-              <Icon name={playing ? "pause" : "play"} className="size-5" />
-            </button>
           </div>
         </div>
       </section>
