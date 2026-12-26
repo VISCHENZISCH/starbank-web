@@ -74,6 +74,7 @@ const sizes = {
   md: "w-44 xl:w-52",
   header: "w-40 lg:w-48 xl:w-64",
   xl: "w-72 sm:w-[26rem] lg:w-[34rem]",
+  form: "w-60 sm:w-80 lg:w-96",
 };
 
 type Props = { size?: keyof typeof sizes; className?: string; inverted?: boolean };

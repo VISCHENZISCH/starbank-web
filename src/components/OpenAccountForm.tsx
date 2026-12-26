@@ -67,6 +67,7 @@ export function OpenAccountForm() {
 
   return (
     <PortalScreen
+      logo
       title={t.title}
       text={t.text}
       aside={
@@ -194,7 +195,7 @@ function newKey() {
 function Done({ result }: { result: OpeningResult }) {
   const demo = result.demonstration;
   return (
-    <PortalScreen title={t.done.title} text={t.done.text}>
+    <PortalScreen logo title={t.done.title} text={t.done.text}>
       <p className="text-sm text-neutral-600">Référence de la demande</p>
       <p className="amount mt-1 text-3xl text-navy">{result.reference}</p>
       <h2 className="mt-8 text-xl">La suite</h2>

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./Icon";
+import { Logo } from "./Logo";
 
 type FieldProps = ComponentProps<"input"> & { label: string; hint?: string; error?: string };
 
@@ -63,12 +64,15 @@ export function useScrollTop() {
   }, []);
 }
 
+type ScreenProps = { title: string; text: string; logo?: boolean; aside?: ReactNode; children: ReactNode };
+
 /** Écran du portail : le propos à gauche, la saisie à droite sur fond blanc. */
-export function PortalScreen({ title, text, aside, children }: { title: string; text: string; aside?: ReactNode; children: ReactNode }) {
+export function PortalScreen({ title, text, logo = false, aside, children }: ScreenProps) {
   useScrollTop();
   return (
     <div className="container-sb grid gap-x-16 gap-y-8 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-20">
       <div>
+        {logo ? <Logo size="form" className="mb-8 lg:mb-10" /> : null}
         <h1 className="h-section">{title}</h1>
         <p className="mt-4 max-w-[46ch] text-lg text-neutral-700">{text}</p>
         {aside ? <div className="mt-8 hidden lg:block">{aside}</div> : null}
