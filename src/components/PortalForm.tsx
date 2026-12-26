@@ -74,8 +74,8 @@ export function PortalScreen({ title, text, image, logo = false, aside, children
     <div className="grid flex-1 lg:grid-cols-2">
       {/* La photo descend jusque sous la vague du pied de page (espace réservé : globals.css). */}
       <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
-        <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[50%_0%] lg:object-[50%_25%]" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/75 to-night/25" />
+        <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[56%_0%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night from-25% via-night/85 via-60% to-night/45" />
         <div className={`w-full px-5 ${logo ? "pt-44" : "pt-28"} pb-8 sm:px-6 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pt-20 lg:pb-28`}>
           {logo ? <Logo inverted size="form" className="mb-6 lg:mb-8" /> : null}
           <h1 className="h-section text-white">{title}</h1>
