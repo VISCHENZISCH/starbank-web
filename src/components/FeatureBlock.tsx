@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import type { NavLink } from "@/content/types";
 import { Icon } from "./Icon";
 
@@ -15,8 +14,7 @@ export type Feature = {
   image?: string;
 };
 
-export function FeatureBlock({ feature: f, reverse = false, visual }: { feature: Feature; reverse?: boolean; visual?: ReactNode }) {
-  if (visual) return <VisualBlock feature={f} reverse={reverse} visual={visual} />;
+export function FeatureBlock({ feature: f, reverse = false }: { feature: Feature; reverse?: boolean }) {
   return (
     <section id={f.id} aria-labelledby={`${f.id}-titre`} className="mx-auto w-full lg:max-w-7xl lg:px-8 lg:py-6">
       <div className="grid grid-cols-[minmax(0,1fr)] items-center lg:grid-cols-12">
@@ -61,47 +59,6 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
             </>
           ) : null}
           {f.note ? <p className="mt-5 hidden text-sm text-neutral-600 lg:block">{f.note}</p> : null}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function VisualBlock({ feature: f, reverse, visual }: { feature: Feature; reverse: boolean; visual: ReactNode }) {
-  return (
-    <section id={f.id} aria-labelledby={`${f.id}-titre`} className="mx-auto w-full lg:max-w-7xl lg:px-8 lg:py-6">
-      <div className="grid grid-cols-[minmax(0,1fr)] items-center bg-night lg:grid-cols-12 lg:bg-transparent">
-        <div
-          className={`relative flex items-center justify-center overflow-hidden bg-night bg-[radial-gradient(closest-side,rgb(22_58_99/0.85),transparent)] lg:bg-[radial-gradient(60%_70%_at_50%_45%,rgb(22_58_99/0.9),transparent)] px-5 pt-12 pb-4 sm:px-20 sm:pt-16 lg:col-span-8 lg:row-start-1 lg:aspect-[16/10] lg:py-0 ${
-            reverse ? "lg:col-start-5 lg:pl-[22%] lg:pr-10" : "lg:col-start-1 lg:pr-[22%] lg:pl-10"
-          }`}
-        >
-          <div className="w-full max-w-[34rem]">{visual}</div>
-        </div>
-        <div
-          className={`relative z-10 px-6 pt-8 pb-12 text-white sm:px-10 sm:pb-14 lg:row-start-1 lg:p-10 lg:bg-white lg:text-ink lg:shadow-lift lg:col-span-5 ${reverse ? "lg:col-start-1" : "lg:col-start-8"}`}
-        >
-          <p className="text-sm font-semibold tracking-[0.06em] text-orange uppercase lg:text-orange-deep">{f.eyebrow}</p>
-          <h2 id={`${f.id}-titre`} className="mt-3 h-sub text-white lg:text-navy">
-            {f.title}
-          </h2>
-          <p className="mt-4 text-white/90 lg:text-neutral-700">{f.text}</p>
-          {f.figure ? (
-            <p className="mt-6 border-t border-white/15 pt-5 lg:border-line">
-              <span className="amount block text-2xl text-white lg:text-navy">{f.figure.value}</span>
-              <span className="text-sm text-mist lg:text-neutral-600">{f.figure.label}</span>
-            </p>
-          ) : null}
-          {f.cta ? (
-            <>
-              <Link href={f.cta.href} className="btn-on-dark mt-6 text-center whitespace-normal lg:hidden">
-                {f.cta.label}
-              </Link>
-              <Link href={f.cta.href} className="btn-primary mt-7 hidden text-center whitespace-normal lg:inline-flex">
-                {f.cta.label}
-              </Link>
-            </>
-          ) : null}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import type { Feature } from "@/components/FeatureBlock";
+import type { Service } from "@/components/ServiceRow";
 import { compteEtoile, epargneHorizon } from "./particuliers";
 import { packPro } from "./professionnels";
 import { site } from "./site";
@@ -53,49 +53,58 @@ export const fraudAlert = {
   },
 };
 
-export const homeFeatures: Feature[] = [
+export const homeServices: Service[] = [
   {
     id: "comptes",
-    eyebrow: "Comptes",
+    lead: "Tout ce qu'il faut au quotidien, pour un seul prix.",
+    leadLink: { label: "Ouvrir un compte", href: "/ouvrir-un-compte" },
     title: compteEtoile.title,
-    text: `${compteEtoile.text} Un seul prix, sans frais cachés.`,
+    text: compteEtoile.text,
     figure: { value: compteEtoile.price, label: compteEtoile.priceNote },
     cta: { label: "Découvrir nos comptes", href: "/particuliers#comptes" },
     image: "/images/unsplash/bloc-comptes.webp",
+    focus: "50% 0%",
   },
   {
     id: "cartes",
-    eyebrow: "Cartes",
+    lead: "Bloquez et débloquez votre carte à tout moment.",
+    leadLink: { label: "Voir les tarifs", href: "/tarifs" },
     title: "Une carte pour chaque usage",
-    text: "Carte Étoile pour le quotidien, Premium pour voyager, Pro pour votre activité. Vous la bloquez et la débloquez à tout moment depuis l'application.",
+    text: "Carte Étoile pour le quotidien, Premium pour voyager, Pro pour votre activité.",
     figure: { value: "Dès 5 000 FCFA", label: "par an, Carte Étoile" },
     cta: { label: "Comparer les cartes", href: "/particuliers#cartes" },
   },
   {
     id: "epargne",
-    eyebrow: "Épargne",
+    lead: "Avancez vers vos projets, un versement après l'autre.",
+    leadLink: { label: "Parler à un conseiller", href: "/contact" },
     title: epargneHorizon.title,
     text: `${epargneHorizon.text} Vous ajustez ou suspendez vos versements quand vous le souhaitez.`,
     figure: { value: epargneHorizon.price, label: epargneHorizon.priceNote },
     cta: { label: "Découvrir l'épargne", href: "/particuliers#epargne" },
     image: "/images/unsplash/bloc-epargne.webp",
+    focus: "50% 45%",
   },
   {
     id: "banque-en-ligne",
-    eyebrow: "Banque en ligne",
+    lead: "Vos comptes avec vous, où que vous soyez.",
+    leadLink: { label: "Se protéger de la fraude", href: "/securite" },
     title: "Votre banque, à toute heure",
     text: "Consultez vos comptes, faites vos virements et payez vos factures d'eau et d'électricité depuis votre téléphone. Chaque opération sensible est confirmée par un code à usage unique.",
     cta: { label: "Découvrir la banque en ligne", href: "/banque-en-ligne" },
     image: "/images/unsplash/bloc-en-ligne.webp",
+    focus: "50% 25%",
   },
   {
     id: "professionnels",
-    eyebrow: "Professionnels",
+    lead: "Une banque qui suit le rythme de votre commerce.",
+    leadLink: { label: "Trouver une agence", href: "/agences" },
     title: packPro.title,
     text: `${packPro.text} Pour les commerçants, artisans et PME.`,
     figure: { value: packPro.price, label: packPro.priceNote },
     cta: { label: "Découvrir l'offre pro", href: "/professionnels" },
     image: "/images/unsplash/bloc-pro.webp",
+    focus: "50% 25%",
   },
 ];
 

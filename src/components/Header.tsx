@@ -45,7 +45,8 @@ export function Header() {
             <span className="max-[379px]:sr-only">Connexion</span>
           </a>
         </div>
-        <Link href="/" aria-label="StarBank, accueil" className="col-start-2 row-start-1 justify-self-end rounded-sm py-2.5 lg:row-span-2 lg:py-0">
+        {/* Deux fois la hauteur de la première ligne (h-11) : le logo est centré sur le trait. */}
+        <Link href="/" aria-label="StarBank, accueil" className="col-start-2 row-start-1 justify-self-end rounded-sm py-2.5 lg:row-span-2 lg:flex lg:h-22 lg:items-center lg:self-start lg:py-0">
           <Logo inverted size="header" />
         </Link>
       </div>

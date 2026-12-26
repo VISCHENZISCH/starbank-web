@@ -52,9 +52,10 @@ export function Hero() {
             }`}
           />
         ))}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/60 lg:bg-transparent lg:bg-linear-to-r lg:from-night/95 lg:via-night/55 lg:via-45% lg:to-transparent lg:to-75%" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-night/85 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night via-night/70 to-transparent lg:h-40 lg:via-transparent lg:from-night/80" />
+
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/45 lg:bg-transparent lg:bg-linear-to-r lg:from-night/75 lg:via-night/40 lg:via-45% lg:to-transparent lg:to-75%" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-night/70 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-night/75 via-night/40 to-transparent lg:h-40 lg:via-transparent lg:from-night/60" />
 
         <div className="container-sb flex min-h-[36rem] flex-col pt-26 sm:min-h-[37rem] sm:pt-[1.875rem] lg:min-h-[42rem] lg:pt-[6.625rem]">
           <div className="grid flex-1 pt-24 pb-20 sm:pt-0 sm:pb-24">
@@ -86,6 +87,21 @@ export function Hero() {
               );
             })}
           </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-5 flex justify-center sm:bottom-7">
+          {slides.map((s, i) => (
+            <button
+              key={s.title}
+              type="button"
+              aria-label={`Afficher la diapositive ${i + 1} sur ${slides.length}`}
+              aria-current={i === active ? "true" : undefined}
+              onClick={() => setActive(i)}
+              className="group grid size-8 cursor-pointer place-items-center rounded-full"
+            >
+              <span className={`size-2.5 rounded-full transition-colors ${i === active ? "bg-white" : "bg-white/35 group-hover:bg-white/70"}`} />
+            </button>
+          ))}
         </div>
       </section>
     </>
