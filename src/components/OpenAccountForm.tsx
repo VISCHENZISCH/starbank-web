@@ -5,11 +5,12 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { openingForm as t } from "@/content/espace-client";
 import { countries } from "@/content/site";
 import { errorMessage, portal, PortalError, type OpeningResult } from "@/lib/portal";
+import { BraidProgress } from "./BraidProgress";
 import { Flag } from "./Flag";
 import { Icon } from "./Icon";
 import { Field, FormError, PortalScreen } from "./PortalForm";
 
-const empty = { pays: "bj", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
+const empty = { pays: "", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
 type Values = typeof empty;
 
 /** Étape où corriger chaque champ refusé par le portail. */
@@ -63,6 +64,9 @@ export function OpenAccountForm() {
     }
   }
 
+  const { error: countryError, ...countryField } = field("pays");
+  const country = countries.find((c) => c.code === values.pays);
+
   if (result) return <Done result={result} />;
 
   return (
@@ -80,11 +84,7 @@ export function OpenAccountForm() {
     >
       <form onSubmit={onSubmit} className="grid gap-8">
         <div>
-          <div aria-hidden="true" className="grid grid-cols-4 gap-1.5">
-            {t.steps.map((s, i) => (
-              <span key={s} className={`h-1 rounded-xs transition-colors ${i <= step ? "bg-orange" : "bg-neutral-200"}`} />
-            ))}
-          </div>
+          <BraidProgress value={step + 1} max={t.steps.length} />
           <p className="mt-6 text-sm text-neutral-600">
             Étape {step + 1} sur {t.steps.length}
           </p>
@@ -96,34 +96,46 @@ export function OpenAccountForm() {
         <FormError>{error}</FormError>
 
         {step === 0 ? (
-          <fieldset>
-            <legend className="sr-only">{t.country.legend}</legend>
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
-              {countries.map((c) => (
-                <label
-                  key={c.code}
-                  className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-sm bg-tint p-2 text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep ${
-                    c.current ? "cursor-pointer text-navy hover:bg-neutral-200 has-checked:bg-navy has-checked:text-white" : "cursor-not-allowed text-neutral-600"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="pays"
-                    value={c.code}
-                    disabled={!c.current}
-                    checked={values.pays === c.code}
-                    onChange={() => setValues((v) => ({ ...v, pays: c.code }))}
-                    className="sr-only"
-                  />
-                  <Flag code={c.code} className={`h-8 w-12 sm:h-10 sm:w-15 ${c.current ? "" : "opacity-45"}`} />
-                  <span className="grid min-h-9 content-start text-sm leading-tight font-semibold">
-                    {c.name}
-                    <span className="mt-0.5 text-xs font-normal">{c.current ? t.country.open : t.country.soon}</span>
-                  </span>
-                </label>
-              ))}
+          <div className="bg-tint p-5 sm:p-8">
+            <div className="flex h-24 items-center justify-center gap-4 bg-white px-4 text-navy">
+              {country ? (
+                <>
+                  <Flag code={country.code} className="h-10 w-15" />
+                  <span className="font-display text-2xl font-semibold">{country.name}</span>
+                </>
+              ) : (
+                <span className="text-neutral-600">{t.country.none}</span>
+              )}
             </div>
-          </fieldset>
+            <div className="relative">
+              <select
+                {...countryField}
+                aria-label={t.country.legend}
+                aria-invalid={countryError ? true : undefined}
+                aria-describedby={countryError ? "pays-erreur" : undefined}
+                required
+                className="block min-h-13 w-full cursor-pointer appearance-none rounded-none border border-navy bg-white px-10 text-center text-[1rem] [text-align-last:center] text-ink transition-colors hover:bg-neutral-50"
+              >
+                <option value="" disabled>
+                  {t.country.choose}
+                </option>
+                {countries.map((c) => (
+                  <option key={c.code} value={c.code} disabled={!c.current}>
+                    {c.current ? c.name : `${c.name} (${t.country.soon})`}
+                  </option>
+                ))}
+              </select>
+              <Icon name="chevron" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 rotate-90 text-navy" />
+            </div>
+            <button type="submit" className="btn-accent min-h-13 w-full rounded-none">
+              {t.country.submit}
+            </button>
+            {countryError ? (
+              <p id="pays-erreur" className="mt-3 text-sm text-danger">
+                {countryError}
+              </p>
+            ) : null}
+          </div>
         ) : null}
 
         {step === 1 ? (
@@ -169,16 +181,16 @@ export function OpenAccountForm() {
           </fieldset>
         ) : null}
 
-        <div className="flex flex-wrap justify-end gap-3">
-          {step > 0 ? (
+        {step > 0 ? (
+          <div className="flex flex-wrap justify-end gap-3">
             <button type="button" onClick={() => goTo(step - 1)} disabled={sending} className="btn-secondary">
               Retour
             </button>
-          ) : null}
-          <button type="submit" disabled={sending} className="btn-accent">
-            {step < t.steps.length - 1 ? "Continuer" : sending ? "Envoi…" : t.submit}
-          </button>
-        </div>
+            <button type="submit" disabled={sending} className="btn-accent">
+              {step < t.steps.length - 1 ? "Continuer" : sending ? "Envoi…" : t.submit}
+            </button>
+          </div>
+        ) : null}
       </form>
     </PortalScreen>
   );
