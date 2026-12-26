@@ -56,7 +56,7 @@ export function FeatureBlock({ feature: f, reverse = false, visual }: { feature:
             <ul className="mt-6 hidden space-y-3 border-t border-line pt-5 lg:block">
               {f.points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-ink">
-                  <Icon name="check" className="mt-1 size-4 shrink-0 text-orange-deep" />
+                  <Icon name="check" className="size-6 shrink-0 text-orange-deep" />
                   {p}
                 </li>
               ))}

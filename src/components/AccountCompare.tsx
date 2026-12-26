@@ -91,7 +91,7 @@ function Value({ text, dark }: { text: string; dark: boolean }) {
   if (!text.startsWith("Comprise")) return text;
   return (
     <span className="inline-flex items-center gap-2 font-semibold">
-      <Icon name="check" className={`size-4 shrink-0 ${dark ? "text-orange" : "text-orange-deep"}`} />
+      <Icon name="check" className={`size-6 shrink-0 ${dark ? "text-orange" : "text-orange-deep"}`} />
       {text}
     </span>
   );

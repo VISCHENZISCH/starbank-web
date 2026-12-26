@@ -37,8 +37,8 @@ export default function CarrieresPage() {
               </div>
               <ul className="space-y-2 lg:border-l lg:border-line lg:py-14 lg:pl-10">
                 {o.missions.map((m) => (
-                  <li key={m} className="flex items-start gap-2 text-ink">
-                    <Icon name="check" className="mt-1 size-4 shrink-0 text-navy" />
+                  <li key={m} className="flex items-start gap-3 text-ink">
+                    <Icon name="check" className="size-6 shrink-0 text-navy" />
                     {m}
                   </li>
                 ))}

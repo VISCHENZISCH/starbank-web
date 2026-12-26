@@ -36,6 +36,17 @@ const drawings = {
     cutWidth: 0.95,
   },
 
+  // Supplied drawings too: accepted (open ring and tick), refused (rounded square and cross). From size-6 up.
+  check: {
+    fill: "M15.84 2.23A10.5 10.5 0 1 0 22.5 12H20.4A8.4 8.4 0 1 1 14.46 3.97ZM6.36 11.46 7.74 10.08 11.04 13.14 20.04 4.32 21.48 5.7 11.04 16.08Z",
+  },
+  refuse: {
+    fill: "M6.7 2h10.6A4.7 4.7 0 0 1 22 6.7v10.6a4.7 4.7 0 0 1-4.7 4.7H6.7A4.7 4.7 0 0 1 2 17.3V6.7A4.7 4.7 0 0 1 6.7 2ZM6.9 4.5A2.4 2.4 0 0 0 4.5 6.9v10.2a2.4 2.4 0 0 0 2.4 2.4h10.2a2.4 2.4 0 0 0 2.4-2.4V6.9a2.4 2.4 0 0 0-2.4-2.4Z",
+    line: "M8.45 8.45l7.1 7.1M15.55 8.45l-7.1 7.1",
+    lineWidth: 2.7,
+    cap: "butt",
+  },
+
   user: { fill: `${dot(12, 7, 4.5)}M3.5 21.5c0-4.9 3.4-8 8.5-8s8.5 3.1 8.5 8Z` },
   pin: { fill: `M12 22.5C7.2 17.6 4.2 13.7 4.2 9.6a7.8 7.8 0 0 1 15.6 0c0 4.1-3 8-7.8 12.9Z${dot(12, 9.6, 2.9)}` },
   chart: { fill: "M3 14h4.6v7.5H3ZM9.7 8.5h4.6v13H9.7ZM16.4 2.5H21v19h-4.6Z" },
@@ -65,7 +76,6 @@ const drawings = {
   arrowUpRight: { line: "M6 18 17.5 6.5M8.5 6h9.5v9.5", lineWidth: 2.4 },
   menu: { line: "M3.5 6.5h17M3.5 12h17M3.5 17.5h11", lineWidth: 2.2 },
   close: { line: "M6 6l12 12M18 6 6 18", lineWidth: 2.2 },
-  check: { line: "M4.5 12.5l4.75 4.75L19.5 7", lineWidth: 2.6 },
   play: { fill: "M7 4.2v15.6L19.5 12Z" },
   pause: { fill: "M6.5 5h3.8v14H6.5ZM13.7 5h3.8v14h-3.8Z" },
   chevron: { line: "M9 5.5 15.5 12 9 18.5", lineWidth: 2.2 },
