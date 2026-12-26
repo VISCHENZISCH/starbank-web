@@ -19,7 +19,7 @@ export const hero = {
     },
     {
       title: "StarBank ne vous demandera jamais votre code.",
-      text: "Ni par téléphone, ni par SMS, ni par e-mail. Apprenez à repérer les tentatives de fraude.",
+      text: "Ni par téléphone, ni par SMS, ni par e‑mail. Apprenez à repérer les tentatives de fraude.",
       cta: { label: "Se protéger de la fraude", href: "/securite" },
       image: "/images/unsplash/hero-securite.webp",
     },

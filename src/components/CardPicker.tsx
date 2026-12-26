@@ -29,12 +29,12 @@ export function CardPicker({ cards, cta, title, text }: Props) {
           touchX.current = null;
           if (Math.abs(dx) > 40) setActive((i) => Math.min(cards.length - 1, Math.max(0, i + (dx < 0 ? 1 : -1))));
         }}
-        className="relative mx-auto w-full max-w-[36rem] touch-pan-y pt-[19%]"
+        className="relative mx-auto w-full max-w-[36rem] touch-pan-y pt-[19%] max-sm:-mx-3 max-sm:w-auto max-sm:max-w-none"
       >
-        <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-0 right-0 w-[92%] animate-rise">
+        <div key={`${current.id}-back`} aria-hidden="true" className="absolute top-0 right-0 w-[96%] sm:w-[92%] animate-rise">
           <CardBack card={current} />
         </div>
-        <div key={current.id} className="relative w-[92%] animate-rise">
+        <div key={current.id} className="relative w-[96%] sm:w-[92%] animate-rise">
           <CardArt card={current} />
         </div>
       </div>

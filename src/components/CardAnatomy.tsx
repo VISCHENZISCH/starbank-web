@@ -24,7 +24,7 @@ function Marker({ n, at }: { n: number; at: { left: string; top: string } }) {
 export function CardAnatomy({ card, items }: Props) {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div aria-hidden="true" className="mx-auto grid w-full max-w-[32rem] gap-7 sm:gap-9">
+      <div aria-hidden="true" className="mx-auto grid w-full max-w-[32rem] gap-7 max-sm:-mx-3 max-sm:w-auto max-sm:max-w-none sm:gap-9">
         <div className="relative">
           <CardArt card={card} />
           {front.map((at, i) => (

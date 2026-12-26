@@ -225,9 +225,9 @@ export function CardBack({ card, className = "" }: { card: Pick<BankCard, "name"
 
 export function CardFan({ cards, className = "" }: { cards: Pick<BankCard, "id" | "name" | "tone">[]; className?: string }) {
   return (
-    <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.83] w-full max-w-[34rem] ${className}`}>
+    <div aria-hidden="true" className={`relative mx-auto aspect-[1/0.88] w-full max-w-[34rem] [--decalage:3%] max-sm:-mx-3 max-sm:w-auto max-sm:max-w-none sm:aspect-[1/0.83] sm:[--decalage:7%] ${className}`}>
       {cards.slice(0, 3).map((c, i) => (
-        <div key={c.id} className="absolute w-[86%]" style={{ left: `${i * 7}%`, top: `${i * 17.2}%` }}>
+        <div key={c.id} className="absolute w-[94%] sm:w-[86%]" style={{ left: `calc(var(--decalage) * ${i})`, top: `${i * 17.2}%` }}>
           <CardArt card={c} />
         </div>
       ))}

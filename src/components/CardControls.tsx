@@ -14,7 +14,7 @@ export function CardControls({ card, settings, note }: Props) {
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div className="relative mx-auto w-full max-w-[34rem]">
+      <div className="relative mx-auto w-full max-w-[34rem] max-sm:-mx-3 max-sm:w-auto max-sm:max-w-none">
         <div className={`transition duration-500 ${blocked ? "grayscale-[85%] saturate-50" : ""}`}>
           <CardArt card={card} />
         </div>
