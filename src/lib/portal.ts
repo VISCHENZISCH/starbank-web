@@ -30,6 +30,8 @@ export class PortalError extends Error {
   }
 }
 
+/** Saisie que le portail n'a pas pu lire (date impossible, par exemple) : ce n'est pas une panne. */
+const unreadable = "Une information n'a pas pu être lue. Vérifiez votre saisie, puis réessayez.";
 const unreachable = "Le service ne répond pas. Réessayez dans quelques instants.";
 
 async function call<T>(path: string, init: RequestInit = {}, timeout = TIMEOUT_MS): Promise<T> {
@@ -41,7 +43,7 @@ async function call<T>(path: string, init: RequestInit = {}, timeout = TIMEOUT_M
   }
   // Une page HTML à la place du JSON : le portail n'est pas derrière cette adresse.
   const body = response.headers.get("content-type")?.includes("json") ? await response.json().catch(() => null) : null;
-  if (!response.ok) throw new PortalError(body?.detail ?? unreachable, response.status, body?.champs);
+  if (!response.ok) throw new PortalError(body?.detail ?? (body && response.status === 400 ? unreadable : unreachable), response.status, body?.champs);
   if (body === null) throw new PortalError(unreachable, 0);
   return body as T;
 }

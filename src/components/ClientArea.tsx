@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type SubmitEvent } from "react";
 import { clientArea as t } from "@/content/espace-client";
-import { errorMessage, portal, type Enrolment, type Session } from "@/lib/portal";
+import { errorMessage, portal, PortalError, type Enrolment, type Session } from "@/lib/portal";
 import { ClientAccounts } from "./ClientAccounts";
 import { Icon } from "./Icon";
 import { CodeField, Field, FormError, OtherWay, PortalScreen } from "./PortalForm";
@@ -25,8 +25,19 @@ export function ClientArea({ initial }: { initial: Session }) {
   async function onStep(next: Session) {
     setNotice("");
     setActivating(false); // le code est consommé : la prochaine fois, c'est une connexion
-    setSession(next.etape === "Ouverte" ? await portal.session() : next);
+    // Code accepté : une coupure ici ne doit pas ramener à un code déjà utilisé.
+    setSession(next.etape === "Ouverte" ? ((await portal.probe()) ?? next) : next);
   }
+
+  /** Étape refusée : la session a expiré, ou elle est déjà plus loin (réponse perdue). Vrai si l'écran a changé. */
+  const { etape } = session;
+  const onLost = useCallback(async () => {
+    const current = await portal.probe();
+    if (!current || current.etape === etape) return false;
+    if (current.etape === null) onExpired();
+    else setSession(current);
+    return true;
+  }, [etape, onExpired]);
 
   async function signOut() {
     await portal.signOut();
@@ -34,9 +45,14 @@ export function ClientArea({ initial }: { initial: Session }) {
     setSession(signedOut);
   }
 
+  /** Avant la fin de la connexion, aucun compte n'est accessible : on revient au début même si le portail ne répond pas. */
+  async function cancel() {
+    await signOut().catch(() => setSession(signedOut));
+  }
+
   if (session.etape === "Ouverte") return <ClientAccounts session={session} onSignOut={signOut} onExpired={onExpired} />;
-  if (session.etape === "Enrolement") return <Enrol onStep={onStep} onCancel={signOut} />;
-  if (session.etape === "SecondFacteur") return <Verify onStep={onStep} onCancel={signOut} />;
+  if (session.etape === "Enrolement") return <Enrol onStep={onStep} onLost={onLost} onCancel={cancel} />;
+  if (session.etape === "SecondFacteur") return <Verify onStep={onStep} onLost={onLost} onCancel={cancel} />;
   return activating ? (
     <Activate onStep={onStep} onOther={() => setActivating(false)} />
   ) : (
@@ -45,9 +61,13 @@ export function ClientArea({ initial }: { initial: Session }) {
 }
 
 type StepProps = { onStep: (s: Session) => Promise<void> };
+type CodeProps = StepProps & { onLost: () => Promise<boolean>; onCancel: () => void };
+
+/** 401 : plus de session ; 403 : la session n'est pas à cette étape. */
+const isLost = (e: unknown) => e instanceof PortalError && (e.status === 401 || e.status === 403);
 
 /** Envoi d'un formulaire : bouton bloqué pendant l'appel, message en cas de refus. */
-function useSend(onStep: StepProps["onStep"]) {
+function useSend(onStep: StepProps["onStep"], onLost?: CodeProps["onLost"]) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const send = (action: (data: FormData) => Promise<Session>) => async (e: SubmitEvent<HTMLFormElement>) => {
@@ -58,7 +78,7 @@ function useSend(onStep: StepProps["onStep"]) {
     try {
       await onStep(await action(data));
     } catch (e) {
-      setError(errorMessage(e));
+      if (!(isLost(e) && (await onLost?.()))) setError(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -67,6 +87,7 @@ function useSend(onStep: StepProps["onStep"]) {
 }
 
 const text = (data: FormData, name: string) => String(data.get(name) ?? "");
+const code = (data: FormData) => text(data, "code").replace(/\s/g, "");
 
 function Safety() {
   return (
@@ -90,7 +111,7 @@ function SignIn({ notice, onStep, onOther }: StepProps & { notice: string; onOth
           {error ? "" : notice}
         </p>
         <FormError>{error}</FormError>
-        <Field label="Numéro de client" name="numero" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} placeholder="CLI-" />
+        <Field label="Numéro de client" name="numero" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} placeholder="CLI123456789" />
         <Field label="Mot de passe" name="motDePasse" type="password" required maxLength={128} autoComplete="current-password" />
         <button type="submit" disabled={busy} className="btn-accent">
           {busy ? "Vérification…" : t.signIn.submit}
@@ -105,9 +126,9 @@ function Activate({ onStep, onOther }: StepProps & { onOther: () => void }) {
   const { error, busy, send } = useSend(onStep);
   return (
     <PortalScreen image={t.image} title={t.activate.title} text={t.activate.text} aside={<p>{t.activate.forgotten}</p>}>
-      <form onSubmit={send((d) => portal.activate(text(d, "numero"), text(d, "code"), text(d, "motDePasse")))} className="grid gap-7">
+      <form onSubmit={send((d) => portal.activate(text(d, "numero"), code(d), text(d, "motDePasse")))} className="grid gap-7">
         <FormError>{error}</FormError>
-        <Field label="Numéro de client" name="numero" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} placeholder="CLI-" />
+        <Field label="Numéro de client" name="numero" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} placeholder="CLI123456789" />
         <CodeField label="Code d'activation" name="code" />
         <Field label="Votre mot de passe" name="motDePasse" type="password" required minLength={12} maxLength={128} autoComplete="new-password" hint={t.activate.passwordHint} />
         <button type="submit" disabled={busy} className="btn-accent">
@@ -119,26 +140,39 @@ function Activate({ onStep, onOther }: StepProps & { onOther: () => void }) {
   );
 }
 
-function Enrol({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
-  const { error, busy, send } = useSend(onStep);
+function Enrol({ onStep, onLost, onCancel }: CodeProps) {
+  const { error, busy, send } = useSend(onStep, onLost);
   const [enrolment, setEnrolment] = useState<Enrolment | null>(null);
   const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     portal.enrolment().then(
       (e) => active && setEnrolment(e),
-      (e) => active && setLoadError(errorMessage(e)),
+      async (e) => {
+        if (active && !(isLost(e) && (await onLost())) && active) setLoadError(errorMessage(e));
+      },
     );
     return () => {
       active = false;
     };
-  }, []);
+  }, [onLost, attempt]);
+
+  function retry() {
+    setLoadError("");
+    setAttempt((n) => n + 1);
+  }
 
   return (
     <PortalScreen image={t.image} title={t.enrol.title} text={t.enrol.text}>
-      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-7">
+      <form onSubmit={send((d) => portal.verify(code(d)))} className="grid gap-7">
         <FormError>{error || loadError}</FormError>
+        {loadError ? (
+          <button type="button" onClick={retry} className="btn-secondary justify-self-start">
+            Réessayer
+          </button>
+        ) : null}
         <ol className="list-decimal space-y-6 pl-5 marker:font-semibold marker:text-orange">
           <li className="pl-1">{t.enrol.steps[0]}</li>
           <li className="pl-1">
@@ -165,11 +199,11 @@ function Enrol({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
   );
 }
 
-function Verify({ onStep, onCancel }: StepProps & { onCancel: () => void }) {
-  const { error, busy, send } = useSend(onStep);
+function Verify({ onStep, onLost, onCancel }: CodeProps) {
+  const { error, busy, send } = useSend(onStep, onLost);
   return (
     <PortalScreen image={t.image} title={t.verify.title} text={t.verify.text} aside={<Safety />}>
-      <form onSubmit={send((d) => portal.verify(text(d, "code")))} className="grid gap-7">
+      <form onSubmit={send((d) => portal.verify(code(d)))} className="grid gap-7">
         <FormError>{error}</FormError>
         <CodeField label="Code à 6 chiffres" name="code" />
         <Actions busy={busy} submit={t.verify.submit} onCancel={onCancel} />

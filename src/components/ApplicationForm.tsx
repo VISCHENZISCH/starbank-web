@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { applicationForm } from "@/content/carrieres";
 import type { JobOffer } from "@/content/types";
+import { useHydrated } from "@/lib/useHydrated";
 import { Icon } from "./Icon";
 import { NotSentNotice } from "./NotSentNotice";
 
@@ -21,6 +22,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
   const [notSent, setNotSent] = useState(false);
+  const ready = useHydrated();
 
   function onFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -37,13 +39,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
   }
 
   return (
-    <form
-      action={f.action}
-      method="post"
-      encType="multipart/form-data"
-      onSubmit={onSubmit}
-      className="grid gap-x-8 gap-y-7 sm:grid-cols-2"
-    >
+    <form onSubmit={onSubmit} className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
       <label className="field-label text-neutral-600">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-line" />
@@ -105,7 +101,7 @@ export function ApplicationForm({ offers }: { offers: JobOffer[] }) {
           </Link>
         </span>
       </label>
-      <button type="submit" className="btn-primary justify-self-start sm:col-span-2">
+      <button type="submit" disabled={!ready} className="btn-primary justify-self-start sm:col-span-2">
         {f.submit}
       </button>
       <div role="status" className="sm:col-span-2 empty:hidden">

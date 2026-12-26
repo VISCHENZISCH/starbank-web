@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import { helpSection } from "@/content/home";
+import { useHydrated } from "@/lib/useHydrated";
 import { NotSentNotice } from "./NotSentNotice";
 
 export function ContactForm() {
   const { form } = helpSection;
   const [notSent, setNotSent] = useState(false);
+  const ready = useHydrated();
 
   function onSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -15,7 +17,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={form.action} method="post" onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] sm:grid-cols-2">
+    <form onSubmit={onSubmit} onInput={() => setNotSent(false)} className="grid gap-x-8 gap-y-7 text-white [--focus:var(--color-orange)] sm:grid-cols-2">
       <label className="field-label text-mist">
         Nom complet
         <input name="nom" required autoComplete="name" className="field-dark" />
@@ -53,7 +55,7 @@ export function ContactForm() {
           </Link>
         </span>
       </label>
-      <button type="submit" className="btn-accent justify-self-start sm:col-span-2">
+      <button type="submit" disabled={!ready} className="btn-accent justify-self-start sm:col-span-2">
         {form.submit}
       </button>
       <div role="status" className="sm:col-span-2 empty:hidden">

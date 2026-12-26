@@ -14,6 +14,9 @@ const country = countries.find((c) => c.current) ?? countries[0];
 const empty = { pays: country.code as string, civilite: "", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
 type Values = typeof empty;
 
+/** Le navigateur accepte sinon une année à cinq chiffres, que le portail ne peut pas lire. */
+const today = new Date().toISOString().slice(0, 10);
+
 /** Étape où corriger chaque champ refusé par le portail. */
 const stepOf: Record<string, number> = { pays: 0, civilite: 1, prenom: 1, nom: 1, dateNaissance: 1, courriel: 2, telephone: 2, ville: 2, accords: 3 };
 
@@ -25,7 +28,8 @@ export function OpenAccountForm() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<OpeningResult | null>(null);
-  // Même clé pour tous les envois de ce formulaire : un double clic ne crée pas deux demandes.
+  // Même clé tant que rien ne change : renvoyer après une coupure ne crée pas deux demandes. Une correction en demande une neuve,
+  // sinon le portail rendrait la première demande sans la prendre.
   const key = useRef("");
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -34,6 +38,7 @@ export function OpenAccountForm() {
     value: values[name],
     error: errors[name],
     onChange: (e: { target: { value: string } }) => {
+      key.current = "";
       setValues((v) => ({ ...v, [name]: e.target.value }));
       setErrors((x) => ({ ...x, [name]: "" }));
     },
@@ -122,7 +127,7 @@ export function OpenAccountForm() {
             </fieldset>
             <Field label="Prénom" dashed {...field("prenom")} required maxLength={100} autoComplete="given-name" />
             <Field label="Nom" dashed {...field("nom")} required maxLength={100} autoComplete="family-name" />
-            <Field label="Date de naissance" dashed type="date" {...field("dateNaissance")} required min="1910-01-01" autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
+            <Field label="Date de naissance" dashed type="date" {...field("dateNaissance")} required min="1910-01-01" max={today} autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
           </div>
         ) : null}
 

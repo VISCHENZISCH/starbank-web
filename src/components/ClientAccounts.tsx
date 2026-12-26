@@ -58,10 +58,12 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
   useEffect(() => {
     if (!view) return;
     let active = true;
-    portal.operations(view.id, view.page).then(
-      (page) => {
+    // Soldes et opérations relus ensemble : sinon une opération récente s'afficherait à côté d'un ancien solde.
+    Promise.all([portal.operations(view.id, view.page), portal.accounts()]).then(
+      ([page, list]) => {
         if (!active) return;
         setError("");
+        setAccounts(list);
         setData(page);
       },
       (e) => active && onFailure(e),
@@ -74,7 +76,9 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
     };
   }, [view, idle, onExpired, onFailure]);
 
-  const pages = data ? Math.max(1, Math.ceil(data.total / data.taille)) : 1;
+  // Jamais les opérations d'un compte sous un autre, même si la lecture échoue.
+  const shown = data && data.compte.id === view?.id ? data : null;
+  const pages = shown ? Math.max(1, Math.ceil(shown.total / shown.taille)) : 1;
 
   // Un total n'a de sens que dans une seule monnaie.
   const total = accounts && accounts.length > 1 && accounts.every((a) => a.devise === accounts[0].devise) ? accounts.reduce((sum, a) => sum + a.solde, 0) : null;
@@ -142,14 +146,14 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
       <div className="container-sb py-10 lg:py-14">
         <FormError>{error}</FormError>
         <div aria-live="polite">
-          {data ? (
-            <div key={`${data.compte.id}-${data.page}`} className="animate-fade">
+          {shown ? (
+            <div key={`${shown.compte.id}-${shown.page}`} className="animate-fade">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h2 className="h-sub">Opérations</h2>
-                <p className="text-sm text-neutral-600">Solde relevé le {moment.format(new Date(data.compte.arreteLe))}</p>
+                <p className="text-sm text-neutral-600">Solde relevé le {moment.format(new Date(shown.compte.arreteLe))}</p>
               </div>
-              {data.operations.length === 0 ? <p className="mt-6 text-lg text-neutral-700">{t.empty}</p> : null}
-              {byMonth(data.operations).map((g) => (
+              {shown.operations.length === 0 ? <p className="mt-6 text-lg text-neutral-700">{t.empty}</p> : null}
+              {byMonth(shown.operations).map((g) => (
                 <div key={g.label} className="mt-8 grid gap-x-10 gap-y-2 lg:grid-cols-[11rem_minmax(0,1fr)]">
                   <h3 className="text-lg first-letter:uppercase lg:pt-4">{g.label}</h3>
                   <ul className="divide-y divide-line">
@@ -163,7 +167,7 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
                             <span className="hidden sm:inline">, référence {o.reference}</span>
                           </span>
                         </span>
-                        <span className={`amount shrink-0 text-lg whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{signed(o.montant, data.compte.devise)}</span>
+                        <span className={`amount shrink-0 text-lg whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{signed(o.montant, shown.compte.devise)}</span>
                       </li>
                     ))}
                   </ul>
@@ -171,18 +175,20 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
               ))}
               {pages > 1 ? (
                 <nav aria-label="Pages des opérations" className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                  <button type="button" disabled={data.page <= 1} onClick={() => setView({ id: data.compte.id, page: data.page - 1 })} className="btn-secondary">
+                  <button type="button" disabled={shown.page <= 1} onClick={() => setView({ id: shown.compte.id, page: shown.page - 1 })} className="btn-secondary">
                     Plus récentes
                   </button>
                   <p className="order-first w-full text-center text-sm text-neutral-600 sm:order-none sm:w-auto">
-                    Page {data.page} sur {pages}
+                    Page {shown.page} sur {pages}
                   </p>
-                  <button type="button" disabled={data.page >= pages} onClick={() => setView({ id: data.compte.id, page: data.page + 1 })} className="btn-secondary">
+                  <button type="button" disabled={shown.page >= pages} onClick={() => setView({ id: shown.compte.id, page: shown.page + 1 })} className="btn-secondary">
                     Plus anciennes
                   </button>
                 </nav>
               ) : null}
             </div>
+          ) : view && !error ? (
+            <p className="text-lg text-neutral-700">Chargement des opérations…</p>
           ) : null}
         </div>
         <p className="mt-10 max-w-[60ch] text-sm text-neutral-600">{t.readOnly}</p>

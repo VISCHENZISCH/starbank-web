@@ -75,15 +75,18 @@ tar -xzf "$WORK/site.tar.gz" -C "$WORK/site" --no-same-owner --no-same-permissio
 # absent), puis les pages, puis suppression de ce qui n'existe plus.
 umask 022
 SRC="$WORK/site"
+# Posé en tout dernier : après une copie interrompue, l'ancien numéro reste et le passage suivant recommence.
+[ -f "$SRC/version.txt" ] && mv "$SRC/version.txt" "$WORK/version.txt"
 [ -d "$SRC/_next" ] && cp -R "$SRC/_next" "$DEST/"
 cp -R "$SRC/." "$DEST/"
 (
   cd "$DEST"
   find . -type f | while IFS= read -r f; do
-    [ -e "$SRC/$f" ] || rm -f "$f"
+    [ -e "$SRC/$f" ] || [ "$f" = ./version.txt ] || rm -f "$f"
   done
   find . -mindepth 1 -depth -type d -empty -delete
 )
+[ -f "$WORK/version.txt" ] && cp "$WORK/version.txt" "$DEST/version.txt"
 rm -rf "$WORK"
 
 log "OK $TAG : $(find "$DEST" -type f | wc -l) fichiers en place"
