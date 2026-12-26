@@ -101,7 +101,7 @@ export function Hero() {
             })}
           </div>
 
-          <div className="flex justify-center pb-8">
+          <div className="-mr-2.5 flex justify-end pb-4 sm:pb-6">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
