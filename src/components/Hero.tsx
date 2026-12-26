@@ -106,9 +106,9 @@ export function Hero() {
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Mettre le carrousel en pause" : "Lancer le défilement du carrousel"}
-              className="flex size-11 motion-reduce:hidden cursor-pointer items-center justify-center rounded-full ring-1 ring-white/50 transition-colors hover:bg-white hover:text-navy"
+              className="flex size-11 motion-reduce:hidden cursor-pointer items-center justify-center rounded-sm text-white transition-colors hover:text-orange"
             >
-              <Icon name={playing ? "pause" : "play"} className="size-4" />
+              <Icon name={playing ? "pause" : "play"} className="size-6 drop-shadow-[0_1px_3px_rgb(7_24_43/0.8)]" />
             </button>
           </div>
         </div>
