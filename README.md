@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white" alt="Nginx">
 </p>
 
-> Toutes les données sont inventées. Le site ne contient aucune donnée client et n'appelle aucune API bancaire.
+> Toutes les données sont inventées. Le site ne contient aucune donnée client et n'appelle jamais l'API bancaire. L'espace client et la demande de compte passent par le portail (`/bff/`), dans le dépôt `starbank-core-api`.
 
 ## Démarrage
 
@@ -37,7 +37,12 @@ npm run dev            # http://localhost:3000
 
 | Variable | Rôle |
 |---|---|
-| `NEXT_PUBLIC_ONLINE_BANKING_URL` | Cible du bouton « Ma banque en ligne » (seul lien vers le reste du SI) |
+| `NEXT_PUBLIC_ONLINE_BANKING_URL` | Cible du bouton « Ma banque en ligne » |
+| `NEXT_PUBLIC_SERVICES_OPEN_AT` | Date du compte à rebours, sur les pages des services pas encore ouverts |
+
+Pour la mise en ligne, ces variables vont dans `.env.production.local`, non versionné.
+
+Si le portail ne répond pas, « Espace client » et « Ouvrir un compte » affichent « Service non disponible ». En ligne, le portail exige HTTPS.
 
 ## Structure
 
@@ -46,7 +51,7 @@ src/
 ├── app/          # routes (App Router)
 ├── components/   # composants d'interface
 ├── content/      # contenu typé (textes, offres, actualités…)
-├── lib/          # variables d'environnement
+├── lib/          # variables d'environnement et appels au portail
 └── styles/       # thème Tailwind et palette
 public/           # logo et photos
 ```
@@ -73,6 +78,14 @@ Photos provisoires : `public/images/`, à remplacer en gardant les mêmes noms. 
 ## Déploiement
 
 Site statique : `next build` produit `out/`, publié en Release puis servi par Nginx.
+
+1. Activer une fois le contrôle avant envoi : `git config core.hooksPath .githooks`.
+2. `git push` sur `main` lance le lint, les types et la construction. Un échec annule l'envoi.
+3. La Release est créée depuis le PC. Le serveur l'installe tout seul (`deploy/starbank-sync`, toutes les 2 minutes).
+
+Pousser sans mettre en ligne : `STARBANK_NO_DEPLOY=1 git push`.
+
+La configuration Nginx proposée et les en-têtes de sécurité sont dans `deploy/nginx/`. Ce qui reste à faire est suivi dans `SUIVI.md` du dépôt `starbank-core-api` (tâche P1).
 
 ---
 
