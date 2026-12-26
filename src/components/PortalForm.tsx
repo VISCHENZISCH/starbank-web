@@ -110,7 +110,7 @@ export function PortalScreen({ title, text, image, aside, children }: ScreenProp
       <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night text-white lg:-mb-12">
         <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[56%_0%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night from-25% via-night/85 via-60% to-night/45" />
-        <div className="w-full px-5 pt-36 pb-8 sm:px-6 lg:px-12 lg:pt-20 lg:pb-18">
+        <div className="w-full px-5 pt-36 pb-8 sm:px-6 lg:ml-auto lg:max-w-[40rem] lg:px-8 lg:pt-20 lg:pb-18">
           <h1 className="h-sub text-white">{title}</h1>
           <p className="mt-3 text-pretty text-white/90">{text}</p>
           {aside ? <div className="mt-6 text-pretty text-white/90">{aside}</div> : null}

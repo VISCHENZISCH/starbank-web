@@ -6,6 +6,7 @@ import { openingForm as t } from "@/content/espace-client";
 import { countries } from "@/content/site";
 import { errorMessage, portal, PortalError, type OpeningResult } from "@/lib/portal";
 import { Flag } from "./Flag";
+import { Icon } from "./Icon";
 import { Field, FormError, PortalScreen } from "./PortalForm";
 import { StepProgress } from "./StepProgress";
 
@@ -139,6 +140,13 @@ export function OpenAccountForm() {
             ))}
             {errors.accords ? <p className="text-danger">{errors.accords}</p> : null}
           </fieldset>
+        ) : null}
+
+        {step > 0 ? (
+          <p className="flex items-start gap-3 text-neutral-700">
+            <Icon name="alert" className="size-6 shrink-0" />
+            {t.fiction}
+          </p>
         ) : null}
 
         {step > 0 ? (

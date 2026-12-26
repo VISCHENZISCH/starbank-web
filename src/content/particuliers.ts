@@ -7,7 +7,7 @@ export const compteEtoile: Offer = {
   id: "compte-etoile",
   icon: "wallet",
   title: "Compte Étoile",
-  text: "Compte courant, Carte Étoile, application mobile et alertes SMS réunis dans une seule offre.",
+  text: "Compte courant, Carte Étoile et alertes SMS réunis dans une seule offre.",
   price: "1 500 FCFA",
   priceNote: "par mois, tout compris",
   cta: { label: "Ouvrir un Compte Étoile", href: "/ouvrir-un-compte" },
@@ -51,13 +51,13 @@ export const accountComparison: AccountComparison = {
   text: "Trois comptes, un prix clair pour chacun. Comparez et choisissez celui qui vous convient.",
   rows: ["Pour qui", "Carte Étoile", "Alertes SMS"],
   accounts: [
-    { offer: compteEtoile, values: ["Pour tout avoir dans une seule offre, application mobile incluse", "Comprise", "Comprises"] },
+    { offer: compteEtoile, values: ["Pour tout avoir dans une seule offre", "Comprise", "Comprises"] },
     {
       offer: {
         id: "compte-jeune",
         icon: "user",
         title: "Compte Jeune",
-        text: "Pour les 18 à 25 ans : application et virements en ligne, sans frais de tenue de compte.",
+        text: "Pour les 18 à 25 ans : un compte simple au quotidien, sans frais de tenue de compte.",
         price: "0 FCFA",
         priceNote: "de tenue de compte",
         cta: open,
@@ -136,7 +136,7 @@ export const particuliersSections: ProductSection[] = [
 export const cardsBlock = {
   id: "cartes",
   title: "Cartes bancaires",
-  text: "Comparez les plafonds et la cotisation. Vous pouvez bloquer votre carte à tout moment depuis l'application.",
+  text: "Comparez les plafonds et la cotisation. En cas de perte ou de vol, appelez le service client pour faire opposition.",
   cta: { label: "Demander une carte", href: "/ouvrir-un-compte" } satisfies NavLink,
 };
 

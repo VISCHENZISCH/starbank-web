@@ -37,11 +37,11 @@ export const faq: { id: string; title: string; items: FaqItem[] } = {
     },
     {
       question: "Que faire en cas de perte ou de vol de ma carte ?",
-      answer: `Bloquez-la tout de suite dans l'application, à toute heure. Appelez ensuite le service client au ${site.phone} pour faire opposition : elle est gratuite.`,
+      answer: `Appelez tout de suite le service client au ${site.phone} pour faire opposition : elle est gratuite. ${site.hours}.`,
     },
     {
       question: "Comment modifier mes plafonds de carte ?",
-      answer: "Depuis la banque en ligne, rubrique « Ma carte », ou auprès de votre conseiller en agence.",
+      answer: "Auprès de votre conseiller, en agence. Le réglage depuis la banque en ligne arrive bientôt.",
     },
     {
       question: "StarBank peut-elle me demander mon code par téléphone ?",
@@ -49,7 +49,7 @@ export const faq: { id: string; title: string; items: FaqItem[] } = {
     },
     {
       question: "Dans quel délai mon virement est-il reçu ?",
-      answer: "Le jour même entre comptes StarBank, sous 24 heures ouvrées vers une autre banque au Bénin, sous 48 heures dans la zone UEMOA.",
+      answer: "Les virements se font en agence. Comptez le jour même entre comptes StarBank, sous 24 heures ouvrées vers une autre banque au Bénin, sous 48 heures dans la zone UEMOA.",
     },
     {
       question: "Comment clôturer mon compte ?",

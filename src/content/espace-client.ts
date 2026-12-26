@@ -2,6 +2,7 @@ export const openingForm = {
   image: "/images/hero.jpg",
   title: "Ouvrir un compte",
   text: "Quatre étapes, environ trois minutes. Un conseiller vérifie ensuite votre identité avec vous.",
+  fiction: "StarBank est une banque fictive : utilisez des informations inventées.",
   steps: ["Votre pays", "Votre identité", "Vos coordonnées", "Vos accords"],
   country: { legend: "Où habitez-vous ?", submit: "Commencer" },
   consents: [

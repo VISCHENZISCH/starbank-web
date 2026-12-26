@@ -59,7 +59,7 @@ export type Article = {
   body: string[];
 };
 
-export type Feature = { icon: IconName; title: string; text: string };
+export type Feature = { icon: IconName; title: string; text: string; soon?: boolean };
 
 export type TextSection = { id?: string; title: string; paragraphs: string[] };
 

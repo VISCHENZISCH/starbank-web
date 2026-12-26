@@ -12,7 +12,7 @@ export const priceGroups: PriceGroup[] = [
     id: "tenue",
     title: "Tenue de compte",
     rows: [
-      { label: "Compte Étoile (compte, carte, application, alertes SMS)", value: "1 500 FCFA", note: "par mois" },
+      { label: "Compte Étoile (compte, carte, alertes SMS)", value: "1 500 FCFA", note: "par mois" },
       { label: "Compte Essentiel", value: "750 FCFA", note: "par mois" },
       { label: "Compte Jeune, 18 à 25 ans", value: "Gratuit" },
       { label: "Compte Pro", value: "4 000 FCFA", note: "par mois" },
@@ -38,7 +38,7 @@ export const priceGroups: PriceGroup[] = [
     title: "Virements",
     rows: [
       { label: "Virement entre comptes StarBank", value: "Gratuit" },
-      { label: "Virement vers une autre banque au Bénin, en ligne", value: "500 FCFA" },
+      { label: "Virement vers une autre banque au Bénin, en ligne", value: "500 FCFA", note: "bientôt disponible" },
       { label: "Virement vers une autre banque au Bénin, en agence", value: "1 500 FCFA" },
       { label: "Virement dans la zone UEMOA", value: "2 500 FCFA" },
       { label: "Virement international", value: "0,3 %", note: "minimum 10 000 FCFA" },

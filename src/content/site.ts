@@ -46,11 +46,11 @@ export const mainNav: MainNavItem[] = [
         { icon: "card", label: "Cartes", href: "/particuliers#cartes", description: "Étoile, Premium et Pro" },
         { icon: "home", label: "Crédit immobilier", href: "/particuliers#credits", description: "Achat, construction, rénovation" },
         { icon: "receipt", label: "Crédit consommation", href: "/particuliers#credits", description: "Crédit Projet, Prêt Rentrée" },
-        { icon: "globe", label: "Banque en ligne", href: "/banque-en-ligne", description: "Application, virements, factures" },
+        { icon: "globe", label: "Banque en ligne", href: "/banque-en-ligne", description: "Vos comptes et vos opérations" },
       ],
       promo: {
         title: "Compte Étoile",
-        text: "Compte, carte et application pour 1 500 FCFA par mois.",
+        text: "Compte, carte et alertes SMS pour 1 500 FCFA par mois.",
         cta: { label: "Voir le Compte Étoile", href: "/particuliers#comptes" },
         image: "/images/unsplash/menu-particuliers.webp",
       },
@@ -87,7 +87,7 @@ export const mainNav: MainNavItem[] = [
       ],
       promo: {
         title: "Une fraude ?",
-        text: "Bloquez votre carte dans l'application, puis appelez le service client pour faire opposition.",
+        text: "Appelez le service client pour faire opposition sur votre carte.",
         cta: { label: "Signaler une fraude", href: "/securite#signalement" },
         image: "/images/unsplash/menu-aide.webp",
       },

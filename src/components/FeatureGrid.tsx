@@ -11,6 +11,7 @@ export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?
             <Icon name={f.icon} className="size-8 shrink-0 text-navy" />
             <div>
               <h3 className="text-lg font-semibold sm:mt-4">{f.title}</h3>
+              {f.soon ? <p className="text-sm font-semibold text-orange-deep">Bientôt disponible</p> : null}
               <p className="mt-1 text-neutral-700 sm:mt-2">{f.text}</p>
             </div>
           </li>

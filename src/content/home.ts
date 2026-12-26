@@ -67,7 +67,7 @@ export const homeServices: Service[] = [
   },
   {
     id: "cartes",
-    lead: "Bloquez et débloquez votre carte à tout moment.",
+    lead: "Payez et retirez en toute simplicité.",
     leadLink: { label: "Voir les tarifs", href: "/tarifs" },
     title: "Une carte pour chaque usage",
     text: "Carte Étoile pour le quotidien, Premium pour voyager, Pro pour votre activité.",
@@ -90,7 +90,7 @@ export const homeServices: Service[] = [
     lead: "Vos comptes avec vous, où que vous soyez.",
     leadLink: { label: "Se protéger de la fraude", href: "/securite" },
     title: "Votre banque, à toute heure",
-    text: "Consultez vos comptes, faites vos virements et payez vos factures d'eau et d'électricité depuis votre téléphone. Chaque opération sensible est confirmée par un code à usage unique.",
+    text: "Consultez vos comptes et vos opérations depuis votre téléphone ou votre ordinateur. Les virements et le paiement des factures arrivent bientôt.",
     cta: { label: "Découvrir la banque en ligne", href: "/banque-en-ligne" },
     image: "/images/unsplash/bloc-en-ligne.webp",
     focus: "50% 25%",
@@ -128,7 +128,7 @@ export const helpSection = {
 export const quickLinks = {
   title: "Accès rapides",
   links: [
-    { label: "Banque en ligne et application", href: "/banque-en-ligne" },
+    { label: "Banque en ligne", href: "/banque-en-ligne" },
     { label: "Choisir sa carte", href: "/particuliers#cartes" },
     { label: "Se protéger de la fraude", href: "/securite" },
     { label: "Agences", href: "/agences" },

@@ -39,7 +39,7 @@ export const articles: Article[] = [
     title: "Maintenance programmée des services en ligne",
     date: "2026-10-02",
     category: "Maintenance",
-    excerpt: "La banque en ligne et l'application seront indisponibles dans la nuit du samedi 10 au dimanche 11 octobre, de 1 h à 5 h.",
+    excerpt: "La banque en ligne sera indisponible dans la nuit du samedi 10 au dimanche 11 octobre, de 1 h à 5 h.",
     body: [
       "Une opération de maintenance améliorera la stabilité de nos services en ligne.",
       "Pendant l'intervention, vos cartes restent utilisables pour les paiements et les retraits aux DAB.",

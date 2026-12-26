@@ -39,9 +39,9 @@ export const reportSteps = {
   title: "Vous pensez être victime d'une fraude ?",
   text: "Agissez vite : plus l'opposition est rapide, plus les pertes sont limitées.",
   steps: [
-    { title: "Bloquez votre carte", text: "Dans l'application, rubrique « Ma carte » : le blocage est immédiat, à toute heure." },
     { title: "Faites opposition", text: `Appelez le service client au ${site.phone}. Un conseiller confirme l'opposition et sécurise vos accès en ligne.` },
-    { title: "Changez vos codes", text: "Modifiez votre code secret de banque en ligne dès que possible." },
+    { title: "Cessez tout échange", text: "Ne répondez plus à l'expéditeur et ne suivez aucun lien." },
+    { title: "Changez votre mot de passe", text: "Demandez un nouveau code d'activation à votre conseiller, puis choisissez un nouveau mot de passe." },
     { title: "Signalez le message", text: `Transférez le SMS ou l'e-mail frauduleux à ${site.email}, sans cliquer sur ses liens.` },
   ],
   contacts: [

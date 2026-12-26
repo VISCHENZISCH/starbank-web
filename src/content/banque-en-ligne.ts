@@ -6,26 +6,26 @@ export const onlineHero = {
   image: "/images/unsplash/banniere-banque-en-ligne.webp",
   eyebrow: "Banque en ligne",
   title: "Votre banque sur votre téléphone et votre ordinateur",
-  text: "Consultez vos comptes, faites vos virements et payez vos factures à toute heure. Chaque opération sensible est confirmée par un code à usage unique.",
+  text: "Consultez vos comptes et vos opérations à toute heure. Chaque connexion est confirmée par un code à usage unique.",
 };
 
 export const onlineServices = {
   title: "Ce que vous pouvez faire en ligne",
-  text: "Les services les plus utilisés au guichet, disponibles 24 h/24.",
+  text: "La consultation est ouverte. Les autres services arrivent.",
   items: [
-    { icon: "chart", title: "Consulter vos comptes", text: "Soldes et opérations en temps réel, relevés téléchargeables sur 24 mois." },
-    { icon: "arrowUpRight", title: "Faire un virement", text: "Vers un compte StarBank ou une autre banque de la zone UEMOA." },
-    { icon: "receipt", title: "Payer vos factures", text: "Eau, électricité, téléphone et frais de scolarité, sans vous déplacer." },
-    { icon: "card", title: "Gérer votre carte", text: "Blocage temporaire, plafonds et paiements à l'étranger en un geste." },
-    { icon: "mail", title: "Échanger avec un conseiller", text: "Une messagerie sécurisée, avec une réponse sous 48 heures ouvrées." },
-    { icon: "wallet", title: "Suivre votre épargne", text: "Versements programmés et suivi des intérêts de vos livrets." },
+    { icon: "chart", title: "Consulter vos comptes", text: "Le solde de chaque compte et la liste de vos opérations." },
+    { icon: "arrowUpRight", title: "Faire un virement", text: "Vers un compte StarBank ou une autre banque de la zone UEMOA.", soon: true },
+    { icon: "receipt", title: "Payer vos factures", text: "Eau, électricité, téléphone et frais de scolarité, sans vous déplacer.", soon: true },
+    { icon: "card", title: "Gérer votre carte", text: "Blocage temporaire, plafonds et paiements à l'étranger en un geste.", soon: true },
+    { icon: "mail", title: "Échanger avec un conseiller", text: "Une messagerie sécurisée, avec une réponse sous 48 heures ouvrées.", soon: true },
+    { icon: "wallet", title: "Suivre votre épargne", text: "Versements programmés et suivi des intérêts de vos livrets.", soon: true },
   ] satisfies Feature[],
 };
 
 export const cardManagement = {
   id: "carte",
   title: "Gérer votre carte",
-  text: "Bloquez, débloquez et réglez votre carte depuis l'application, sans passer en agence.",
+  text: "Bientôt disponible. En attendant, essayez les réglages sur cette carte de démonstration.",
   card: bankCards[0],
   settings: [
     { id: "bloquer", label: "Bloquer temporairement", detail: "Carte égarée ? Bloquez-la, puis débloquez-la si vous la retrouvez.", on: false },
@@ -36,9 +36,9 @@ export const cardManagement = {
 
 export const mobileApp: FeatureBlockData = {
   id: "appli",
-  eyebrow: "Application mobile",
+  eyebrow: "Bientôt disponible",
   title: "L'application StarBank",
-  text: "Une application pensée pour les connexions lentes : elle reste rapide même en 3G et consomme peu de données.",
+  text: "Une application en préparation, pensée pour les connexions lentes : rapide même en 3G, elle consommera peu de données.",
   points: [
     "Connexion par code secret à 6 chiffres ou empreinte digitale",
     "Alertes à chaque paiement par carte",
@@ -52,9 +52,9 @@ export const loginSecurity = {
   title: "Une connexion protégée",
   text: "Votre sécurité repose sur plusieurs protections cumulées.",
   items: [
-    { icon: "lock", title: "Code secret personnel", text: "Choisi par vous, jamais demandé par un conseiller, ni par téléphone, ni par e-mail." },
-    { icon: "phone", title: "Code de validation par SMS", text: "Chaque nouveau bénéficiaire et chaque virement important est confirmé par un code unique." },
+    { icon: "lock", title: "Mot de passe personnel", text: "Choisi par vous, jamais demandé par un conseiller, ni par téléphone, ni par e-mail." },
+    { icon: "phone", title: "Code à usage unique", text: "Votre application d'authentification donne un nouveau code à chaque connexion." },
     { icon: "clock", title: "Déconnexion automatique", text: "Votre session se ferme après 5 minutes d'inactivité." },
-    { icon: "alert", title: "Alerte de nouvel appareil", text: "Vous êtes prévenu dès qu'un appareil inconnu se connecte à votre compte." },
+    { icon: "alert", title: "Blocage après 5 essais", text: "Après 5 mots de passe incorrects, l'accès est bloqué pendant 15 minutes." },
   ] satisfies Feature[],
 };

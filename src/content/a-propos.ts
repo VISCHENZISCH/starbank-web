@@ -26,7 +26,7 @@ export const history = {
   milestones: [
     { year: "2012", text: "Création de StarBank à Cotonou, avec une première agence boulevard de la Marina." },
     { year: "2015", text: "Ouverture des agences de Porto-Novo et d'Abomey-Calavi." },
-    { year: "2019", text: "Lancement de la banque en ligne et de l'application mobile." },
+    { year: "2019", text: "Lancement de la banque en ligne." },
     { year: "2023", text: "Arrivée à Parakou pour accompagner les entreprises du nord du pays." },
     { year: "2026", text: "Ouverture de l'agence de Bohicon et lancement du Pack Pro Étoile." },
   ],
