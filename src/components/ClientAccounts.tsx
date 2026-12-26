@@ -86,15 +86,15 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
       <div className="on-dark relative isolate overflow-hidden bg-night text-white">
         <SectionStar tone="dark" />
         <div className="container-sb py-10 lg:py-14">
-          <div className="flex items-start justify-between gap-x-6">
-            <h1 className="h-section text-white">Bonjour {[session.prenom, session.nom].filter(Boolean).join(" ")}</h1>
+          <div className="flex flex-col-reverse items-start justify-between gap-x-6 gap-y-5 sm:flex-row">
+            <h1 className="h-section text-white">Bonjour {[session.civilite, session.prenom, session.nom].filter(Boolean).join(" ")}</h1>
             <button type="button" onClick={() => onSignOut().catch(onFailure)} className="btn-on-dark shrink-0">
               Se déconnecter
             </button>
           </div>
           {total !== null && accounts ? (
-            <p className="mt-5 font-tech leading-snug text-mist sm:text-xl lg:text-2xl">
-              {t.total} : <span className="text-xl whitespace-nowrap text-white sm:text-2xl lg:text-3xl">{money(total, accounts[0].devise).replace(/\u202f/g, "\u00a0")}</span>
+            <p className="mt-5 text-lg text-mist">
+              {t.total} : <span className="amount block text-4xl leading-tight whitespace-nowrap text-white sm:text-5xl lg:text-6xl">{money(total, accounts[0].devise)}</span>
             </p>
           ) : null}
 

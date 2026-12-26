@@ -5,6 +5,7 @@ export const openingForm = {
   fiction: "StarBank est une banque fictive : utilisez des informations inventées.",
   steps: ["Votre pays", "Votre identité", "Vos coordonnées", "Vos accords"],
   country: { legend: "Où habitez-vous ?", submit: "Commencer" },
+  civility: { legend: "Civilité", options: ["Monsieur", "Madame"] },
   consents: [
     { name: "accepteConditions", text: "J'ai lu et j'accepte les ", link: { label: "mentions légales", href: "/mentions-legales" }, after: "." },
     {

@@ -7,7 +7,7 @@ import { ClientAccounts } from "./ClientAccounts";
 import { Icon } from "./Icon";
 import { CodeField, Field, FormError, OtherWay, PortalScreen } from "./PortalForm";
 
-const signedOut: Session = { etape: null, prenom: null, nom: null, inactiviteSecondes: null };
+const signedOut: Session = { etape: null, civilite: null, prenom: null, nom: null, inactiviteSecondes: null };
 
 /** Espace client : l'écran suit l'étape donnée par le portail. */
 export function ClientArea({ initial }: { initial: Session }) {

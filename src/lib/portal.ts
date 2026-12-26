@@ -1,7 +1,7 @@
 /** Appels au portail client, en JSON, sur la même adresse que le site (/bff). */
 
 export type Step = "Enrolement" | "SecondFacteur" | "Ouverte";
-export type Session = { etape: Step | null; prenom: string | null; nom: string | null; inactiviteSecondes: number | null };
+export type Session = { etape: Step | null; civilite: string | null; prenom: string | null; nom: string | null; inactiviteSecondes: number | null };
 export type Enrolment = { cle: string; adresse: string; imageQr: string };
 export type Account = {
   id: string;

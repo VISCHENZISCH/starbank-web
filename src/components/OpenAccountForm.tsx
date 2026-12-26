@@ -11,11 +11,11 @@ import { Field, FormError, PortalScreen } from "./PortalForm";
 import { StepProgress } from "./StepProgress";
 
 const country = countries.find((c) => c.current) ?? countries[0];
-const empty = { pays: country.code as string, prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
+const empty = { pays: country.code as string, civilite: "", prenom: "", nom: "", dateNaissance: "", courriel: "", telephone: "", ville: "" };
 type Values = typeof empty;
 
 /** Étape où corriger chaque champ refusé par le portail. */
-const stepOf: Record<string, number> = { pays: 0, prenom: 1, nom: 1, dateNaissance: 1, courriel: 2, telephone: 2, ville: 2, accords: 3 };
+const stepOf: Record<string, number> = { pays: 0, civilite: 1, prenom: 1, nom: 1, dateNaissance: 1, courriel: 2, telephone: 2, ville: 2, accords: 3 };
 
 export function OpenAccountForm() {
   const [step, setStep] = useState(0);
@@ -101,6 +101,25 @@ export function OpenAccountForm() {
 
         {step === 1 ? (
           <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+            <fieldset className="sm:col-span-2" aria-describedby={errors.civilite ? "civilite-erreur" : undefined}>
+              <legend className="text-base font-semibold text-neutral-700">{t.civility.legend}</legend>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4">
+                {t.civility.options.map((c) => (
+                  <label
+                    key={c}
+                    className="relative flex min-h-12 cursor-pointer items-center justify-center rounded-sm bg-tint font-display font-semibold text-navy transition-colors hover:bg-neutral-200 has-checked:bg-navy has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange-deep"
+                  >
+                    <input type="radio" name="civilite" required value={c} checked={values.civilite === c} onChange={field("civilite").onChange} className="sr-only" />
+                    {c}
+                  </label>
+                ))}
+              </div>
+              {errors.civilite ? (
+                <p id="civilite-erreur" className="mt-2 text-danger">
+                  {errors.civilite}
+                </p>
+              ) : null}
+            </fieldset>
             <Field label="Prénom" dashed {...field("prenom")} required maxLength={100} autoComplete="given-name" />
             <Field label="Nom" dashed {...field("nom")} required maxLength={100} autoComplete="family-name" />
             <Field label="Date de naissance" dashed type="date" {...field("dateNaissance")} required min="1910-01-01" autoComplete="bday" hint="Il faut avoir 18 ans." className="sm:col-span-2" />
