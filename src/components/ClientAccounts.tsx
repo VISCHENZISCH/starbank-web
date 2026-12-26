@@ -105,21 +105,34 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
               {accounts.length > 0 ? <ClientCard professional={selected?.type === "Professionnel"} /> : null}
               <fieldset className="min-w-0">
                 <legend className="sr-only">{t.legend}</legend>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(12rem,14rem))] sm:gap-4">
+                <div className="grid gap-3 sm:gap-4 sm:max-lg:grid-cols-2">
                   {accounts.map((a) => (
                     <label
                       key={a.id}
-                      className="group flex aspect-square cursor-pointer flex-col justify-between rounded-sm bg-[#1a2d43] p-4 transition-colors hover:bg-[#22384f] has-checked:bg-white has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange sm:p-5"
+                      className="group cursor-pointer rounded-sm bg-[#1a2d43] p-5 transition-colors hover:bg-[#22384f] has-checked:bg-white has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange sm:p-6"
                     >
                       <input type="radio" name="compte" checked={view?.id === a.id} onChange={() => setView({ id: a.id, page: 1 })} className="sr-only" />
-                      <span className="flex items-start justify-between">
-                        <Icon name={a.type === "Epargne" ? "savings" : a.type === "Professionnel" ? "briefcase" : "wallet"} className="size-8 text-orange group-has-checked:text-orange-deep" />
-                        {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-xs font-semibold text-white">{t.blocked}</span> : null}
+                      <span className="flex items-center gap-4">
+                        <span className="flex size-14 shrink-0 items-center justify-center rounded-sm bg-night text-orange transition-colors group-has-checked:bg-orange group-has-checked:text-night">
+                          <Icon name={a.type === "Epargne" ? "savings" : a.type === "Professionnel" ? "briefcase" : "wallet"} className="size-8" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display text-lg leading-tight font-semibold">{a.intitule || t.types[a.type]}</span>
+                          <span className="mt-1 block text-sm text-mist group-has-checked:text-neutral-600">{a.numero}</span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="flex size-6 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#5d7590] text-transparent transition-colors group-has-checked:border-orange group-has-checked:bg-orange group-has-checked:text-night"
+                        >
+                          <span className="size-2.5 rounded-full bg-current" />
+                        </span>
                       </span>
-                      <span>
-                        <span className="block leading-tight font-semibold">{a.intitule || t.types[a.type]}</span>
-                        <span className="block text-sm text-mist group-has-checked:text-neutral-600">{a.numero}</span>
-                        <span className="amount mt-2 block text-xl leading-tight sm:text-2xl">{money(a.solde, a.devise)}</span>
+                      <span className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-white/15 pt-4 transition-colors group-has-checked:border-line">
+                        <span>
+                          <span className="block text-sm text-mist group-has-checked:text-neutral-600">{t.balance}</span>
+                          <span className="amount block text-3xl leading-tight">{money(a.solde, a.devise)}</span>
+                        </span>
+                        {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-sm font-semibold text-white">{t.blocked}</span> : null}
                       </span>
                     </label>
                   ))}
