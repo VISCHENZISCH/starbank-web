@@ -55,7 +55,7 @@ Le contenu vit dans `src/content/` : les composants n'en contiennent jamais.
 
 ## Identité visuelle
 
-Même logo, mêmes polices et mêmes transitions que le back-office (`starbank-core-api`, `docs/design/DESIGN.md`). Logo en Oxanium ExtraBold vectorisé (« Star » blanc ou bleu profond, anneau et « Bank » orange). Titres, menus et boutons en **Encode Sans**, texte et montants en **Roboto** (chiffres tabulaires via l'utilitaire `amount`). Les panneaux du menu, sur ordinateur et mobile, ont leur propre police, **Commissioner**. Icônes pleines, d'une seule couleur, avec les détails évidés (`Icon.tsx`). Survols en fondu de 0,5 s : seules les couleurs changent. Boutons et menus en capitales espacées. Défilement fluide avec [Lenis](https://lenis.darkroom.engineering/), désactivé si l'utilisateur préfère réduire les animations.
+Texte et montants en chiffres tabulaires (utilitaire `amount`). Icônes pleines, d'une seule couleur, avec les détails évidés (`Icon.tsx`). Survols en fondu de 0,5 s. Défilement fluide, désactivé si l'utilisateur préfère réduire les animations.
 
 | Couleur | Jeton | Usage |
 |---|---|---|
@@ -66,9 +66,9 @@ Même logo, mêmes polices et mêmes transitions que le back-office (`starbank-c
 | ![#AAB6C5](https://img.shields.io/badge/-AAB6C5-AAB6C5) | `mist` | Texte secondaire sur fond sombre uniquement |
 | ![#F2F4F7](https://img.shields.io/badge/-F2F4F7-F2F4F7) | `tint` / `line` | Fonds de section clairs, bordures |
 
-Règles de contraste : `orange` (2,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `orange-deep`. Les boutons reprennent ceux du back-office, adaptés au fond clair. L'étoile grise en filigrane (`SectionStar`) appartient à sa section et défile avec elle. Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-secondary`, `btn-on-dark`, `field`, `h-section`, `h-sub`, `amount`.
+Règles de contraste : `orange` (2,9:1 sur blanc) n'est jamais un texte sur fond clair ; on y utilise `orange-deep`. L'étoile grise en filigrane (`SectionStar`) appartient à sa section et défile avec elle. Utilitaires du design system dans `src/styles/globals.css` : `btn-accent`, `btn-primary`, `btn-secondary`, `btn-on-dark`, `field`, `h-section`, `h-sub`, `amount`.
 
-Photos provisoires : `public/images/unsplash/` (Unsplash, à remplacer en gardant les mêmes noms). Elles sont référencées dans `src/content/home.ts` (`hero.slides`, `homeFeatures`), `src/content/site.ts` (`promo.image` des méga-menus) et dans le champ `image` des en-têtes de page (`src/content/*.ts`).
+Photos provisoires : `public/images/`, à remplacer en gardant les mêmes noms. Elles sont référencées dans `src/content/home.ts` (`hero.slides`, `homeFeatures`), `src/content/site.ts` (`promo.image` des méga-menus) et dans le champ `image` des en-têtes de page (`src/content/*.ts`).
 
 ## Déploiement
 
