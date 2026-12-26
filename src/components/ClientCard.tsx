@@ -15,7 +15,10 @@ export function ClientCard({ professional }: { professional: boolean }) {
 
   return (
     <div className="w-full max-w-[34rem]">
-      <CardArt masked card={{ name: "Carte StarBank", tone: professional ? "blue" : "white" }} />
+      <div className="relative">
+        <CardArt masked card={{ name: "Carte StarBank", tone: "white" }} />
+        <CardArt masked card={{ name: "Carte StarBank", tone: "blue" }} className={`absolute! inset-0 transition-opacity duration-900 ease-in-out ${professional ? "" : "opacity-0"}`} />
+      </div>
       <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
         {t.actions.map((a) => {
           const Art = icons[a.id];
@@ -25,7 +28,7 @@ export function ClientCard({ professional }: { professional: boolean }) {
               type="button"
               aria-expanded={open === a.id}
               onClick={() => setOpen(open === a.id ? null : a.id)}
-              className="flex cursor-pointer flex-col items-center gap-3 rounded-sm bg-[#1a2d43] px-4 py-5 font-display text-xl font-semibold text-white transition-colors hover:bg-[#22384f] aria-expanded:ring-2 aria-expanded:ring-orange"
+              className="flex cursor-pointer flex-col items-center gap-3 rounded-sm bg-[#1a2d43] px-4 py-5 font-display text-xl font-semibold text-white ring-2 ring-transparent transition duration-900 ease-in-out hover:bg-[#22384f] aria-expanded:ring-orange"
             >
               <Art className="size-20 sm:size-24" />
               {a.label}

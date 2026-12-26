@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Commissioner, Encode_Sans, Roboto } from "next/font/google";
+import { Commissioner, Encode_Sans, Michroma, Roboto } from "next/font/google";
 import { ChatButton } from "@/components/ChatButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -26,6 +26,14 @@ const menu = Commissioner({
   display: "swap",
 });
 
+const tech = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: { default: `${site.name}, ${site.tagline.toLowerCase()}`, template: `%s | ${site.name}` },
   description: "StarBank, banque fictive au Bénin : comptes, cartes, crédits, banque en ligne et agences. Plateforme conçue pour le laboratoire Star Lab.",
@@ -37,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${heading.variable} ${body.variable} ${menu.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${tech.variable} ${heading.variable} ${body.variable} ${menu.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>
