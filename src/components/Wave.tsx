@@ -15,8 +15,8 @@ export function Wave({ className = "" }: { className?: string }) {
  * picture. The section must be `relative isolate overflow-hidden`. When it is the last of the page, only the
  * top edge shows: the footer brings its own wave.
  */
-export function SectionWaves({ className = "" }: { className?: string }) {
-  const edge = `-z-10 h-8 text-white sm:h-10 lg:h-14 ${className}`;
+export function SectionWaves() {
+  const edge = "-z-10 h-8 text-white sm:h-10 lg:h-14";
   return (
     <>
       <Wave className={`-top-px rotate-180 ${edge}`} />
