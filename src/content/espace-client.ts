@@ -64,6 +64,13 @@ export const clientArea = {
   },
   safety: ["StarBank ne demande jamais votre mot de passe ni vos codes, ni par téléphone, ni par e-mail.", "La session se ferme après 5 minutes sans activité."],
   expired: "Votre session s'est fermée. Reconnectez-vous pour continuer.",
+  cash: {
+    actions: [
+      { id: "depot", label: "Dépôt", text: "Le dépôt se fait au guichet. Présentez-vous en agence avec une pièce d'identité et votre numéro de compte." },
+      { id: "retrait", label: "Retrait", text: "Retirez à un distributeur StarBank avec votre carte, ou au guichet avec une pièce d'identité." },
+    ] satisfies { id: "depot" | "retrait"; label: string; text: string }[],
+    link: { label: "Trouver une agence", href: "/agences" },
+  },
   accounts: {
     legend: "Choisissez un compte",
     total: "Total de vos comptes",

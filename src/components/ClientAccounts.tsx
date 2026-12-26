@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { clientArea } from "@/content/espace-client";
 import { errorMessage, portal, PortalError, type Account, type Operation, type OperationPage, type Session } from "@/lib/portal";
+import { ClientCard } from "./ClientCard";
 import { Icon } from "./Icon";
 import { FormError, useScrollTop } from "./PortalForm";
 import { SectionStar } from "./SectionStar";
@@ -78,6 +79,8 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
   // Un total n'a de sens que dans une seule monnaie.
   const total = accounts && accounts.length > 1 && accounts.every((a) => a.devise === accounts[0].devise) ? accounts.reduce((sum, a) => sum + a.solde, 0) : null;
 
+  const selected = accounts?.find((a) => a.id === view?.id);
+
   return (
     <>
       <div className="on-dark relative isolate overflow-hidden bg-night text-white">
@@ -98,28 +101,31 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
           </div>
 
           {accounts ? (
-            <fieldset className="mt-8 lg:mt-10">
-              <legend className="sr-only">{t.legend}</legend>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,14rem)] sm:gap-4">
-                {accounts.map((a) => (
-                  <label
-                    key={a.id}
-                    className="group flex aspect-square cursor-pointer flex-col justify-between rounded-sm bg-[#1a2d43] p-4 transition-colors hover:bg-[#22384f] has-checked:bg-white has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange sm:p-5"
-                  >
-                    <input type="radio" name="compte" checked={view?.id === a.id} onChange={() => setView({ id: a.id, page: 1 })} className="sr-only" />
-                    <span className="flex items-start justify-between">
-                      <Icon name={a.type === "Epargne" ? "savings" : a.type === "Professionnel" ? "briefcase" : "wallet"} className="size-8 text-orange group-has-checked:text-orange-deep" />
-                      {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-xs font-semibold text-white">{t.blocked}</span> : null}
-                    </span>
-                    <span>
-                      <span className="block leading-tight font-semibold">{a.intitule || t.types[a.type]}</span>
-                      <span className="block text-sm text-mist group-has-checked:text-neutral-600">{a.numero}</span>
-                      <span className="amount mt-2 block text-xl leading-tight sm:text-2xl">{money(a.solde, a.devise)}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-14">
+              {accounts.length > 0 ? <ClientCard professional={selected?.type === "Professionnel"} /> : null}
+              <fieldset className="min-w-0">
+                <legend className="sr-only">{t.legend}</legend>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(12rem,14rem))] sm:gap-4">
+                  {accounts.map((a) => (
+                    <label
+                      key={a.id}
+                      className="group flex aspect-square cursor-pointer flex-col justify-between rounded-sm bg-[#1a2d43] p-4 transition-colors hover:bg-[#22384f] has-checked:bg-white has-checked:text-navy has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-orange sm:p-5"
+                    >
+                      <input type="radio" name="compte" checked={view?.id === a.id} onChange={() => setView({ id: a.id, page: 1 })} className="sr-only" />
+                      <span className="flex items-start justify-between">
+                        <Icon name={a.type === "Epargne" ? "savings" : a.type === "Professionnel" ? "briefcase" : "wallet"} className="size-8 text-orange group-has-checked:text-orange-deep" />
+                        {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-xs font-semibold text-white">{t.blocked}</span> : null}
+                      </span>
+                      <span>
+                        <span className="block leading-tight font-semibold">{a.intitule || t.types[a.type]}</span>
+                        <span className="block text-sm text-mist group-has-checked:text-neutral-600">{a.numero}</span>
+                        <span className="amount mt-2 block text-xl leading-tight sm:text-2xl">{money(a.solde, a.devise)}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
           ) : null}
         </div>
       </div>
