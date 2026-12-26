@@ -5,6 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Timeline } from "@/components/Timeline";
 import { SectionStar } from "@/components/SectionStar";
+import { SectionWaves } from "@/components/Wave";
 import { aboutHero, annualReport, governance, history, project } from "@/content/a-propos";
 
 export const metadata: Metadata = { title: "À propos", description: aboutHero.text };
@@ -28,7 +29,8 @@ export default function AProposPage() {
       </section>
       <section aria-labelledby="histoire-titre" className="relative isolate overflow-hidden bg-tint">
         <SectionStar />
-        <div className="container-sb py-12 sm:py-16 lg:py-20">
+        <SectionWaves />
+        <div className="container-sb py-20 sm:py-24 lg:py-32">
           <SectionHeading id="histoire-titre" title={history.title} />
           <div className="mt-10">
             <Timeline items={history.milestones} />

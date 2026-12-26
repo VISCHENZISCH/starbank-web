@@ -6,6 +6,7 @@ import { OnlineBankingButton } from "@/components/OnlineBankingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SectionStar } from "@/components/SectionStar";
+import { SectionWaves } from "@/components/Wave";
 import { cardManagement, loginSecurity, mobileApp, onlineHero, onlineServices } from "@/content/banque-en-ligne";
 
 export const metadata: Metadata = { title: "Banque en ligne", description: onlineHero.text };
@@ -39,7 +40,8 @@ export default function BanqueEnLignePage() {
 
       <section aria-labelledby="securite-titre" className="relative isolate overflow-hidden bg-tint">
         <SectionStar />
-        <div className="container-sb py-12 sm:py-16 lg:py-20">
+        <SectionWaves />
+        <div className="container-sb pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-20">
           <SectionHeading id="securite-titre" title={loginSecurity.title} text={loginSecurity.text} />
           <div className="mt-10">
             <FeatureGrid items={loginSecurity.items} columns={4} />

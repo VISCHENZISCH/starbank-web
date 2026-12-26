@@ -229,6 +229,16 @@
   @apply mt-1 min-h-12 w-full rounded-none border-b border-dashed border-neutral-500 bg-transparent px-0 text-[1rem] font-normal tracking-normal text-ink normal-case transition-colors placeholder:text-neutral-500 hover:border-navy focus:border-solid focus:border-navy focus:outline-none user-invalid:border-solid user-invalid:border-danger;
 }
 
+/* Room for the wave of the footer, which overlaps the end of the page (components/Footer.tsx). */
+@layer base {
+  main > :last-child::after {
+    content: "";
+    display: block;
+    height: 2rem;
+    @apply sm:h-12;
+  }
+}
+
 /* Entrance on load and on scroll (components/Reveal.tsx). Only active with the js-reveal class,
  * which is never set under prefers-reduced-motion. The first section (hero, banner) only fades. */
 @layer base {

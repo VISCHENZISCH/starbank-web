@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ProductSection as Section } from "@/content/types";
 import { SectionStar } from "./SectionStar";
 import { SectionHeading } from "./SectionHeading";
+import { SectionWaves } from "./Wave";
 
 /**
  * A product family (comptes, épargne…): heading on the left, offers as plain rows on the right,
@@ -11,7 +12,8 @@ import { SectionHeading } from "./SectionHeading";
 export function ProductSection({ section, tinted = false }: { section: Section; tinted?: boolean }) {
   return (
     <section id={section.id} aria-labelledby={`${section.id}-titre`} className={tinted ? "relative isolate overflow-hidden lg:bg-tint" : undefined}>
-      <div className="container-sb grid gap-8 py-10 sm:py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-20">
+      {tinted ? <SectionWaves className="max-lg:hidden" /> : null}
+      <div className={`container-sb grid gap-8 py-10 sm:py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 ${tinted ? "lg:py-32" : "lg:py-20"}`}>
         {/* From lg the star fills the empty space under the heading; below, it sits in the section corner. */}
         <div className="lg:relative">
           <SectionHeading id={`${section.id}-titre`} title={section.title} text={section.text} />

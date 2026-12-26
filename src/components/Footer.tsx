@@ -3,22 +3,13 @@ import { footerColumns, legalLinks, site } from "@/content/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { OnlineBankingButton } from "./OnlineBankingButton";
+import { Wave } from "./Wave";
 
 export function Footer() {
   return (
-    <footer className="on-dark text-white">
-      <div className="border-b border-white/15 bg-navy">
-        <div className="container-sb flex flex-col gap-1 py-4 sm:flex-row sm:gap-3 sm:items-center sm:justify-between">
-          <p className="flex items-center gap-3 font-semibold">
-            <Icon name="alert" className="size-5 shrink-0 text-orange" />
-            Carte perdue ou volée ? Bloquez-la dans l&apos;application, puis appelez le service client.
-          </p>
-          <a href={site.phoneHref} className="amount inline-flex min-h-11 items-center self-start text-lg whitespace-nowrap underline decoration-white/50 decoration-dashed decoration-1 underline-offset-4 hover:decoration-orange">
-            {site.phone}
-          </a>
-        </div>
-      </div>
-      <div className="bg-night">
+    <footer className="on-dark relative bg-night text-white">
+      {/* The curve overlaps the end of the page above, whatever its background (room for it: globals.css). */}
+      <Wave className="bottom-[calc(100%-1px)] h-8 text-night sm:h-12 lg:h-[3.75rem]" />
       <div className="container-sb grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.4fr] lg:py-16">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
@@ -77,7 +68,6 @@ export function Footer() {
           </ul>
           <Logo inverted />
         </div>
-      </div>
       </div>
     </footer>
   );

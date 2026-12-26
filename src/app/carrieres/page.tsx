@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SectionStar } from "@/components/SectionStar";
+import { SectionWaves } from "@/components/Wave";
 import { applicationForm, careersHero, jobOffers } from "@/content/carrieres";
 
 export const metadata: Metadata = { title: "Carrières", description: careersHero.text };
@@ -48,7 +49,8 @@ export default function CarrieresPage() {
       </section>
       <section id="candidature" aria-labelledby="candidature-titre" className="relative isolate overflow-hidden bg-tint">
         <SectionStar />
-        <div className="container-sb grid gap-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-20">
+        <SectionWaves />
+        <div className="container-sb grid gap-10 pt-20 pb-16 sm:pt-24 lg:grid-cols-[1fr_1.4fr] lg:pt-32 lg:pb-20">
           <SectionHeading id="candidature-titre" title={applicationForm.title} text={applicationForm.text} />
           <ApplicationForm offers={jobOffers} />
         </div>
