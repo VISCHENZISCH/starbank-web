@@ -104,7 +104,7 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
 
           {accounts ? (
             <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-14">
-              {accounts.length > 0 ? <ClientCard professional={selected?.type === "Professionnel"} /> : null}
+              {accounts.length > 0 ? <ClientCard professional={selected?.type === "Professionnel"} firstName={session.prenom ?? ""} lastName={session.nom ?? ""} /> : null}
               <fieldset className="min-w-0">
                 <legend className="sr-only">{t.legend}</legend>
                 <div className="grid gap-3 sm:gap-4 sm:max-lg:grid-cols-2">

@@ -4,20 +4,53 @@ import Link from "next/link";
 import { useState } from "react";
 import { clientArea } from "@/content/espace-client";
 import { DepositIcon, WithdrawIcon } from "./CashIcons";
-import { CardArt } from "./Visuals";
+import { Icon } from "./Icon";
+import { CardArt, demoCard } from "./Visuals";
 
 const t = clientArea.cash;
+const c = clientArea.card;
 const icons = { depot: DepositIcon, retrait: WithdrawIcon };
 
-export function ClientCard({ professional }: { professional: boolean }) {
+/** Nom gravé : 22 caractères au plus, sinon il passerait sous l'étoile. Trop long, le prénom se réduit à son initiale. */
+function engraved(firstName: string, lastName: string) {
+  const full = `${firstName} ${lastName}`.trim().toLocaleUpperCase("fr");
+  return (full.length <= 22 ? full : `${firstName.charAt(0)}. ${lastName}`.toLocaleUpperCase("fr")).slice(0, 22);
+}
+
+type Props = { professional: boolean; firstName: string; lastName: string };
+
+export function ClientCard({ professional, firstName, lastName }: Props) {
+  // Cachées à chaque ouverture de l'espace : le choix n'est jamais gardé.
+  const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const holder = engraved(firstName, lastName);
   const action = t.actions.find((a) => a.id === open);
 
   return (
     <div className="w-full max-w-[34rem]">
       <div className="relative">
-        <CardArt masked card={{ name: "Carte StarBank", tone: "white" }} />
-        <CardArt masked card={{ name: "Carte StarBank", tone: "blue" }} className={`absolute! inset-0 transition-opacity duration-900 ease-in-out ${professional ? "" : "opacity-0"}`} />
+        <CardArt masked={!visible} holder={holder} card={{ name: "Carte StarBank", tone: "white" }} />
+        <CardArt masked={!visible} holder={holder} card={{ name: "Carte StarBank", tone: "blue" }} className={`absolute! inset-0 transition-opacity duration-900 ease-in-out ${professional ? "" : "opacity-0"}`} />
+        <button
+          type="button"
+          aria-label={c.show}
+          aria-pressed={visible}
+          title={visible ? "Cacher" : "Afficher"}
+          onClick={() => setVisible((v) => !v)}
+          className="absolute top-[31%] right-[7%] flex size-11 cursor-pointer items-center justify-center rounded-full bg-night text-white ring-1 ring-white/25 transition-colors duration-300 hover:bg-[#22384f] sm:size-12"
+        >
+          <Icon name={visible ? "eye" : "eyeOff"} className="size-6" />
+        </button>
+      </div>
+      <div role="status">
+        {visible ? (
+          <p className="mt-3 text-sm text-mist">
+            <span className="sr-only">
+              {c.number} {demoCard.number.join(" ")}, {c.expiry} {demoCard.expiry}, {holder}.{" "}
+            </span>
+            {c.note}
+          </p>
+        ) : null}
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
         {t.actions.map((a) => {

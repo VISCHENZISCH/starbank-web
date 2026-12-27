@@ -72,6 +72,12 @@ export const clientArea = {
     ] satisfies { id: "depot" | "retrait"; label: string; text: string }[],
     link: { label: "Trouver une agence", href: "/agences" },
   },
+  card: {
+    show: "Afficher les informations de la carte",
+    note: "Carte de démonstration : ce numéro ne permet aucun paiement.",
+    number: "Numéro",
+    expiry: "Expire fin",
+  },
   accounts: {
     legend: "Choisissez un compte",
     total: "Total de vos comptes",

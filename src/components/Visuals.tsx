@@ -135,7 +135,12 @@ function Chip({ tone: t, id }: { tone: Tone; id: Ids }) {
   );
 }
 
-export function CardArt({ card, masked = false, className = "" }: { card: Pick<BankCard, "name" | "tone">; masked?: boolean; className?: string }) {
+type CardArtProps = { card: Pick<BankCard, "name" | "tone">; masked?: boolean; holder?: string; className?: string };
+
+/** Numéro et date de démonstration : la banque ne délivre pas encore de carte. */
+export const demoCard = { number: ["4821", "0000", "0000", "2026"], expiry: "12/29" };
+
+export function CardArt({ card, masked = false, holder = "VOTRE NOM", className = "" }: CardArtProps) {
   const t = cardTone[card.tone];
   const id = useIds();
   return (
@@ -155,7 +160,7 @@ export function CardArt({ card, masked = false, className = "" }: { card: Pick<B
       </text>
       <Chip tone={t} id={id} />
       <path d={CONTACTLESS} transform="translate(222 218)" fill="none" stroke={t.face} strokeWidth="7" strokeLinecap="round" />
-      {(masked ? Array<string>(4).fill("••••") : ["4821", "0000", "0000", "2026"]).map((group, i) => (
+      {(masked ? Array<string>(4).fill("••••") : demoCard.number).map((group, i) => (
         <Embossed key={i} x={64 + i * 182} y={362} size={63} spacing={3} tone={t}>
           {group}
         </Embossed>
@@ -164,10 +169,10 @@ export function CardArt({ card, masked = false, className = "" }: { card: Pick<B
         Expire fin
       </text>
       <Embossed x={190} y={426} size={36} spacing={1.5} tone={t}>
-        {masked ? "••/••" : "12/29"}
+        {masked ? "••/••" : demoCard.expiry}
       </Embossed>
       <Embossed x={64} y={486} size={36} spacing={3} tone={t}>
-        {masked ? "•••••• ••••••" : "VOTRE NOM"}
+        {masked ? "•••••• ••••••" : holder}
       </Embossed>
     </Plastic>
   );
