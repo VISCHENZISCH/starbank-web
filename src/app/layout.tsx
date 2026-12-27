@@ -27,8 +27,12 @@ const menu = Commissioner({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: `${site.name}, ${site.tagline.toLowerCase()}`, template: `%s | ${site.name}` },
   description: "StarBank, banque fictive au Bénin : comptes, cartes, crédits, banque en ligne et agences. Plateforme conçue pour le laboratoire Star Lab.",
+  // Aperçu des liens partagés : le titre et la description viennent de chaque page, l'image de opengraph-image.png.
+  openGraph: { type: "website", siteName: site.name, locale: "fr_FR" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

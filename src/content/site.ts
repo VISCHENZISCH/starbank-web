@@ -3,6 +3,8 @@ import type { MainNavItem, NavLink } from "./types";
 
 export const site = {
   name: "StarBank",
+  /** Adresse publique : sert aux liens de partage. À changer avec le nom de domaine. */
+  url: "https://starbank-starlab.duckdns.org",
   tagline: "Votre étoile pour avancer",
   phone: "+229 01 99 84 15 19",
   phoneHref: "tel:+2290199841519",
