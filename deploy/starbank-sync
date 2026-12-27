@@ -9,6 +9,8 @@
 #   starbank-sync latest       reprendre les mises à jour automatiques
 #   starbank-sync status       version en place et dernières mises à jour
 set -eu
+# Tout ce qui est écrit doit être lisible par nginx, même lancé à la main depuis une session en umask 077.
+umask 022
 
 REPO=VISCHENZISCH/starbank-web
 DEST=/opt/starlab/dmz/html
@@ -73,7 +75,6 @@ tar -xzf "$WORK/site.tar.gz" -C "$WORK/site" --no-same-owner --no-same-permissio
 
 # Copie : JS/CSS d'abord (une page neuve ne doit jamais pointer vers un fichier
 # absent), puis les pages, puis suppression de ce qui n'existe plus.
-umask 022
 SRC="$WORK/site"
 # Posé en tout dernier : après une copie interrompue, l'ancien numéro reste et le passage suivant recommence.
 [ -f "$SRC/version.txt" ] && mv "$SRC/version.txt" "$WORK/version.txt"
