@@ -36,16 +36,16 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-4 xl:gap-6">
-            <CountrySelect />
+          <div className="flex items-center gap-6 xl:gap-8">
             <a
               href={onlineBankingUrl}
               rel="noopener noreferrer"
-              className="flex h-8 items-center gap-1.5 rounded-sm bg-white px-3 text-sm font-semibold whitespace-nowrap text-navy transition-colors hover:bg-orange hover:text-night"
+              className="flex min-h-10 items-center gap-1.5 font-display text-xs font-semibold tracking-[0.06em] whitespace-nowrap text-white/75 uppercase transition-colors hover:text-white"
             >
               <Icon name="lock" className="size-4 shrink-0" />
               Se connecter
             </a>
+            <CountrySelect />
           </div>
         </div>
         <div className="col-start-1 row-start-1 flex h-16 items-center gap-2 sm:gap-3 lg:row-start-2 lg:h-20">
