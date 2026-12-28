@@ -36,7 +36,17 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <CountrySelect />
+          <div className="flex items-center gap-4 xl:gap-6">
+            <CountrySelect />
+            <a
+              href={onlineBankingUrl}
+              rel="noopener noreferrer"
+              className="flex h-8 items-center gap-1.5 rounded-sm bg-white px-3 text-sm font-semibold whitespace-nowrap text-navy transition-colors hover:bg-orange hover:text-night"
+            >
+              <Icon name="lock" className="size-4 shrink-0" />
+              Se connecter
+            </a>
+          </div>
         </div>
         <div className="col-start-1 row-start-1 flex h-16 items-center gap-2 sm:gap-3 lg:row-start-2 lg:h-20">
           <MainNav items={mainNav} utility={utilityLinks} openAccount={openAccount} onlineBankingUrl={onlineBankingUrl} phone={site.phone} phoneHref={site.phoneHref} email={site.email} emailHref={site.emailHref} />
