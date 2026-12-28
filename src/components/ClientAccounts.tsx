@@ -17,6 +17,18 @@ const moment = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long",
 const money = (amount: number, currency: string) => `${number.format(amount)} ${currency === "XOF" ? "FCFA" : currency}`;
 const signed = (amount: number, currency: string) => `${amount > 0 ? "+" : "−"} ${money(Math.abs(amount), currency)}`;
 
+/** Montant caché : des points de longueur fixe, pour ne rien dire de la somme. */
+function HiddenAmount() {
+  return (
+    <>
+      <span aria-hidden="true" className="tracking-[0.12em]">
+        ••••••
+      </span>
+      <span className="sr-only">{t.hidden}</span>
+    </>
+  );
+}
+
 /** Les opérations arrivent de la plus récente à la plus ancienne : on les coupe à chaque changement de mois. */
 function byMonth(operations: Operation[]) {
   const groups: { label: string; operations: Operation[] }[] = [];
@@ -35,6 +47,8 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
   const [view, setView] = useState<{ id: string; page: number } | null>(null);
   const [data, setData] = useState<OperationPage | null>(null);
   const [error, setError] = useState("");
+  // Carte et montants cachés à chaque ouverture de l'espace : le choix n'est jamais gardé.
+  const [visible, setVisible] = useState(false);
   useScrollTop();
   const idle = session.inactiviteSecondes ?? 300;
 
@@ -98,13 +112,13 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
           </div>
           {total !== null && accounts ? (
             <p className="mt-5 text-lg text-mist">
-              {t.total} : <span className="amount block text-4xl leading-tight whitespace-nowrap text-white sm:text-5xl lg:text-6xl">{money(total, accounts[0].devise)}</span>
+              {t.total} : <span className="amount block text-4xl leading-tight whitespace-nowrap text-white sm:text-5xl lg:text-6xl">{visible ? money(total, accounts[0].devise) : <HiddenAmount />}</span>
             </p>
           ) : null}
 
           {accounts ? (
             <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-14">
-              {accounts.length > 0 ? <ClientCard professional={selected?.type === "Professionnel"} firstName={session.prenom ?? ""} lastName={session.nom ?? ""} /> : null}
+              {accounts.length > 0 ? <ClientCard visible={visible} onToggle={() => setVisible((v) => !v)} professional={selected?.type === "Professionnel"} firstName={session.prenom ?? ""} lastName={session.nom ?? ""} /> : null}
               <fieldset className="min-w-0">
                 <legend className="sr-only">{t.legend}</legend>
                 <div className="grid gap-3 sm:gap-4 sm:max-lg:grid-cols-2">
@@ -130,7 +144,7 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
                       <span className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-white/15 pt-4 transition-colors duration-900 ease-in-out group-has-checked:border-line">
                         <span>
                           <span className="block text-sm text-mist transition-colors duration-900 ease-in-out group-has-checked:text-neutral-600">{t.balance}</span>
-                          <span className="amount block text-3xl leading-tight">{money(a.solde, a.devise)}</span>
+                          <span className="amount block text-3xl leading-tight">{visible ? money(a.solde, a.devise) : <HiddenAmount />}</span>
                         </span>
                         {a.bloque ? <span className="rounded-xs bg-danger px-2 py-0.5 text-sm font-semibold text-white">{t.blocked}</span> : null}
                       </span>
@@ -167,7 +181,7 @@ export function ClientAccounts({ session, onSignOut, onExpired }: Props) {
                             <span className="hidden sm:inline">, référence {o.reference}</span>
                           </span>
                         </span>
-                        <span className={`amount shrink-0 text-lg whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{signed(o.montant, shown.compte.devise)}</span>
+                        <span className={`amount shrink-0 text-lg whitespace-nowrap ${o.montant > 0 ? "text-success" : "text-navy"}`}>{visible ? signed(o.montant, shown.compte.devise) : <HiddenAmount />}</span>
                       </li>
                     ))}
                   </ul>

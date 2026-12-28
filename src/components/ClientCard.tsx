@@ -17,11 +17,9 @@ function engraved(firstName: string, lastName: string) {
   return (full.length <= 22 ? full : `${firstName.charAt(0)}. ${lastName}`.toLocaleUpperCase("fr")).slice(0, 22);
 }
 
-type Props = { professional: boolean; firstName: string; lastName: string };
+type Props = { visible: boolean; onToggle: () => void; professional: boolean; firstName: string; lastName: string };
 
-export function ClientCard({ professional, firstName, lastName }: Props) {
-  // Cachées à chaque ouverture de l'espace : le choix n'est jamais gardé.
-  const [visible, setVisible] = useState(false);
+export function ClientCard({ visible, onToggle, professional, firstName, lastName }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const holder = engraved(firstName, lastName);
   const action = t.actions.find((a) => a.id === open);
@@ -31,20 +29,18 @@ export function ClientCard({ professional, firstName, lastName }: Props) {
       <div className="relative">
         <CardArt masked={!visible} holder={holder} card={{ name: "Carte StarBank", tone: "white" }} />
         <CardArt masked={!visible} holder={holder} card={{ name: "Carte StarBank", tone: "blue" }} className={`absolute! inset-0 transition-opacity duration-900 ease-in-out ${professional ? "" : "opacity-0"}`} />
-        <button
-          type="button"
-          aria-label={c.show}
-          aria-pressed={visible}
-          title={visible ? "Cacher" : "Afficher"}
-          onClick={() => setVisible((v) => !v)}
-          className="absolute top-[31%] right-[7%] flex size-11 cursor-pointer items-center justify-center rounded-full bg-night text-white ring-1 ring-white/25 transition-colors duration-300 hover:bg-[#22384f] sm:size-12"
-        >
-          <Icon name={visible ? "eye" : "eyeOff"} className="size-6" />
-        </button>
       </div>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold text-white transition-colors hover:text-orange"
+      >
+        <Icon name={visible ? "eyeOff" : "eye"} className="size-6 shrink-0" />
+        {visible ? c.hide : c.show}
+      </button>
       <div role="status">
         {visible ? (
-          <p className="mt-3 text-sm text-mist">
+          <p className="text-sm text-mist">
             <span className="sr-only">
               {c.number} {demoCard.number.join(" ")}, {c.expiry} {demoCard.expiry}, {holder}.{" "}
             </span>
@@ -52,7 +48,7 @@ export function ClientCard({ professional, firstName, lastName }: Props) {
           </p>
         ) : null}
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4">
         {t.actions.map((a) => {
           const Art = icons[a.id];
           return (

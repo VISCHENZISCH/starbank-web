@@ -73,7 +73,8 @@ export const clientArea = {
     link: { label: "Trouver une agence", href: "/agences" },
   },
   card: {
-    show: "Afficher les informations de la carte",
+    show: "Afficher les informations",
+    hide: "Masquer les informations",
     note: "Carte de démonstration : ce numéro ne permet aucun paiement.",
     number: "Numéro",
     expiry: "Expire fin",
@@ -82,6 +83,7 @@ export const clientArea = {
     legend: "Choisissez un compte",
     total: "Total de vos comptes",
     balance: "Solde",
+    hidden: "Montant masqué",
     empty: "Aucune opération sur ce compte pour le moment.",
     readOnly: "Cet espace sert à consulter vos comptes. Pour un virement, adressez-vous à votre conseiller.",
     types: { Courant: "Compte courant", Epargne: "Compte d'épargne", Professionnel: "Compte professionnel" },
