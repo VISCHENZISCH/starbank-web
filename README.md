@@ -14,7 +14,6 @@
   <img src="https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white" alt="Nginx">
 </p>
 
-> Toutes les données sont inventées. Le site ne contient aucune donnée client et n'appelle jamais l'API bancaire. L'espace client et la demande de compte passent par le portail (`/bff/`), dans le dépôt `starbank-core-api`.
 
 ## Démarrage
 
